@@ -1,0 +1,51 @@
+import '../../../../features/firebase/presentation/provider/firebase_providers.dart';
+import '../../data/company_repository_impl.dart';
+import '../../data/models/company.dart';
+import '../../domain/company_repository.dart';
+import '../../domain/usecases/company_use_cases.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'company_provider.g.dart';
+
+@riverpod
+CompanyRepository<Company> company(Ref ref) {
+  return CompanyRepositoryImpl(ref.watch(firestoreProvider));
+}
+
+@riverpod
+SaveCompanyUseCase saveCompanyUseCase(Ref ref) {
+  return SaveCompanyUseCase(ref.watch(companyProvider));
+}
+
+@riverpod
+DeleteCompanyUseCase deleteCompanyUseCase(Ref ref) {
+  return DeleteCompanyUseCase(ref.watch(companyProvider));
+}
+
+@riverpod
+GetCompaniesUseCase getCompaniesUseCase(Ref ref) {
+  return GetCompaniesUseCase(ref.watch(companyProvider));
+}
+
+@riverpod
+Stream<List<Company>> companiesGetAll(Ref ref) {
+  return ref.watch(getCompaniesUseCaseProvider)();
+}
+
+@Riverpod(keepAlive: true, name: 'companyNotifierProvider')
+class CompanyNotifier extends _$CompanyNotifier {
+  @override
+  FutureOr<void> build() {
+    // no-op
+  }
+
+  Future<void> saveCompany(Company value) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() => ref.read(saveCompanyUseCaseProvider)(value));
+  }
+
+  Future<void> deleteCompany(String id) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() => ref.read(deleteCompanyUseCaseProvider)(id));
+  }
+}

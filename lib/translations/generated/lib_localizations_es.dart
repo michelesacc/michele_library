@@ -1,0 +1,95 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'lib_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
+  MicheleLibLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get app_name => 'Michele Library';
+
+  @override
+  String get home => 'Inicio';
+
+  @override
+  String get force_login => 'Por favor, inicia sesión en la aplicación';
+
+  @override
+  String get logout => 'Cerrar sesión';
+
+  @override
+  String get welcome => 'Bienvenido';
+
+  @override
+  String get settings => 'Configuración';
+
+  @override
+  String get privacy => 'Privacidad';
+
+  @override
+  String get read_privacy => 'Leer la declaración de privacidad';
+
+  @override
+  String get terms_and_conditions => 'Términos y condiciones';
+
+  @override
+  String get read_terms_and_conditions =>
+      'Leer los términos y condiciones generales de uso';
+
+  @override
+  String get version => 'Versión';
+
+  @override
+  String get force_access =>
+      'Usuario no autorizado.\n\nSe ha enviado una solicitud al equipo de soporte.\n\nPor favor, espere...';
+
+  @override
+  String get user_list => 'Lista de usuarios';
+
+  @override
+  String get enable_user => 'Habilitar usuario';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
+  String get car_list => 'Lista de coches';
+
+  @override
+  String get no_user_car =>
+      'No se encontró el vehículo.\n\nSolicite al equipo de soporte que añada su vehículo.';
+
+  @override
+  String get no_car =>
+      'No se encontraron coches.\n\nUsa el botón \'+\' para añadir uno.';
+
+  @override
+  String get company_up => 'Empresa';
+
+  @override
+  String get company => 'empresa';
+
+  @override
+  String get add_company => 'Añadir empresa';
+
+  @override
+  String get enter_company_hint => 'Ingrese el nombre de la empresa';
+
+  @override
+  String add_a_new(String value) {
+    return 'Añadir un nuevo $value';
+  }
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get edit => 'Editar';
+
+  @override
+  String get delete => 'Eliminar';
+}

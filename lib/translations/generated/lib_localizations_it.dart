@@ -1,0 +1,95 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'lib_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Italian (`it`).
+class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
+  MicheleLibLocalizationsIt([String locale = 'it']) : super(locale);
+
+  @override
+  String get app_name => 'Michele Library';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get force_login => 'Accedi all\'app';
+
+  @override
+  String get logout => 'Esci';
+
+  @override
+  String get welcome => 'Benvenuto';
+
+  @override
+  String get settings => 'Impostazioni';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get read_privacy => 'Leggi l\'informativa sulla privacy';
+
+  @override
+  String get terms_and_conditions => 'Termini e condizioni';
+
+  @override
+  String get read_terms_and_conditions =>
+      'Leggi le condizioni generali di utilizzo';
+
+  @override
+  String get version => 'Versione';
+
+  @override
+  String get force_access =>
+      'Utente non autorizzato.\n\nÈ stata inviata una richiesta al team di supporto.\n\nAttendere prego...';
+
+  @override
+  String get user_list => 'Elenco degli utenti';
+
+  @override
+  String get enable_user => 'Abilita utente';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
+  String get car_list => 'Elenco delle auto';
+
+  @override
+  String get no_user_car =>
+      'Nessuna auto trovata.\n\nChiedi all\'assistenza tecnica di aggiungere la tua auto.';
+
+  @override
+  String get no_car =>
+      'Nessuna auto trovata.\n\nUsa il pulsante \'+\' per aggiungerne una.';
+
+  @override
+  String get company_up => 'Azienda';
+
+  @override
+  String get company => 'azienda';
+
+  @override
+  String get add_company => 'Aggiungi azienda';
+
+  @override
+  String get enter_company_hint => 'Inserisci il nome dell\'azienda';
+
+  @override
+  String add_a_new(String value) {
+    return 'Aggiungi un nuovo $value';
+  }
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get edit => 'Modifica';
+
+  @override
+  String get delete => 'Elimina';
+}

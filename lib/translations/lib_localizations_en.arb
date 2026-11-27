@@ -1,0 +1,36 @@
+{
+  "@@locale": "en",
+  "app_name": "Michele Library",
+  "home": "Home",
+  "force_login": "Please log in to the app",
+  "logout": "Logout",
+  "welcome": "Welcome",
+  "settings": "Settings",
+  "privacy": "Privacy",
+  "read_privacy": "Read the privacy statement",
+  "terms_and_conditions": "Terms and Conditions",
+  "read_terms_and_conditions": "Read the general terms and conditions of use",
+  "version": "Version",
+  "force_access": "Unauthorized user.\n\nA request has been sent to the support team.\n\nPlease wait...",
+  "user_list": "List of users",
+  "enable_user": "Enable user",
+  "admin": "Admin",
+  "car_list": "List of cars",
+  "no_user_car": "No car found.\n\nAsk technical support to add your car.",
+  "no_car": "No cars found.\n\nUse the '+' button to add one.",
+  "company_up": "Company",
+  "company": "company",
+  "add_company": "Add company",
+  "enter_company_hint": "Enter the company name",
+  "add_a_new": "Add a new {value}",
+  "@add_a_new": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Save",
+  "edit": "Edit",
+  "delete": "Delete"
+}

@@ -6,7 +6,7 @@ export 'core/utils/library_config.dart';
 export 'features/firebase/presentation/provider/firebase_providers.dart';
 
 // Translations
-export 'translations/generated/lib_localizations.dart';
+export 'core/translations/generated/lib_localizations.dart';
 
 // Features (export public pages, models, and providers)
 export 'features/auth/presentation/login_page.dart';

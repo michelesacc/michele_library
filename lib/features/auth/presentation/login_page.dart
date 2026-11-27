@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'provider/auth_provider.dart';
 import '../../user/presentation/provider/user_provider.dart';
-import '../../../translations/generated/lib_localizations.dart';
+import '../../../core/translations/generated/lib_localizations.dart';
 
 class LoginPage extends StatelessWidget {
   final String appBarTitle;

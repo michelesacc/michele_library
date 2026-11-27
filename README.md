@@ -206,4 +206,4 @@ dart run build_runner build -d
 
 ## 📄 License
 
-Internal reusable library. All rights reserved &copy; Michele.
+Apache License 2.0. All rights reserved © Michele Saccomanno.

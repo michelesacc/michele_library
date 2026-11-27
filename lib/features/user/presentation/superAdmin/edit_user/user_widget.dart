@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/utils/library_config.dart';
-import '../../../../../translations/generated/lib_localizations.dart';
+import '../../../../../core/translations/generated/lib_localizations.dart';
 import '../../../data/models/firestore_user.dart';
 import '../../provider/user_provider.dart';
 

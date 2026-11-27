@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import '../data/models/company.dart';
 import 'provider/company_provider.dart';
-import '../../../translations/generated/lib_localizations.dart';
+import '../../../core/translations/generated/lib_localizations.dart';
 
 class CompanyAddEditWidget extends ConsumerWidget {
   final String appBarTitle;

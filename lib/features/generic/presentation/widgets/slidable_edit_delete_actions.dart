@@ -1,6 +1,6 @@
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../../translations/generated/lib_localizations.dart';
+import '../../../../core/translations/generated/lib_localizations.dart';
 
 class SlidableEditDeleteActions extends StatelessWidget {
   final int slidableIndex;

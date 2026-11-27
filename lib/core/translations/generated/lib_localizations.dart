@@ -1,15 +1,14 @@
 import 'dart:async';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:intl/intl.dart' as intl;
+import 'package:material_ui/material_ui.dart';
 
 import 'lib_localizations_en.dart';
 import 'lib_localizations_es.dart';
 import 'lib_localizations_it.dart';
-
-// ignore_for_file: type=lint
 
 /// Callers can lookup localized strings with an instance of MicheleLibLocalizations
 /// returned by `MicheleLibLocalizations.of(context)`.

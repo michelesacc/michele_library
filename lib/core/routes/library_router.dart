@@ -11,7 +11,7 @@ import '../../features/settings/presentation/settings_page.dart';
 import '../../features/user/data/models/firestore_user.dart';
 import '../../features/user/presentation/superAdmin/edit_user/user_detail_page.dart';
 import '../../features/user/presentation/superAdmin/edit_user/users_list_widget.dart';
-import '../../translations/generated/lib_localizations.dart';
+import '../../core/translations/generated/lib_localizations.dart';
 import '../utils/library_config.dart';
 
 class LibraryRouter {

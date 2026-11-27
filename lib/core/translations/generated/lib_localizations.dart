@@ -10,6 +10,8 @@ import 'lib_localizations_en.dart';
 import 'lib_localizations_es.dart';
 import 'lib_localizations_it.dart';
 
+// ignore_for_file: type=lint
+
 /// Callers can lookup localized strings with an instance of MicheleLibLocalizations
 /// returned by `MicheleLibLocalizations.of(context)`.
 ///

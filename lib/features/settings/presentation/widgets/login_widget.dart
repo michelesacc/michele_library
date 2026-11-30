@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michele_library/core/translations/generated/lib_localizations.dart';
-import 'package:michele_library/features/auth/presentation/provider/auth_provider.dart';
+import 'package:michele_library/features/auth_firebase/presentation/provider/auth_provider.dart';
 
 class LoginWidget extends StatelessWidget {
   const LoginWidget({super.key});

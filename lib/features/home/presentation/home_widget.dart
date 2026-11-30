@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../auth/presentation/provider/auth_provider.dart';
+import '../../auth_firebase/presentation/provider/auth_provider.dart';
 import '../../user/presentation/admin/admin_widget.dart';
 import '../../user/presentation/provider/user_provider.dart';
 import '../../user/presentation/superAdmin/super_admin_widget.dart';

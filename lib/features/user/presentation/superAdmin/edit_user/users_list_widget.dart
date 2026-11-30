@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../auth/presentation/provider/auth_provider.dart';
+import '../../../../auth_firebase/presentation/provider/auth_provider.dart';
 import '../../provider/user_provider.dart';
 import 'user_widget.dart';
 

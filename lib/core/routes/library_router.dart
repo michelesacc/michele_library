@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/translations/generated/lib_localizations.dart';
-import '../../features/auth/presentation/login_page.dart';
+import '../../features/auth_firebase/presentation/login_page.dart';
 import '../../features/car/presentation/cars_list_widget.dart';
 import '../../features/company/data/models/company.dart';
 import '../../features/company/presentation/companies_add_edit_widget.dart';

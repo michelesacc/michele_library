@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/translations/generated/lib_localizations.dart';
 import '../../features/auth/presentation/login_page.dart';
 import '../../features/car/presentation/cars_list_widget.dart';
 import '../../features/company/data/models/company.dart';
@@ -11,21 +12,19 @@ import '../../features/settings/presentation/settings_page.dart';
 import '../../features/user/data/models/firestore_user.dart';
 import '../../features/user/presentation/superAdmin/edit_user/user_detail_page.dart';
 import '../../features/user/presentation/superAdmin/edit_user/users_list_widget.dart';
-import '../../core/translations/generated/lib_localizations.dart';
 import '../utils/library_config.dart';
 
 class LibraryRouter {
   final Widget? homeWidget;
-  final List<RouteBase>? newRouteBase;
+  final List<GoRoute>? newRouteBase;
 
   LibraryRouter({this.homeWidget, this.newRouteBase});
 
   GoRouter get router => _router;
 
   /// The route configuration.
-  GoRouter get _router => GoRouter(
-    initialLocation: '/',
-    routes: <RouteBase>[
+  GoRouter get _router {
+    List<GoRoute> routes = <GoRoute>[
       GoRoute(
         path: '/',
         builder: (BuildContext context, GoRouterState state) {
@@ -77,12 +76,24 @@ class LibraryRouter {
             builder: (BuildContext context, GoRouterState state) {
               Company? company = state.extra != null ? state.extra as Company : null;
               String title = MicheleLibLocalizations.of(context)!.company;
-              return CompanyAddEditWidget(appBarTitle: MicheleLibLocalizations.of(context)!.add_a_new(title), value: company);
+              return CompanyAddEditWidget(
+                appBarTitle: MicheleLibLocalizations.of(context)!.add_a_new(title),
+                value: company,
+              );
             },
           ),
         ],
       ),
-      if (newRouteBase != null && newRouteBase!.isNotEmpty) ...newRouteBase!,
-    ],
-  );
+    ];
+
+    if (newRouteBase != null && newRouteBase!.isNotEmpty) {
+      for (GoRoute newRoute in newRouteBase!) {
+        routes.removeWhere((route) => route.path == newRoute.path);
+      }
+
+      routes.addAll(newRouteBase!);
+    }
+
+    return GoRouter(initialLocation: '/', routes: routes);
+  }
 }

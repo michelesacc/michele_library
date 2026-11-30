@@ -1,17 +1,18 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'home_widget.dart';
-import '../../settings/presentation/settings_page.dart';
+
 import '../../../core/translations/generated/lib_localizations.dart';
 import '../../../core/utils/library_config.dart';
+import 'home_widget.dart';
 
 class HomePage extends StatelessWidget {
   final String appBarTitle;
+  final Widget settingPage;
   final Widget? child;
 
   final ValueNotifier<int> _selectedIndex = ValueNotifier<int>(0);
 
-  HomePage({super.key, required this.appBarTitle, required this.child});
+  HomePage({super.key, required this.appBarTitle, required this.settingPage, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class HomePage extends StatelessWidget {
           if (index == 0) {
             return HomeWidget(child: child, forceLoginButtonOnPressed: () => _selectedIndex.value = 1);
           } else {
-            return SettingsPage();
+            return settingPage;
           }
         },
       ),

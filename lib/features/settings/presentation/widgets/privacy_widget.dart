@@ -1,0 +1,43 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:michele_library/core/translations/generated/lib_localizations.dart';
+import 'package:michele_library/core/utils/library_config.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class PrivacyWidget extends StatelessWidget {
+  const PrivacyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsets.all(16),
+          child: Text(
+            MicheleLibLocalizations.of(context)!.privacy,
+            style: TextStyle(fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize, fontWeight: .bold),
+          ),
+        ),
+        InkWell(
+          onTap: () async {
+            Uri url = Uri.parse(LibraryConfig.privacy);
+            await launchUrl(url, mode: LaunchMode.inAppBrowserView);
+          },
+          borderRadius: BorderRadius.all(Radius.circular(16)),
+          child: Padding(
+            padding: EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Icon(Icons.privacy_tip_rounded),
+                SizedBox(width: 16),
+                Expanded(child: Text(MicheleLibLocalizations.of(context)!.read_privacy)),
+                SizedBox(width: 16),
+                Icon(Icons.arrow_forward_rounded),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

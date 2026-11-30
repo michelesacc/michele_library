@@ -4,11 +4,9 @@ import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:firebase_ui_oauth_apple/firebase_ui_oauth_apple.dart';
 import 'package:firebase_ui_oauth_google/firebase_ui_oauth_google.dart';
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LibraryConfig {
-  /// the App title for the library
-  static late String appTitle;
-
   /// true to use the app's login screen
   static late bool useLogin;
 
@@ -58,8 +56,46 @@ class LibraryConfig {
     }
   }
 
+  /// the App title for the library
+  static late String appTitle;
+
+  /// App privacy url
+  static late String privacy;
+
+  /// App terms and conditions url
+  static late String terms;
+
   /// `appTitle`  the App title for the library
-  static void setStrings(String appTitle) {
-    LibraryConfig.appTitle = appTitle;
+  /// `privacy`  App privacy url
+  /// `terms`  App terms and conditions url
+  /// `privacyAndTermsLocalized`  App privacy and terms and conditions url need localization
+  static void setStrings({
+    String? appTitle,
+    String privacy = "https://aitas-it.web.app/privacy",
+    String terms = "https://aitas-it.web.app/terms",
+    BuildContext? privacyAndTermsLocalized,
+  }) {
+    if (appTitle != null) {
+      LibraryConfig.appTitle = appTitle;
+    }
+
+    if (privacyAndTermsLocalized != null) {
+      String languageCodeDotHtml = Localizations.localeOf(privacyAndTermsLocalized).countryCode?.toLowerCase() ?? "en";
+      if (languageCodeDotHtml == "it") {
+        languageCodeDotHtml = "-it.html";
+      } else if (languageCodeDotHtml == "es") {
+        languageCodeDotHtml = "-es.html";
+      } else {
+        languageCodeDotHtml = ".html";
+      }
+
+      privacy = privacy + languageCodeDotHtml;
+
+      terms = terms + languageCodeDotHtml;
+    }
+
+    LibraryConfig.privacy = privacy;
+
+    LibraryConfig.terms = terms;
   }
 }

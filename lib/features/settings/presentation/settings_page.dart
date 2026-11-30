@@ -1,11 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../auth/presentation/provider/auth_provider.dart';
-import '../../../core/translations/generated/lib_localizations.dart';
-import '../../../core/utils/library_config.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../core/translations/generated/lib_localizations.dart';
+import '../../../core/utils/library_config.dart';
+import '../../auth/presentation/provider/auth_provider.dart';
 
 class SettingsPage extends StatelessWidget {
   final String? appBarTitle;
@@ -87,15 +88,6 @@ class SettingsPage extends StatelessWidget {
   }
 
   Widget _privacyItem(BuildContext context) {
-    String languageCode = Localizations.localeOf(context).countryCode?.toLowerCase() ?? "en";
-    if (languageCode == "it") {
-      languageCode = "-it";
-    } else if (languageCode == "es") {
-      languageCode = "-es";
-    } else {
-      languageCode = "";
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -108,7 +100,7 @@ class SettingsPage extends StatelessWidget {
         ),
         InkWell(
           onTap: () async {
-            Uri url = Uri.parse('https://aitas-it.web.app/privacy$languageCode.html');
+            Uri url = Uri.parse(LibraryConfig.privacy);
             await launchUrl(url, mode: LaunchMode.inAppBrowserView);
           },
           borderRadius: BorderRadius.all(Radius.circular(16)),
@@ -130,15 +122,6 @@ class SettingsPage extends StatelessWidget {
   }
 
   Widget _termsConditionsItem(BuildContext context) {
-    String languageCode = Localizations.localeOf(context).countryCode?.toLowerCase() ?? "en";
-    if (languageCode == "it") {
-      languageCode = "-it";
-    } else if (languageCode == "es") {
-      languageCode = "-es";
-    } else {
-      languageCode = "";
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -151,7 +134,7 @@ class SettingsPage extends StatelessWidget {
         ),
         InkWell(
           onTap: () async {
-            Uri url = Uri.parse('https://aitas-it.web.app/terms$languageCode.html');
+            Uri url = Uri.parse(LibraryConfig.terms);
             await launchUrl(url, mode: LaunchMode.inAppBrowserView);
           },
           borderRadius: BorderRadius.all(Radius.circular(16)),

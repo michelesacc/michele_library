@@ -1,17 +1,17 @@
 import '../net_core_auth_repository.dart';
 
-class LoginWithCredentialsUseCase {
+class NetCoreLoginWithCredentialsUseCase {
   final NetCoreAuthRepository _repository;
 
-  LoginWithCredentialsUseCase(this._repository);
+  NetCoreLoginWithCredentialsUseCase(this._repository);
 
   Future<void> call(String email, String password) => _repository.loginWithCredentials(email, password);
 }
 
-class LogoutUseCase {
+class NetCoreLogoutUseCase {
   final NetCoreAuthRepository _repository;
 
-  LogoutUseCase(this._repository);
+  NetCoreLogoutUseCase(this._repository);
 
   Future<dynamic> call() => _repository.logout();
 }

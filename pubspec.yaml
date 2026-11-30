@@ -36,6 +36,8 @@ dependencies:
   google_sign_in: 7.2.0
   firebase_ui_oauth_apple: 3.0.0
   cloud_firestore: 7.2.0
+  firebase_analytics: 13.1.0
+  firebase_crashlytics: 6.1.0
 
 dev_dependencies:
   flutter_test:

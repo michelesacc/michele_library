@@ -7,11 +7,3 @@ class NetCoreLoginWithCredentialsUseCase {
 
   Future<void> call(String email, String password) => _repository.loginWithCredentials(email, password);
 }
-
-class NetCoreLogoutUseCase {
-  final NetCoreAuthRepository _repository;
-
-  NetCoreLogoutUseCase(this._repository);
-
-  Future<dynamic> call() => _repository.logout();
-}

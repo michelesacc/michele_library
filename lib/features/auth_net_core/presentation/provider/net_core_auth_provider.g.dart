@@ -54,7 +54,7 @@ final class NetCoreAuthProvider
   }
 }
 
-String _$netCoreAuthHash() => r'c260a1deb044c804860ff11a582cd3037e8e4aa1';
+String _$netCoreAuthHash() => r'4e579ebc90dd9c650389d923f1609f158a98c64e';
 
 @ProviderFor(loginWithCredentialsUseCase)
 final loginWithCredentialsUseCaseProvider =
@@ -107,49 +107,47 @@ final class LoginWithCredentialsUseCaseProvider
 String _$loginWithCredentialsUseCaseHash() =>
     r'578d39c254b595156a1d393a96403dc18a14770c';
 
-@ProviderFor(logoutUseCase)
-final logoutUseCaseProvider = LogoutUseCaseProvider._();
+@ProviderFor(NetCoreAuthNotifier)
+final netCoreAuthNotifierProvider = NetCoreAuthNotifierProvider._();
 
-final class LogoutUseCaseProvider
-    extends
-        $FunctionalProvider<
-          NetCoreLogoutUseCase,
-          NetCoreLogoutUseCase,
-          NetCoreLogoutUseCase
-        >
-    with $Provider<NetCoreLogoutUseCase> {
-  LogoutUseCaseProvider._()
+final class NetCoreAuthNotifierProvider
+    extends $AsyncNotifierProvider<NetCoreAuthNotifier, void> {
+  NetCoreAuthNotifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'logoutUseCaseProvider',
-        isAutoDispose: true,
+        name: r'netCoreAuthNotifierProvider',
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$logoutUseCaseHash();
+  String debugGetCreateSourceHash() => _$netCoreAuthNotifierHash();
 
   @$internal
   @override
-  $ProviderElement<NetCoreLogoutUseCase> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  NetCoreLogoutUseCase create(Ref ref) {
-    return logoutUseCase(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(NetCoreLogoutUseCase value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<NetCoreLogoutUseCase>(value),
-    );
-  }
+  NetCoreAuthNotifier create() => NetCoreAuthNotifier();
 }
 
-String _$logoutUseCaseHash() => r'f776d02a9d4cf525903b05f29ffb5646ef798bec';
+String _$netCoreAuthNotifierHash() =>
+    r'65f5323ad4b0d3b5490640046b3cfa09af49276e';
+
+abstract class _$NetCoreAuthNotifier extends $AsyncNotifier<void> {
+  FutureOr<void> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

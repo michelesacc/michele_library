@@ -10,6 +10,9 @@ class LibraryConfig {
   /// true to use the app's Firebase login screen
   static late bool useFirebaseLogin;
 
+  /// true to use the app's .Net Core login screen
+  static late bool useNetCoreLogin;
+
   /// true to use the bottom navigation bar in the home page, if false, Settings Icon will be in the App Bar
   static late bool useBottomNavigationBar;
 
@@ -21,6 +24,8 @@ class LibraryConfig {
 
   /// `useFirebaseLogin` true to use the app's Firebase login screen
   ///
+  /// `useNetCoreLogin` true to use the app's .Net Core login screen
+  ///
   /// `googleClientId` the "clientId" from Firebase to use for the GoogleProvider
   ///
   /// `useBottomNavigationBar` true to use the bottom navigation bar in the home page,
@@ -31,12 +36,14 @@ class LibraryConfig {
   /// `forceAccess`true to force access to the app only for authorized users after login. Standard value is false.
   static void initialize({
     required bool useFirebaseLogin,
+    required bool useNetCoreLogin,
     String? googleClientId,
     bool useBottomNavigationBar = true,
     bool forceLogin = false,
     bool forceAccess = false,
   }) {
     LibraryConfig.useFirebaseLogin = useFirebaseLogin;
+    LibraryConfig.useNetCoreLogin = useNetCoreLogin;
     LibraryConfig.useBottomNavigationBar = useBottomNavigationBar;
     LibraryConfig.forceLogin = forceLogin;
     LibraryConfig.forceAccess = forceAccess;

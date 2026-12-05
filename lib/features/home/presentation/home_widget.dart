@@ -1,11 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/translations/generated/lib_localizations.dart';
+import '../../../core/utils/library_config.dart';
 import '../../auth_firebase/presentation/provider/auth_provider.dart';
 import '../../user/presentation/admin/admin_widget.dart';
 import '../../user/presentation/provider/user_provider.dart';
 import '../../user/presentation/superAdmin/super_admin_widget.dart';
-import '../../../core/translations/generated/lib_localizations.dart';
-import '../../../core/utils/library_config.dart';
 
 class HomeWidget extends ConsumerWidget {
   final Widget? child;
@@ -42,14 +43,26 @@ class HomeWidget extends ConsumerWidget {
     return Card(
       margin: EdgeInsets.all(16),
       child: Center(
-        child: ElevatedButton(
-          onPressed: forceLoginButtonOnPressed,
-          style: ElevatedButton.styleFrom(
-            alignment: Alignment.center,
-            padding: EdgeInsets.all(16),
-            textStyle: TextStyle(fontSize: Theme.of(context).textTheme.headlineLarge?.fontSize),
+        child: Container(
+          margin: EdgeInsets.all(16),
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  MicheleLibLocalizations.of(context)!.force_login,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
+                ),
+                SizedBox(height: 32),
+                ElevatedButton(
+                  onPressed: forceLoginButtonOnPressed,
+                  style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
+                  child: Text(MicheleLibLocalizations.of(context)!.login, textAlign: TextAlign.center),
+                ),
+              ],
+            ),
           ),
-          child: Text(MicheleLibLocalizations.of(context)!.force_login, textAlign: TextAlign.center),
         ),
       ),
     );

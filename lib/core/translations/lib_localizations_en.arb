@@ -3,7 +3,10 @@
   "app_name": "Michele Library",
   "home": "Home",
   "force_login": "You must log in to use the app",
+  "login": "Login",
   "logout": "Logout",
+  "account_login": "Log in to your account",
+  "enter_company_credentials": "Enter your company credentials to continue",
   "welcome": "Welcome",
   "settings": "Settings",
   "privacy": "Privacy",
@@ -32,5 +35,7 @@
   },
   "save": "Save",
   "edit": "Edit",
-  "delete": "Delete"
+  "delete": "Delete",
+  "email_address": "Email address",
+  "password": "Password"
 }

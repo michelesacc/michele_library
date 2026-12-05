@@ -19,7 +19,17 @@ class MicheleLibLocalizationsEn extends MicheleLibLocalizations {
   String get force_login => 'You must log in to use the app';
 
   @override
+  String get login => 'Login';
+
+  @override
   String get logout => 'Logout';
+
+  @override
+  String get account_login => 'Log in to your account';
+
+  @override
+  String get enter_company_credentials =>
+      'Enter your company credentials to continue';
 
   @override
   String get welcome => 'Welcome';
@@ -91,4 +101,10 @@ class MicheleLibLocalizationsEn extends MicheleLibLocalizations {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get email_address => 'Email address';
+
+  @override
+  String get password => 'Password';
 }

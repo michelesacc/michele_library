@@ -3,7 +3,10 @@
   "app_name": "Michele Library",
   "home": "Inicio",
   "force_login": "Debes iniciar sesión para usar la aplicación",
+  "login": "Iniciar sesión",
   "logout": "Cerrar sesión",
+  "account_login": "Inicia sesión en tu cuenta",
+  "enter_company_credentials": "Ingrese las credenciales de su empresa para continuar",
   "welcome": "Bienvenido",
   "settings": "Configuración",
   "privacy": "Privacidad",
@@ -25,5 +28,7 @@
   "add_a_new": "Añadir un nuevo {value}",
   "save": "Guardar",
   "edit": "Editar",
-  "delete": "Eliminar"
+  "delete": "Eliminar",
+  "email_address": "Correo electrónico",
+  "password": "Contraseña"
 }

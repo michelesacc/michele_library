@@ -118,11 +118,29 @@ abstract class MicheleLibLocalizations {
   /// **'You must log in to use the app'**
   String get force_login;
 
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:
   /// **'Logout'**
   String get logout;
+
+  /// No description provided for @account_login.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to your account'**
+  String get account_login;
+
+  /// No description provided for @enter_company_credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your company credentials to continue'**
+  String get enter_company_credentials;
 
   /// No description provided for @welcome.
   ///
@@ -255,6 +273,18 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
+
+  /// No description provided for @email_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get email_address;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
 }
 
 class _MicheleLibLocalizationsDelegate

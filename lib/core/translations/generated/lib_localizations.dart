@@ -285,6 +285,24 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'Password'**
   String get password;
+
+  /// No description provided for @empty_password_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get empty_password_error;
+
+  /// No description provided for @empty_email_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an email address'**
+  String get empty_email_error;
+
+  /// No description provided for @invalid_email_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address'**
+  String get invalid_email_error;
 }
 
 class _MicheleLibLocalizationsDelegate

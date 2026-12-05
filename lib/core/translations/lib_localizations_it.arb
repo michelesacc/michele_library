@@ -26,9 +26,19 @@
   "add_company": "Aggiungi azienda",
   "enter_company_hint": "Inserisci il nome dell'azienda",
   "add_a_new": "Aggiungi un nuovo {value}",
+  "@add_a_new": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "save": "Salva",
   "edit": "Modifica",
   "delete": "Elimina",
   "email_address": "Indirizzo e-mail",
-  "password": "Password"
+  "password": "Password",
+  "empty_password_error": "Inserisci la tua password",
+  "empty_email_error": "Inserisci un indirizzo email",
+  "invalid_email_error": "Inserisci un indirizzo email valido"
 }

@@ -2,63 +2,120 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michele_library/core/translations/generated/lib_localizations.dart';
 
-class NetCoreCredentialsLoginWidget extends StatelessWidget {
+class NetCoreCredentialsLoginWidget extends ConsumerStatefulWidget {
+  const NetCoreCredentialsLoginWidget({super.key});
+
+  @override
+  ConsumerState<NetCoreCredentialsLoginWidget> createState() => _NetCoreCredentialsLoginWidgetState();
+}
+
+class _NetCoreCredentialsLoginWidgetState extends ConsumerState<NetCoreCredentialsLoginWidget> {
+  final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  bool _obscurePassword = true;
 
-  NetCoreCredentialsLoginWidget({super.key});
+  // Regular expression for basic email format validation
+  final RegExp _emailRegExp = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer(
-      builder: (context, ref, _) {
-        return Container(
-          margin: EdgeInsets.all(16),
-          child: Column(
-            children: [
-              Icon(Icons.account_circle_outlined, size: 40),
-              SizedBox(height: 16),
-              Text(
-                MicheleLibLocalizations.of(context)!.account_login,
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
+    final localizations = MicheleLibLocalizations.of(context)!;
+
+    return Container(
+      margin: EdgeInsets.all(16),
+      child: Form(
+        key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+        child: Column(
+          children: [
+            Icon(Icons.account_circle_outlined, size: 40),
+            SizedBox(height: 16),
+            Text(
+              localizations.account_login,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
+            ),
+            SizedBox(height: 8),
+            Text(localizations.enter_company_credentials, textAlign: TextAlign.center),
+            SizedBox(height: 16),
+            // EMAIL FIELD
+            TextFormField(
+              controller: _emailController,
+              keyboardType: TextInputType.emailAddress,
+              textCapitalization: TextCapitalization.none,
+              autocorrect: false,
+              validator: (val) => _validateEmail(val, localizations),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.email_outlined),
+                hintText: localizations.email_address,
               ),
-              SizedBox(height: 8),
-              Text(MicheleLibLocalizations.of(context)!.enter_company_credentials, textAlign: TextAlign.center),
-              SizedBox(height: 16),
-              TextField(
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.email_outlined),
-                  hintText: MicheleLibLocalizations.of(context)!.email_address,
+            ),
+            SizedBox(height: 16),
+            // PASSWORD FIELD
+            TextFormField(
+              controller: _passwordController,
+              keyboardType: TextInputType.visiblePassword,
+              obscureText: _obscurePassword,
+              textCapitalization: TextCapitalization.none,
+              autocorrect: false,
+              enableSuggestions: false,
+              validator: (val) => _validatePassword(val, localizations),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.password_outlined),
+                hintText: localizations.password,
+                suffixIcon: IconButton(
+                  icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                  onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                 ),
               ),
-              SizedBox(height: 16),
-              TextField(
-                controller: _passwordController,
-                keyboardType: TextInputType.visiblePassword,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.password_outlined),
-                  hintText: MicheleLibLocalizations.of(context)!.password,
-                ),
-              ),
-              SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () {
-                  //ref.read(netCoreAuthNotifierProvider.notifier).loginWithCredentials("saccomannomichele@gmail.com", "Casciotta0!")
-                },
-                style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
-                child: Text(MicheleLibLocalizations.of(context)!.login, textAlign: TextAlign.center),
-              ),
-            ],
-          ),
-        );
-      },
+            ),
+            SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _submitForm,
+              style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
+              child: Text(localizations.login, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
+      ),
     );
+  }
+
+  String? _validateEmail(String? value, MicheleLibLocalizations localizations) {
+    if (value == null || value.trim().isEmpty) {
+      return localizations.empty_email_error;
+    }
+    if (!_emailRegExp.hasMatch(value.trim())) {
+      return localizations.invalid_email_error;
+    }
+    return null;
+  }
+
+  String? _validatePassword(String? value, MicheleLibLocalizations localizations) {
+    if (value == null || value.isEmpty) {
+      return localizations.empty_password_error;
+    }
+    return null;
+  }
+
+  void _submitForm() {
+    if (_formKey.currentState?.validate() ?? false) {
+      // final email = _emailController.text.trim();
+      // final password = _passwordController.text;
+
+      // Execute login action
+      // ref.read(netCoreAuthNotifierProvider.notifier).loginWithCredentials(email, password);
+    }
   }
 }

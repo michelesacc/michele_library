@@ -107,4 +107,13 @@ class MicheleLibLocalizationsEn extends MicheleLibLocalizations {
 
   @override
   String get password => 'Password';
+
+  @override
+  String get empty_password_error => 'Please enter your password';
+
+  @override
+  String get empty_email_error => 'Please enter an email address';
+
+  @override
+  String get invalid_email_error => 'Please enter a valid email address';
 }

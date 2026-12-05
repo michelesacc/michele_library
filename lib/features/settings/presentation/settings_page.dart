@@ -27,17 +27,19 @@ class SettingsPage extends StatelessWidget {
       margin: EdgeInsets.all(16),
       child: Column(
         children: [
-          SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (LibraryConfig.useFirebaseLogin) LoginWidget(),
-                if (LibraryConfig.useNetCoreLogin) NetCoreCredentialsLoginWidget(),
-                if (LibraryConfig.useFirebaseLogin || LibraryConfig.useNetCoreLogin) Divider(thickness: 2),
-                PrivacyWidget(),
-                TermsAndConditionsWidget(),
-                AppVersionWidget(),
-              ],
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (LibraryConfig.useFirebaseLogin) LoginWidget(),
+                  if (LibraryConfig.useNetCoreLogin) NetCoreCredentialsLoginWidget(),
+                  if (LibraryConfig.useFirebaseLogin || LibraryConfig.useNetCoreLogin) Divider(thickness: 2),
+                  PrivacyWidget(),
+                  TermsAndConditionsWidget(),
+                  AppVersionWidget(),
+                ],
+              ),
             ),
           ),
         ],

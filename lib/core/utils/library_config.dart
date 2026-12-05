@@ -7,48 +7,41 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LibraryConfig {
-  /// true to use the app's login screen
-  static late bool useLogin;
+  /// true to use the app's Firebase login screen
+  static late bool useFirebaseLogin;
 
-  /// true to use the bottom navigation bar in the presentation page
+  /// true to use the bottom navigation bar in the home page, if false, Settings Icon will be in the App Bar
   static late bool useBottomNavigationBar;
 
   /// true to force the user to log in on the app's presentation screen
   static late bool forceLogin;
 
-  /// true to force access to the app only for authorized users
+  /// true to force access to the app only for authorized users after login
   static late bool forceAccess;
 
-  /// true to show a detail page for the user
-  static late bool userDetailsPage;
-
-  /// true to show cars page
-  static late bool showCars;
-
-  /// `useLogin` true to use the app's login screen.
+  /// `useFirebaseLogin` true to use the app's Firebase login screen
+  ///
+  /// `googleClientId` the "clientId" from Firebase to use for the GoogleProvider
+  ///
+  /// `useBottomNavigationBar` true to use the bottom navigation bar in the home page,
+  /// if false, Settings Icon will be in the App Bar. Standard value is true.
   ///
   /// `forceLogin` true to force the user to log in on the app's presentation screen. Standard value is false.
   ///
-  /// `forceAccess` true to force access to the app only for authorized users. Standard value is false.
-  ///
-  /// `showCars` true to show cars page.
+  /// `forceAccess`true to force access to the app only for authorized users after login. Standard value is false.
   static void initialize({
-    required bool useLogin,
+    required bool useFirebaseLogin,
     String? googleClientId,
     bool useBottomNavigationBar = true,
     bool forceLogin = false,
     bool forceAccess = false,
-    bool userDetailsPage = true,
-    bool showCars = false,
   }) {
-    LibraryConfig.useLogin = useLogin;
+    LibraryConfig.useFirebaseLogin = useFirebaseLogin;
     LibraryConfig.useBottomNavigationBar = useBottomNavigationBar;
     LibraryConfig.forceLogin = forceLogin;
     LibraryConfig.forceAccess = forceAccess;
-    LibraryConfig.userDetailsPage = userDetailsPage;
-    LibraryConfig.showCars = showCars;
 
-    if (useLogin || forceLogin) {
+    if (useFirebaseLogin) {
       FirebaseUIAuth.configureProviders([
         if (googleClientId?.trim().isNotEmpty ?? false) GoogleProvider(clientId: googleClientId!),
         if (!kIsWeb && Platform.isIOS) AppleProvider(),
@@ -68,7 +61,7 @@ class LibraryConfig {
   /// `appTitle`  the App title for the library
   /// `privacy`  App privacy url
   /// `terms`  App terms and conditions url
-  /// `privacyAndTermsLocalized`  App privacy and terms and conditions url need localization
+  /// `privacyAndTermsLocalized`  App "privacy" and "terms and conditions" urls need languages localization.
   static void setStrings({
     String? appTitle,
     String privacy = "https://aitas-it.web.app/privacy",
@@ -97,5 +90,20 @@ class LibraryConfig {
     LibraryConfig.privacy = privacy;
 
     LibraryConfig.terms = terms;
+  }
+
+  /// true to show user detail page, if false user configuration will be in the users list. Standard value is false.
+  static late bool userDetailsPage;
+
+  /// true to show cars page (example standard call for Firebase Firestore). Standard value is false.
+  static late bool showCars;
+
+  /// `userDetailsPage` true to show user detail page,
+  /// if false user configuration will be in the users list. Standard value is false.
+  ///
+  /// `showCars` true to show cars page (example standard call for Firebase Firestore).
+  static void setFirestoreConfig({bool userDetailsPage = false, bool showCars = false}) {
+    LibraryConfig.userDetailsPage = userDetailsPage;
+    LibraryConfig.showCars = showCars;
   }
 }

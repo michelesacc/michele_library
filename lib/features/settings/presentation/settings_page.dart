@@ -26,7 +26,7 @@ class SettingsPage extends StatelessWidget {
       margin: EdgeInsets.all(16),
       child: Column(
         children: [
-          if (LibraryConfig.useLogin || LibraryConfig.forceLogin) LoginWidget(),
+          if (LibraryConfig.useFirebaseLogin) LoginWidget(),
           PrivacyWidget(),
           TermsAndConditionsWidget(),
           AppVersionWidget(),

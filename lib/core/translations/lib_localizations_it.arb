@@ -2,7 +2,7 @@
   "@@locale": "it",
   "app_name": "Michele Library",
   "home": "Home",
-  "force_login": "Accedi all'app",
+  "force_login": "Devi effettuare l'accesso per utilizzare l'app",
   "logout": "Esci",
   "welcome": "Benvenuto",
   "settings": "Impostazioni",

@@ -1,24 +1,52 @@
 import 'package:dio/dio.dart';
+import 'package:michele_library/core/utils/library_config.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../data/models/net_core_config.dart';
 import '../../data/net_core_auth_repository_impl.dart';
 import '../../domain/net_core_auth_repository.dart';
 import '../../domain/usecases/net_core_auth_use_cases.dart';
 
 part 'net_core_auth_provider.g.dart';
 
+/// Provider for the .NET Core Auth API Base URL.
+/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
 @riverpod
-NetCoreAuthRepository netCoreAuth(Ref ref) {
-  final dio = Dio(
+NetCoreConfig netCoreConfig(Ref ref) {
+  if (LibraryConfig.netCoreConfig != null) {
+    return LibraryConfig.netCoreConfig!;
+  }
+  throw UnimplementedError(
+    'netCoreBaseUrlProvider must be overridden in ProviderScope or initialized via LibraryConfig.',
+  );
+}
+
+/// Dedicated provider for the Dio HTTP client instance.
+@riverpod
+Dio netCoreDio(Ref ref) {
+  final netCoreConfig = ref.watch(netCoreConfigProvider);
+  return Dio(
     BaseOptions(
-      baseUrl: "https://unixcont.it/unixcontai",
-      connectTimeout: Duration(seconds: 30),
-      receiveTimeout: Duration(seconds: 15),
-      sendTimeout: Duration(seconds: 15),
+      baseUrl: netCoreConfig.netCoreBaseUrl,
+      connectTimeout: ((netCoreConfig.connectTimeoutSeconds ?? 0) <= 0)
+          ? null
+          : Duration(seconds: netCoreConfig.connectTimeoutSeconds!),
+      receiveTimeout: ((netCoreConfig.receiveTimeoutSeconds ?? 0) <= 0)
+          ? null
+          : Duration(seconds: netCoreConfig.receiveTimeoutSeconds!),
+      sendTimeout: ((netCoreConfig.sendTimeoutSeconds ?? 0) <= 0)
+          ? null
+          : Duration(seconds: netCoreConfig.sendTimeoutSeconds!),
       headers: const <String, String>{'Accept': 'application/json', 'Content-Type': 'application/json'},
     ),
   );
-  return NetCoreAuthRepositoryImpl(dio: dio);
+}
+
+@riverpod
+NetCoreAuthRepository netCoreAuth(Ref ref) {
+  final dio = ref.watch(netCoreDioProvider);
+  final netCoreConfig = ref.watch(netCoreConfigProvider);
+  return NetCoreAuthRepositoryImpl(dio: dio, authUrl: netCoreConfig.netCoreAuthUrl);
 }
 
 @riverpod

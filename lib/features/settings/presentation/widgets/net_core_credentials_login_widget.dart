@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:michele_library/core/translations/generated/lib_localizations.dart';
+import 'package:michele_library/features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 class NetCoreCredentialsLoginWidget extends ConsumerStatefulWidget {
   const NetCoreCredentialsLoginWidget({super.key});
@@ -111,11 +112,10 @@ class _NetCoreCredentialsLoginWidgetState extends ConsumerState<NetCoreCredentia
 
   void _submitForm() {
     if (_formKey.currentState?.validate() ?? false) {
-      // final email = _emailController.text.trim();
-      // final password = _passwordController.text;
+      final email = _emailController.text.trim();
+      final password = _passwordController.text;
 
-      // Execute login action
-      // ref.read(netCoreAuthNotifierProvider.notifier).loginWithCredentials(email, password);
+      ref.read(netCoreAuthNotifierProvider.notifier).loginWithCredentials(email, password);
     }
   }
 }

@@ -6,14 +6,15 @@ import '../domain/net_core_auth_repository.dart';
 
 class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository {
   final Dio dio;
+  final String authUrl;
 
-  NetCoreAuthRepositoryImpl({required this.dio});
+  NetCoreAuthRepositoryImpl({required this.dio, required this.authUrl});
 
   @override
   Future<void> loginWithCredentials(String email, String password) async {
     try {
       final response = await dio.post<dynamic>(
-        'login',
+        authUrl,
         data: LoginRequest(email: email, password: password).toJson(),
       );
       debugPrint(response.toString());

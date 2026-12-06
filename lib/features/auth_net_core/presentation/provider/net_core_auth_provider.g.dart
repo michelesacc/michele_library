@@ -8,6 +8,99 @@ part of 'net_core_auth_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Provider for the .NET Core Auth API Base URL.
+/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+
+@ProviderFor(netCoreConfig)
+final netCoreConfigProvider = NetCoreConfigProvider._();
+
+/// Provider for the .NET Core Auth API Base URL.
+/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+
+final class NetCoreConfigProvider
+    extends $FunctionalProvider<NetCoreConfig, NetCoreConfig, NetCoreConfig>
+    with $Provider<NetCoreConfig> {
+  /// Provider for the .NET Core Auth API Base URL.
+  /// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+  NetCoreConfigProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'netCoreConfigProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$netCoreConfigHash();
+
+  @$internal
+  @override
+  $ProviderElement<NetCoreConfig> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  NetCoreConfig create(Ref ref) {
+    return netCoreConfig(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NetCoreConfig value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NetCoreConfig>(value),
+    );
+  }
+}
+
+String _$netCoreConfigHash() => r'093034598bda946f20065dafc35561dbe6548e8f';
+
+/// Dedicated provider for the Dio HTTP client instance.
+
+@ProviderFor(netCoreDio)
+final netCoreDioProvider = NetCoreDioProvider._();
+
+/// Dedicated provider for the Dio HTTP client instance.
+
+final class NetCoreDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
+    with $Provider<Dio> {
+  /// Dedicated provider for the Dio HTTP client instance.
+  NetCoreDioProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'netCoreDioProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$netCoreDioHash();
+
+  @$internal
+  @override
+  $ProviderElement<Dio> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Dio create(Ref ref) {
+    return netCoreDio(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Dio value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Dio>(value),
+    );
+  }
+}
+
+String _$netCoreDioHash() => r'e31e0097b20e1228c0a18eb7bb40766b022d8c58';
 
 @ProviderFor(netCoreAuth)
 final netCoreAuthProvider = NetCoreAuthProvider._();
@@ -54,7 +147,7 @@ final class NetCoreAuthProvider
   }
 }
 
-String _$netCoreAuthHash() => r'4e579ebc90dd9c650389d923f1609f158a98c64e';
+String _$netCoreAuthHash() => r'0adfb27ee576085f30c21bd4ff067b4b9bc215bf';
 
 @ProviderFor(loginWithCredentialsUseCase)
 final loginWithCredentialsUseCaseProvider =

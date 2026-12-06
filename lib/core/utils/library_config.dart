@@ -6,12 +6,17 @@ import 'package:firebase_ui_oauth_google/firebase_ui_oauth_google.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth_net_core/data/models/net_core_config.dart';
+
 class LibraryConfig {
   /// true to use the app's Firebase login screen
   static late bool useFirebaseLogin;
 
   /// true to use the app's .Net Core login screen
   static late bool useNetCoreLogin;
+
+  /// to configure all the .NET Core parameters
+  static late NetCoreConfig? netCoreConfig;
 
   /// true to use the bottom navigation bar in the home page, if false, Settings Icon will be in the App Bar
   static late bool useBottomNavigationBar;
@@ -24,9 +29,11 @@ class LibraryConfig {
 
   /// `useFirebaseLogin` true to use the app's Firebase login screen
   ///
+  /// `googleClientId` the "clientId" from Firebase to use for the GoogleProvider
+  ///
   /// `useNetCoreLogin` true to use the app's .Net Core login screen
   ///
-  /// `googleClientId` the "clientId" from Firebase to use for the GoogleProvider
+  /// `netCoreConfig` to configure all the .NET Core parameters
   ///
   /// `useBottomNavigationBar` true to use the bottom navigation bar in the home page,
   /// if false, Settings Icon will be in the App Bar. Standard value is true.
@@ -36,14 +43,16 @@ class LibraryConfig {
   /// `forceAccess`true to force access to the app only for authorized users after login. Standard value is false.
   static void initialize({
     required bool useFirebaseLogin,
-    required bool useNetCoreLogin,
     String? googleClientId,
+    required bool useNetCoreLogin,
+    NetCoreConfig? netCoreConfig,
     bool useBottomNavigationBar = true,
     bool forceLogin = false,
     bool forceAccess = false,
   }) {
     LibraryConfig.useFirebaseLogin = useFirebaseLogin;
     LibraryConfig.useNetCoreLogin = useNetCoreLogin;
+    LibraryConfig.netCoreConfig = netCoreConfig;
     LibraryConfig.useBottomNavigationBar = useBottomNavigationBar;
     LibraryConfig.forceLogin = forceLogin;
     LibraryConfig.forceAccess = forceAccess;

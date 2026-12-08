@@ -34,6 +34,22 @@ mixin FirestoreHelp {
         .map((snapshot) => snapshot.data());
   }
 
+  Future<T?> readOne<T>(
+    FirebaseFirestore instance,
+    String collectionPath,
+    FromFirestore<T> fromFirestore,
+    ToFirestore<T> toFirestore,
+    String path,
+    Source? source,
+  ) async {
+    return (await instance
+            .collection(collectionPath)
+            .withConverter(fromFirestore: fromFirestore, toFirestore: toFirestore)
+            .doc(path)
+            .get((source != null) ? GetOptions(source: Source.server) : null))
+        .data();
+  }
+
   Stream<List<T>> watchAll<T>(
     FirebaseFirestore instance,
     String collectionPath,

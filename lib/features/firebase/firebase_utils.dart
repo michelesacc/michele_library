@@ -71,6 +71,14 @@ class FirebaseUtils {
         // (App Attest provider is only available on iOS 14.0+, macOS 14.0+)
         providerApple: kDebugMode ? AppleDebugProvider(debugToken: debugToken) : AppleAppAttestProvider(),
       );
+
+      // Warm up and wait for the App Check token before starting the UI / Firestore listeners
+      try {
+        final token = await FirebaseAppCheck.instance.getToken(true);
+        debugPrint('AppCheck token successfully retrieved: $token');
+      } catch (e) {
+        debugPrint('AppCheck token fetch error: $e');
+      }
     } catch (e) {
       debugPrint(e.toString());
     }

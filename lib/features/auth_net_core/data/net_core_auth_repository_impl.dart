@@ -30,13 +30,14 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
   @override
   Future<NetCoreConfig?> readConfig(String path, String doc) {
     if (_firestore != null) {
-      return read(
+      return readOne(
         _firestore,
         path,
         NetCoreConfig.fromFirestore,
         (NetCoreConfig elem, options) => elem.toFirestore(),
         doc,
-      ).first;
+        Source.server,
+      );
     } else {
       return Future.value();
     }

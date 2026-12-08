@@ -79,7 +79,7 @@ class LibraryConfig {
   static late String privacy;
 
   /// App terms and conditions url
-  static late String terms;
+  static late String termsAndConditions;
 
   /// `appTitle`  the App title for the library
   /// `privacy`  App privacy url
@@ -87,12 +87,20 @@ class LibraryConfig {
   /// `privacyAndTermsLocalized`  App "privacy" and "terms and conditions" urls need languages localization.
   static void setStrings({
     String? appTitle,
-    String privacy = "https://aitas-it.web.app/privacy",
-    String terms = "https://aitas-it.web.app/terms",
+    String? privacy,
+    String? termsAndConditions,
     BuildContext? privacyAndTermsLocalized,
   }) {
     if (appTitle != null) {
       LibraryConfig.appTitle = appTitle;
+    }
+
+    if (privacy?.trim().isEmpty ?? true) {
+      privacy = "https://aitas-it.web.app/privacy";
+    }
+
+    if (termsAndConditions?.trim().isEmpty ?? true) {
+      termsAndConditions = "https://aitas-it.web.app/terms";
     }
 
     if (privacyAndTermsLocalized != null) {
@@ -105,14 +113,14 @@ class LibraryConfig {
         languageCodeDotHtml = ".html";
       }
 
-      privacy = privacy + languageCodeDotHtml;
+      privacy = privacy! + languageCodeDotHtml;
 
-      terms = terms + languageCodeDotHtml;
+      termsAndConditions = termsAndConditions! + languageCodeDotHtml;
     }
 
-    LibraryConfig.privacy = privacy;
+    LibraryConfig.privacy = privacy!;
 
-    LibraryConfig.terms = terms;
+    LibraryConfig.termsAndConditions = termsAndConditions!;
   }
 
   /// true to show user detail page, if false user configuration will be in the users list. Standard value is false.

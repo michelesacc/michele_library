@@ -20,7 +20,7 @@ class TermsAndConditionsWidget extends StatelessWidget {
         ),
         InkWell(
           onTap: () async {
-            Uri url = Uri.parse(LibraryConfig.terms);
+            Uri url = Uri.parse(LibraryConfig.termsAndConditions);
             await launchUrl(url, mode: LaunchMode.inAppBrowserView);
           },
           borderRadius: BorderRadius.all(Radius.circular(16)),

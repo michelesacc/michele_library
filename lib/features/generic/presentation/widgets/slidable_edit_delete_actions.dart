@@ -1,5 +1,6 @@
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:material_ui/material_ui.dart';
+
 import '../../../../core/translations/generated/lib_localizations.dart';
 
 class SlidableEditDeleteActions extends StatelessWidget {
@@ -20,6 +21,8 @@ class SlidableEditDeleteActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return Slidable(
       key: ValueKey(slidableIndex),
       endActionPane: ActionPane(
@@ -31,14 +34,14 @@ class SlidableEditDeleteActions extends StatelessWidget {
               backgroundColor: Colors.blueGrey,
               foregroundColor: Colors.white,
               icon: Icons.edit_rounded,
-              label: MicheleLibLocalizations.of(context)!.edit,
+              label: localizations.edit,
             ),
           SlidableAction(
             onPressed: onPressedDeleteAction,
             backgroundColor: Colors.red,
             foregroundColor: Colors.white,
             icon: Icons.delete_rounded,
-            label: MicheleLibLocalizations.of(context)!.delete,
+            label: localizations.delete,
           ),
         ],
       ),

@@ -48,6 +48,8 @@ class HomePage extends StatelessWidget {
   }
 
   Widget _bottomNavigationBar(BuildContext context) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return ValueListenableBuilder<int>(
       valueListenable: _selectedIndex,
       builder: (BuildContext context, int index, Widget? child) {
@@ -58,12 +60,12 @@ class HomePage extends StatelessWidget {
             NavigationDestination(
               selectedIcon: Icon(Icons.home),
               icon: Icon(Icons.home_outlined),
-              label: MicheleLibLocalizations.of(context)!.home,
+              label: localizations.home,
             ),
             NavigationDestination(
               selectedIcon: Icon(Icons.settings),
               icon: Icon(Icons.settings_outlined),
-              label: MicheleLibLocalizations.of(context)!.settings,
+              label: localizations.settings,
             ),
           ],
         );

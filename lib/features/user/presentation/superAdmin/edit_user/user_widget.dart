@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../core/utils/library_config.dart';
 import '../../../../../core/translations/generated/lib_localizations.dart';
+import '../../../../../core/utils/library_config.dart';
 import '../../../data/models/firestore_user.dart';
 import '../../provider/user_provider.dart';
 
@@ -19,6 +19,8 @@ class EditUserWidget extends ConsumerWidget {
     if (item.uid == null || item.uid == currentUserUid) {
       return Container();
     }
+
+    final localizations = MicheleLibLocalizations.of(context)!;
 
     final userAsync = ref.watch(userAccessProvider(item.uid!));
 
@@ -57,7 +59,7 @@ class EditUserWidget extends ConsumerWidget {
                     Column(
                       children: [
                         Text(
-                          MicheleLibLocalizations.of(context)!.enable_user,
+                          localizations.enable_user,
                           style: TextStyle(fontSize: Theme.of(context).textTheme.bodySmall?.fontSize),
                         ),
                         Switch(
@@ -76,7 +78,7 @@ class EditUserWidget extends ConsumerWidget {
                     Column(
                       children: [
                         Text(
-                          MicheleLibLocalizations.of(context)!.admin,
+                          localizations.admin,
                           style: TextStyle(fontSize: Theme.of(context).textTheme.bodySmall?.fontSize),
                         ),
                         Switch(
@@ -112,8 +114,8 @@ class EditUserWidget extends ConsumerWidget {
                         ),
                         child: Text(
                           (user?.company?.trim().isNotEmpty ?? false)
-                              ? MicheleLibLocalizations.of(context)!.company_up
-                              : MicheleLibLocalizations.of(context)!.add_company,
+                              ? localizations.company_up
+                              : localizations.add_company,
                           textAlign: TextAlign.center,
                         ),
                       ),

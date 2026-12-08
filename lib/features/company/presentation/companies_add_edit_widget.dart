@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../core/translations/generated/lib_localizations.dart';
 import '../data/models/company.dart';
 import 'provider/company_provider.dart';
-import '../../../core/translations/generated/lib_localizations.dart';
 
 class CompanyAddEditWidget extends ConsumerWidget {
   final String appBarTitle;
@@ -17,6 +18,8 @@ class CompanyAddEditWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(title: Text(appBarTitle)),
       body: Card(
@@ -35,7 +38,7 @@ class CompanyAddEditWidget extends ConsumerWidget {
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(),
-                        hintText: MicheleLibLocalizations.of(context)!.enter_company_hint,
+                        hintText: localizations.enter_company_hint,
                       ),
                     ),
                   ),
@@ -68,7 +71,7 @@ class CompanyAddEditWidget extends ConsumerWidget {
                         alignment: Alignment.center,
                         padding: EdgeInsets.all(16),
                       ),
-                      child: Text(MicheleLibLocalizations.of(context)!.save, textAlign: TextAlign.center),
+                      child: Text(localizations.save, textAlign: TextAlign.center),
                     ),
                   ),
                 ),

@@ -8,13 +8,15 @@ class TermsAndConditionsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            MicheleLibLocalizations.of(context)!.terms_and_conditions,
+            localizations.terms_and_conditions,
             style: TextStyle(fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize, fontWeight: .bold),
           ),
         ),
@@ -30,7 +32,7 @@ class TermsAndConditionsWidget extends StatelessWidget {
               children: [
                 Icon(Icons.admin_panel_settings_outlined),
                 SizedBox(width: 16),
-                Expanded(child: Text(MicheleLibLocalizations.of(context)!.read_terms_and_conditions)),
+                Expanded(child: Text(localizations.read_terms_and_conditions)),
                 SizedBox(width: 16),
                 Icon(Icons.arrow_forward_rounded),
               ],

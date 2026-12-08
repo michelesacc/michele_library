@@ -40,6 +40,8 @@ class HomeWidget extends ConsumerWidget {
   }
 
   Widget _forceLoginWidget(BuildContext context) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return Card(
       margin: EdgeInsets.all(16),
       child: Center(
@@ -50,7 +52,7 @@ class HomeWidget extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  MicheleLibLocalizations.of(context)!.force_login,
+                  localizations.force_login,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
                 ),
@@ -58,7 +60,7 @@ class HomeWidget extends ConsumerWidget {
                 ElevatedButton(
                   onPressed: forceLoginButtonOnPressed,
                   style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
-                  child: Text(MicheleLibLocalizations.of(context)!.login, textAlign: TextAlign.center),
+                  child: Text(localizations.login, textAlign: TextAlign.center),
                 ),
               ],
             ),

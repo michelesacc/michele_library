@@ -9,6 +9,8 @@ class LoginWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = MicheleLibLocalizations.of(context)!;
+
     return Container(
       margin: EdgeInsets.all(16),
       child: Consumer(
@@ -25,7 +27,7 @@ class LoginWidget extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () => context.push('/login'),
                   style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
-                  child: Text(MicheleLibLocalizations.of(context)!.force_login, textAlign: TextAlign.center),
+                  child: Text(localizations.force_login, textAlign: TextAlign.center),
                 ),
                 SizedBox(height: 16),
                 Divider(thickness: 2),
@@ -38,7 +40,7 @@ class LoginWidget extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(MicheleLibLocalizations.of(context)!.welcome),
+                    Text(localizations.welcome),
                     SizedBox(width: 4),
                     Text(
                       authState.value?.email ?? authState.value?.phoneNumber ?? "",
@@ -50,7 +52,7 @@ class LoginWidget extends StatelessWidget {
                 ElevatedButton(
                   onPressed: () => ref.read(authNotifierProvider.notifier).signOut(),
                   style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
-                  child: Text(MicheleLibLocalizations.of(context)!.logout, textAlign: TextAlign.center),
+                  child: Text(localizations.logout, textAlign: TextAlign.center),
                 ),
               ],
             );

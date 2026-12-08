@@ -28,7 +28,7 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
   }
 
   @override
-  Stream<NetCoreConfig?> readConfig(String path, String doc) {
+  Future<NetCoreConfig?> readConfig(String path, String doc) {
     if (_firestore != null) {
       return read(
         _firestore,
@@ -36,9 +36,9 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
         NetCoreConfig.fromFirestore,
         (NetCoreConfig elem, options) => elem.toFirestore(),
         doc,
-      );
+      ).first;
     } else {
-      return Stream.empty();
+      return Future.value();
     }
   }
 }

@@ -301,9 +301,9 @@ final class ReadNetCoreConfigProvider
         $FunctionalProvider<
           AsyncValue<NetCoreConfig?>,
           NetCoreConfig?,
-          Stream<NetCoreConfig?>
+          FutureOr<NetCoreConfig?>
         >
-    with $FutureModifier<NetCoreConfig?>, $StreamProvider<NetCoreConfig?> {
+    with $FutureModifier<NetCoreConfig?>, $FutureProvider<NetCoreConfig?> {
   ReadNetCoreConfigProvider._({
     required ReadNetCoreConfigFamily super.from,
     required (String, String) super.argument,
@@ -327,12 +327,12 @@ final class ReadNetCoreConfigProvider
 
   @$internal
   @override
-  $StreamProviderElement<NetCoreConfig?> $createElement(
+  $FutureProviderElement<NetCoreConfig?> $createElement(
     $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Stream<NetCoreConfig?> create(Ref ref) {
+  FutureOr<NetCoreConfig?> create(Ref ref) {
     final argument = this.argument as (String, String);
     return readNetCoreConfig(ref, argument.$1, argument.$2);
   }
@@ -348,10 +348,10 @@ final class ReadNetCoreConfigProvider
   }
 }
 
-String _$readNetCoreConfigHash() => r'f271e1744a9a5d0d24f07699d6fbfeeb11980116';
+String _$readNetCoreConfigHash() => r'9b07f4faee0730d42f72b780bef764132e933290';
 
 final class ReadNetCoreConfigFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<NetCoreConfig?>, (String, String)> {
+    with $FunctionalFamilyOverride<FutureOr<NetCoreConfig?>, (String, String)> {
   ReadNetCoreConfigFamily._()
     : super(
         retry: null,

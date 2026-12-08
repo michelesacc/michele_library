@@ -15,5 +15,5 @@ class ReadConfigUseCase {
 
   ReadConfigUseCase(this._repository);
 
-  Stream<NetCoreConfig?> call(String path, String doc) => _repository.readConfig(path, doc) as Stream<NetCoreConfig?>;
+  Future<NetCoreConfig?> call(String path, String doc) => _repository.readConfig(path, doc) as Future<NetCoreConfig?>;
 }

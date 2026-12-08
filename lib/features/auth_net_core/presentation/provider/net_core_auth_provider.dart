@@ -79,6 +79,6 @@ ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
 }
 
 @riverpod
-Stream<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
+Future<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
   return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
 }

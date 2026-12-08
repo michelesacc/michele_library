@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class NetCoreConfig {
   /// .NET Core API Base URL
   final String netCoreBaseUrl;
@@ -17,9 +19,18 @@ class NetCoreConfig {
 
   NetCoreConfig({
     required this.netCoreBaseUrl,
-    required this.connectTimeoutSeconds,
-    required this.receiveTimeoutSeconds,
-    required this.sendTimeoutSeconds,
+    this.connectTimeoutSeconds = 30,
+    this.receiveTimeoutSeconds = 15,
+    this.sendTimeoutSeconds = 15,
     required this.netCoreAuthUrl,
   });
+
+  factory NetCoreConfig.fromFirestore(DocumentSnapshot<Map<String, dynamic>> snapshot, SnapshotOptions? options) {
+    final data = snapshot.data();
+    return NetCoreConfig(netCoreBaseUrl: data?['base'], netCoreAuthUrl: data?['login']);
+  }
+
+  Map<String, dynamic> toFirestore() {
+    return {"base": netCoreBaseUrl, "login": netCoreAuthUrl};
+  }
 }

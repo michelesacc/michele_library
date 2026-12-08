@@ -9,6 +9,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/auth_net_core/data/models/net_core_config.dart';
 
 class LibraryConfig {
+  /// true to use Firebase
+  static late bool useFirebase;
+
   /// true to use the app's Firebase login screen
   static late bool useFirebaseLogin;
 
@@ -27,6 +30,8 @@ class LibraryConfig {
   /// true to force access to the app only for authorized users after login
   static late bool forceAccess;
 
+  /// `useFirebase` true to use Firebase
+  ///
   /// `useFirebaseLogin` true to use the app's Firebase login screen
   ///
   /// `googleClientId` the "clientId" from Firebase to use for the GoogleProvider
@@ -42,6 +47,7 @@ class LibraryConfig {
   ///
   /// `forceAccess`true to force access to the app only for authorized users after login. Standard value is false.
   static void initialize({
+    bool useFirebase = false,
     required bool useFirebaseLogin,
     String? googleClientId,
     required bool useNetCoreLogin,
@@ -50,6 +56,7 @@ class LibraryConfig {
     bool forceLogin = false,
     bool forceAccess = false,
   }) {
+    LibraryConfig.useFirebase = useFirebase;
     LibraryConfig.useFirebaseLogin = useFirebaseLogin;
     LibraryConfig.useNetCoreLogin = useNetCoreLogin;
     LibraryConfig.netCoreConfig = netCoreConfig;
@@ -121,5 +128,10 @@ class LibraryConfig {
   static void setFirestoreConfig({bool userDetailsPage = false, bool showCars = false}) {
     LibraryConfig.userDetailsPage = userDetailsPage;
     LibraryConfig.showCars = showCars;
+  }
+
+  /// to configure all the .NET Core parameters
+  static void setNetCoreConfig(NetCoreConfig netCoreConfig) {
+    LibraryConfig.netCoreConfig = netCoreConfig;
   }
 }

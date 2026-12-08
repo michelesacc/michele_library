@@ -100,7 +100,7 @@ final class NetCoreDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$netCoreDioHash() => r'e31e0097b20e1228c0a18eb7bb40766b022d8c58';
+String _$netCoreDioHash() => r'5accbb7818ea190c89875c673380c7a01176b1d3';
 
 @ProviderFor(netCoreAuth)
 final netCoreAuthProvider = NetCoreAuthProvider._();
@@ -147,7 +147,7 @@ final class NetCoreAuthProvider
   }
 }
 
-String _$netCoreAuthHash() => r'0adfb27ee576085f30c21bd4ff067b4b9bc215bf';
+String _$netCoreAuthHash() => r'5aef1b9f0c44b25ae342bdc81ccf0c5163169f92';
 
 @ProviderFor(loginWithCredentialsUseCase)
 final loginWithCredentialsUseCaseProvider =
@@ -243,4 +243,127 @@ abstract class _$NetCoreAuthNotifier extends $AsyncNotifier<void> {
             >;
     return element.handleCreate(ref, build);
   }
+}
+
+@ProviderFor(readNetCoreConfigUseCase)
+final readNetCoreConfigUseCaseProvider = ReadNetCoreConfigUseCaseProvider._();
+
+final class ReadNetCoreConfigUseCaseProvider
+    extends
+        $FunctionalProvider<
+          ReadConfigUseCase,
+          ReadConfigUseCase,
+          ReadConfigUseCase
+        >
+    with $Provider<ReadConfigUseCase> {
+  ReadNetCoreConfigUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'readNetCoreConfigUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$readNetCoreConfigUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<ReadConfigUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ReadConfigUseCase create(Ref ref) {
+    return readNetCoreConfigUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ReadConfigUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ReadConfigUseCase>(value),
+    );
+  }
+}
+
+String _$readNetCoreConfigUseCaseHash() =>
+    r'5763462dce143e70b27f89ce0bab8aabae7f934f';
+
+@ProviderFor(readNetCoreConfig)
+final readNetCoreConfigProvider = ReadNetCoreConfigFamily._();
+
+final class ReadNetCoreConfigProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<NetCoreConfig?>,
+          NetCoreConfig?,
+          Stream<NetCoreConfig?>
+        >
+    with $FutureModifier<NetCoreConfig?>, $StreamProvider<NetCoreConfig?> {
+  ReadNetCoreConfigProvider._({
+    required ReadNetCoreConfigFamily super.from,
+    required (String, String) super.argument,
+  }) : super(
+         retry: null,
+         name: r'readNetCoreConfigProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$readNetCoreConfigHash();
+
+  @override
+  String toString() {
+    return r'readNetCoreConfigProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<NetCoreConfig?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<NetCoreConfig?> create(Ref ref) {
+    final argument = this.argument as (String, String);
+    return readNetCoreConfig(ref, argument.$1, argument.$2);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ReadNetCoreConfigProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$readNetCoreConfigHash() => r'f271e1744a9a5d0d24f07699d6fbfeeb11980116';
+
+final class ReadNetCoreConfigFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<NetCoreConfig?>, (String, String)> {
+  ReadNetCoreConfigFamily._()
+    : super(
+        retry: null,
+        name: r'readNetCoreConfigProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ReadNetCoreConfigProvider call(String path, String doc) =>
+      ReadNetCoreConfigProvider._(argument: (path, doc), from: this);
+
+  @override
+  String toString() => r'readNetCoreConfigProvider';
 }

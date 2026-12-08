@@ -1,5 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
 import 'package:michele_library/core/utils/library_config.dart';
+import 'package:michele_library/features/firebase/presentation/provider/firebase_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/models/net_core_config.dart';
@@ -44,9 +46,13 @@ Dio netCoreDio(Ref ref) {
 
 @riverpod
 NetCoreAuthRepository netCoreAuth(Ref ref) {
+  FirebaseFirestore? firestore;
+  if (LibraryConfig.useFirebase) {
+    firestore = ref.watch(firestoreProvider);
+  }
   final dio = ref.watch(netCoreDioProvider);
   final netCoreConfig = ref.watch(netCoreConfigProvider);
-  return NetCoreAuthRepositoryImpl(dio: dio, authUrl: netCoreConfig.netCoreAuthUrl);
+  return NetCoreAuthRepositoryImpl(firestore: firestore, dio: dio, authUrl: netCoreConfig.netCoreAuthUrl);
 }
 
 @riverpod
@@ -65,4 +71,14 @@ class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => ref.read(loginWithCredentialsUseCaseProvider)(email, password));
   }
+}
+
+@riverpod
+ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
+  return ReadConfigUseCase(ref.watch(netCoreAuthProvider));
+}
+
+@riverpod
+Stream<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
+  return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
 }

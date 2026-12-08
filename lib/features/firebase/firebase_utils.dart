@@ -17,6 +17,7 @@ class FirebaseUtils {
     FirebaseOptions? options,
     bool crashlyticsOn = true,
     bool appCheckOn = true,
+    String? debugToken,
     bool appCheckWebOn = false,
   }) async {
     try {
@@ -27,7 +28,7 @@ class FirebaseUtils {
       }
 
       if (appCheckOn) {
-        initAppCheck(appCheckWebOn: appCheckWebOn);
+        await initAppCheck(appCheckWebOn: appCheckWebOn, debugToken: debugToken);
       }
     } catch (e) {
       debugPrint(e.toString());
@@ -50,7 +51,7 @@ class FirebaseUtils {
     }
   }
 
-  static void initAppCheck({bool appCheckWebOn = true}) async {
+  static Future<void> initAppCheck({bool appCheckWebOn = true, String? debugToken}) async {
     try {
       await FirebaseAppCheck.instance.activate(
         // You can also use a `ReCaptchaEnterpriseProvider` provider instance as an argument for `webProvider`
@@ -60,7 +61,7 @@ class FirebaseUtils {
         // 1. Debug provider
         // 2. Safety Net provider
         // 3. Play Integrity provider
-        providerAndroid: kDebugMode ? AndroidDebugProvider() : AndroidPlayIntegrityProvider(),
+        providerAndroid: kDebugMode ? AndroidDebugProvider(debugToken: debugToken) : AndroidPlayIntegrityProvider(),
         // Default provider for iOS/macOS is the Device Check provider. You can use the "AppleProvider" enum to choose
         // your preferred provider. Choose from:
         // 1. Debug provider
@@ -68,7 +69,7 @@ class FirebaseUtils {
         // 3. App Attest provider
         // 4. App Attest provider with fallback to Device Check provider
         // (App Attest provider is only available on iOS 14.0+, macOS 14.0+)
-        providerApple: kDebugMode ? AppleDebugProvider() : AppleAppAttestProvider(),
+        providerApple: kDebugMode ? AppleDebugProvider(debugToken: debugToken) : AppleAppAttestProvider(),
       );
     } catch (e) {
       debugPrint(e.toString());

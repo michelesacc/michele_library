@@ -4,7 +4,9 @@ import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:firebase_ui_oauth_apple/firebase_ui_oauth_apple.dart';
 import 'package:firebase_ui_oauth_google/firebase_ui_oauth_google.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:michele_library/features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 import '../../features/auth_net_core/data/models/net_core_config.dart';
 
@@ -141,5 +143,41 @@ class LibraryConfig {
   /// to configure all the .NET Core parameters
   static void setNetCoreConfig(NetCoreConfig netCoreConfig) {
     LibraryConfig.netCoreConfig = netCoreConfig;
+  }
+
+  static void getRemoteNetCoreConfig(WidgetRef ref, String? netCoreSettingBase, String? netCoreSettingPath) {
+    if (netCoreSettingBase != null && netCoreSettingPath != null) {
+      final netCoreConfig = ref.watch(readNetCoreConfigProvider(netCoreSettingBase, netCoreSettingPath));
+      netCoreConfig.when(
+        loading: () => debugPrint('NetCoreConfig loading...'),
+        error: (err, stack) => debugPrint('NetCoreConfig error: $err\n$stack'),
+        data: (updatedConfig) {
+          debugPrint('NetCoreConfig data received:  ');
+          debugPrint(updatedConfig.toString());
+          if (updatedConfig != null) {
+            LibraryConfig.netCoreConfig = NetCoreConfig(
+              netCoreBaseUrl: updatedConfig.netCoreBaseUrl,
+              connectTimeoutSeconds: 30,
+              receiveTimeoutSeconds: 15,
+              sendTimeoutSeconds: 15,
+              netCoreAuthUrl: updatedConfig.netCoreAuthUrl,
+              netCorePrivacyUrl: updatedConfig.netCorePrivacyUrl,
+              netCoreTermsAndConditionsUrl: updatedConfig.netCoreTermsAndConditionsUrl,
+            );
+
+            LibraryConfig.setStrings(
+              privacy: updatedConfig.netCorePrivacyUrl,
+              termsAndConditions: updatedConfig.netCoreTermsAndConditionsUrl,
+            );
+
+            // Invalidate providers so they pick up the new configuration
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              ref.invalidate(netCoreConfigProvider);
+              ref.invalidate(netCoreDioProvider);
+            });
+          }
+        },
+      );
+    }
   }
 }

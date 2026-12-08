@@ -48,7 +48,15 @@ class NetCoreConfig {
       "base": netCoreBaseUrl,
       "login": netCoreAuthUrl,
       "privacy": netCorePrivacyUrl,
-      "terms": netCoreTermsAndConditionsUrl,
+      "terms_conditions": netCoreTermsAndConditionsUrl,
     };
+  }
+
+  @override
+  String toString() {
+    return 'NetCoreConfig{netCoreBaseUrl: $netCoreBaseUrl, connectTimeoutSeconds: $connectTimeoutSeconds, '
+        'receiveTimeoutSeconds: $receiveTimeoutSeconds, sendTimeoutSeconds: $sendTimeoutSeconds, '
+        'netCoreAuthUrl: $netCoreAuthUrl, netCorePrivacyUrl: $netCorePrivacyUrl, '
+        'netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
   }
 }

@@ -1,6 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
 import 'package:michele_library/core/utils/library_config.dart';
+import 'package:michele_library/features/auth_net_core/data/auth_interceptor_impl.dart';
+import 'package:michele_library/features/auth_net_core/data/token_storage_repository_impl.dart';
+import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
+import 'package:michele_library/features/auth_net_core/domain/usecases/token_storage_use_cases.dart';
 import 'package:michele_library/features/firebase/presentation/provider/firebase_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -23,11 +27,19 @@ NetCoreConfig netCoreConfig(Ref ref) {
   );
 }
 
+@riverpod
+TokenStorageRepository tokenStorage(Ref ref) {
+  // Override this in main.dart after initializing or return instance
+  return TokenStorageRepositoryImpl();
+}
+
 /// Dedicated provider for the Dio HTTP client instance.
 @riverpod
 Dio netCoreDio(Ref ref) {
   final netCoreConfig = ref.watch(netCoreConfigProvider);
-  return Dio(
+  final tokenStorage = ref.watch(tokenStorageProvider);
+
+  final dio = Dio(
     BaseOptions(
       baseUrl: netCoreConfig.netCoreBaseUrl,
       connectTimeout: ((netCoreConfig.connectTimeoutSeconds ?? 0) <= 0)
@@ -39,9 +51,23 @@ Dio netCoreDio(Ref ref) {
       sendTimeout: ((netCoreConfig.sendTimeoutSeconds ?? 0) <= 0)
           ? null
           : Duration(seconds: netCoreConfig.sendTimeoutSeconds!),
-      headers: const <String, String>{'Accept': 'application/json', 'Content-Type': 'application/json'},
+      headers: const <String, String>{
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
     ),
   );
+
+  // Attach interceptor
+  dio.interceptors.add(
+    AuthInterceptorImpl(
+      tokenStorage: tokenStorage,
+      dio: dio,
+      refreshUrl: netCoreConfig.netCoreAuthRefreshUrl,
+    ),
+  );
+
+  return dio;
 }
 
 @riverpod
@@ -50,9 +76,27 @@ NetCoreAuthRepository netCoreAuth(Ref ref) {
   if (LibraryConfig.useFirebase) {
     firestore = ref.watch(firestoreProvider);
   }
+
   final dio = ref.watch(netCoreDioProvider);
   final netCoreConfig = ref.watch(netCoreConfigProvider);
-  return NetCoreAuthRepositoryImpl(firestore: firestore, dio: dio, authUrl: netCoreConfig.netCoreAuthUrl);
+  final tokenStorage = ref.watch(tokenStorageProvider);
+
+  return NetCoreAuthRepositoryImpl(
+    firestore: firestore,
+    tokenStorage: tokenStorage,
+    dio: dio,
+    authUrl: netCoreConfig.netCoreAuthUrl,
+  );
+}
+
+@riverpod
+ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
+  return ReadConfigUseCase(ref.watch(netCoreAuthProvider));
+}
+
+@riverpod
+Future<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
+  return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
 }
 
 @riverpod
@@ -69,16 +113,28 @@ class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
 
   Future<void> loginWithCredentials(String email, String password) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => ref.read(loginWithCredentialsUseCaseProvider)(email, password));
+    state = await AsyncValue.guard(
+      () => ref.read(loginWithCredentialsUseCaseProvider)(email, password),
+    );
   }
 }
 
 @riverpod
-ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
-  return ReadConfigUseCase(ref.watch(netCoreAuthProvider));
+IsAuthenticatedUseCase isAuthenticatedUseCase(Ref ref) {
+  return IsAuthenticatedUseCase(ref.watch(tokenStorageProvider));
 }
 
 @riverpod
-Future<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
-  return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
+bool isAuthenticated(Ref ref) {
+  return ref.watch(isAuthenticatedUseCaseProvider)();
+}
+
+@riverpod
+LogoutUseCase logoutUseCase(Ref ref) {
+  return LogoutUseCase(ref.watch(tokenStorageProvider));
+}
+
+@riverpod
+Future<void> logout(Ref ref) {
+  return ref.watch(logoutUseCaseProvider)();
 }

@@ -17,6 +17,9 @@ class NetCoreConfig {
   /// .NET Core Auth URL
   final String netCoreAuthUrl;
 
+  /// .NET Core Auth Refresh URL
+  final String netCoreAuthRefreshUrl;
+
   /// AITAS privacy URL
   final String? netCorePrivacyUrl;
 
@@ -29,15 +32,20 @@ class NetCoreConfig {
     this.receiveTimeoutSeconds = 15,
     this.sendTimeoutSeconds = 15,
     required this.netCoreAuthUrl,
+    required this.netCoreAuthRefreshUrl,
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });
 
-  factory NetCoreConfig.fromFirestore(DocumentSnapshot<Map<String, dynamic>> snapshot, SnapshotOptions? options) {
+  factory NetCoreConfig.fromFirestore(
+    DocumentSnapshot<Map<String, dynamic>> snapshot,
+    SnapshotOptions? options,
+  ) {
     final data = snapshot.data();
     return NetCoreConfig(
       netCoreBaseUrl: data?['base'],
       netCoreAuthUrl: data?['login'],
+      netCoreAuthRefreshUrl: data?['refresh'],
       netCorePrivacyUrl: data?['privacy'],
       netCoreTermsAndConditionsUrl: data?['terms_conditions'],
     );
@@ -47,6 +55,7 @@ class NetCoreConfig {
     return {
       "base": netCoreBaseUrl,
       "login": netCoreAuthUrl,
+      "refresh": netCoreAuthRefreshUrl,
       "privacy": netCorePrivacyUrl,
       "terms_conditions": netCoreTermsAndConditionsUrl,
     };
@@ -56,7 +65,8 @@ class NetCoreConfig {
   String toString() {
     return 'NetCoreConfig{netCoreBaseUrl: $netCoreBaseUrl, connectTimeoutSeconds: $connectTimeoutSeconds, '
         'receiveTimeoutSeconds: $receiveTimeoutSeconds, sendTimeoutSeconds: $sendTimeoutSeconds, '
-        'netCoreAuthUrl: $netCoreAuthUrl, netCorePrivacyUrl: $netCorePrivacyUrl, '
+        'netCoreAuthUrl: $netCoreAuthUrl, netCoreAuthRefreshUrl: $netCoreAuthRefreshUrl, '
+        'netCorePrivacyUrl: $netCorePrivacyUrl, '
         'netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
   }
 }

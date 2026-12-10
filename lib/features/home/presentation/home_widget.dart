@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:michele_library/features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 import '../../../core/translations/generated/lib_localizations.dart';
 import '../../../core/utils/library_config.dart';
@@ -22,7 +23,10 @@ class HomeWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (LibraryConfig.forceLogin) {
       if (LibraryConfig.useNetCoreLogin) {
-        return _forceLoginWidget(context);
+        bool isAuthenticated = ref.watch(isAuthenticatedProvider);
+        if (!isAuthenticated) {
+          return _forceLoginWidget(context);
+        }
       } else if (LibraryConfig.useFirebaseLogin) {
         final auth = ref.read(authNotifierProvider.notifier);
         if (auth.isLoggedOut()) {

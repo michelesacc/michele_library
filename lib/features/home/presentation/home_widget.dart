@@ -12,26 +12,37 @@ class HomeWidget extends ConsumerWidget {
   final Widget? child;
   final VoidCallback? forceLoginButtonOnPressed;
 
-  const HomeWidget({super.key, required this.child, this.forceLoginButtonOnPressed});
+  const HomeWidget({
+    super.key,
+    required this.child,
+    this.forceLoginButtonOnPressed,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (LibraryConfig.forceLogin) {
-      final auth = ref.read(authNotifierProvider.notifier);
-      if (auth.isLoggedOut()) {
+      if (LibraryConfig.useNetCoreLogin) {
         return _forceLoginWidget(context);
-      } else if (LibraryConfig.forceAccess) {
-        final userAccess = ref.watch(userAccessProvider(auth.getCurrentUserUid()!));
+      } else if (LibraryConfig.useFirebaseLogin) {
+        final auth = ref.read(authNotifierProvider.notifier);
+        if (auth.isLoggedOut()) {
+          return _forceLoginWidget(context);
+        } else if (LibraryConfig.forceAccess) {
+          final userAccess = ref.watch(
+            userAccessProvider(auth.getCurrentUserUid()!),
+          );
 
-        if (userAccess.isLoading) {
-          return _progressWidget(context);
-        } else if (userAccess.value == null || !(userAccess.value?.isEnabled() ?? false)) {
-          return _loggedInForceAccessWidget(context);
-        }
-        if (userAccess.value?.isSuperAdmin() ?? false) {
-          return SuperAdminWidget();
-        } else if (userAccess.value?.isAdmin() ?? false) {
-          return AdminWidget();
+          if (userAccess.isLoading) {
+            return _progressWidget(context);
+          } else if (userAccess.value == null ||
+              !(userAccess.value?.isEnabled() ?? false)) {
+            return _loggedInForceAccessWidget(context);
+          }
+          if (userAccess.value?.isSuperAdmin() ?? false) {
+            return SuperAdminWidget();
+          } else if (userAccess.value?.isAdmin() ?? false) {
+            return AdminWidget();
+          }
         }
       }
     }
@@ -54,12 +65,20 @@ class HomeWidget extends ConsumerWidget {
                 Text(
                   localizations.force_login,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
+                  style: TextStyle(
+                    fontSize: Theme.of(context)
+                        .textTheme
+                        .headlineMedium
+                        ?.fontSize,
+                  ),
                 ),
                 SizedBox(height: 32),
                 ElevatedButton(
                   onPressed: forceLoginButtonOnPressed,
-                  style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
+                  style: ElevatedButton.styleFrom(
+                    alignment: Alignment.center,
+                    padding: EdgeInsets.all(16),
+                  ),
                   child: Text(localizations.login, textAlign: TextAlign.center),
                 ),
               ],
@@ -84,7 +103,9 @@ class HomeWidget extends ConsumerWidget {
         child: Text(
           MicheleLibLocalizations.of(context)!.force_access,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize),
+          style: TextStyle(
+            fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize,
+          ),
         ),
       ),
     );
@@ -96,7 +117,10 @@ class HomeWidget extends ConsumerWidget {
       child: Center(
         child: Text(
           LibraryConfig.appTitle,
-          style: TextStyle(fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize, fontWeight: .bold),
+          style: TextStyle(
+            fontSize: Theme.of(context).textTheme.bodyLarge?.fontSize,
+            fontWeight: .bold,
+          ),
         ),
       ),
     );

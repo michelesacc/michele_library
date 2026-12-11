@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../../core/translations/generated/lib_localizations.dart';
 import '../../../../../core/utils/library_config.dart';
-import '../../../data/models/firestore_user.dart';
+import '../../../domain/entities/user_entity.dart';
 import '../../provider/user_provider.dart';
 
 class EditUserWidget extends ConsumerWidget {
   final String? currentUserUid;
-  final FirestoreUser item;
+  final UserEntity item;
   final Function()? onTapUser;
 
   const EditUserWidget({super.key, this.currentUserUid, required this.item, this.onTapUser});
@@ -28,7 +28,7 @@ class EditUserWidget extends ConsumerWidget {
       loading: () => const CircularProgressIndicator(),
       error: (err, stack) => Container(),
       data: (user) {
-        FirestoreUser value = item.copyWith(company: user?.company);
+        UserEntity value = item.copyWith(company: user?.company);
 
         if (LibraryConfig.userDetailsPage) {
           return Card(
@@ -99,7 +99,7 @@ class EditUserWidget extends ConsumerWidget {
                         onPressed: () async {
                           String? company = await context.push('/company', extra: user?.company);
 
-                          FirestoreUser value = item.copyWith(company: company);
+                          UserEntity value = item.copyWith(company: company);
 
                           if (isUserAdminOrSuperAdmin) {
                             ref.read(userNotifierProvider.notifier).makeAdminUser(value);

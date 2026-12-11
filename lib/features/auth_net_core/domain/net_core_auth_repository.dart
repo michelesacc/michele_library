@@ -1,5 +1,7 @@
-abstract class NetCoreAuthRepository {
-  Future loginWithCredentials(String email, String password);
+import 'entities/net_core_config_entity.dart';
 
-  Future readConfig(String path, String doc);
+abstract class NetCoreAuthRepository {
+  Future<void> loginWithCredentials(String email, String password);
+
+  Future<NetCoreConfigEntity?> readConfig(String path, String doc);
 }

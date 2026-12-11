@@ -1,5 +1,4 @@
-import 'package:michele_library/features/auth_net_core/data/models/net_core_config.dart';
-
+import '../entities/net_core_config_entity.dart';
 import '../net_core_auth_repository.dart';
 
 class NetCoreLoginWithCredentialsUseCase {
@@ -15,5 +14,5 @@ class ReadConfigUseCase {
 
   ReadConfigUseCase(this._repository);
 
-  Future<NetCoreConfig?> call(String path, String doc) => _repository.readConfig(path, doc) as Future<NetCoreConfig?>;
+  Future<NetCoreConfigEntity?> call(String path, String doc) => _repository.readConfig(path, doc);
 }

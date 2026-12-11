@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../../features/user/data/models/firestore_user.dart';
+import '../../../domain/entities/user_entity.dart';
 import 'user_widget.dart';
 
 class UserDetailPage extends ConsumerWidget {
   final String appBarTitle;
-  final FirestoreUser item;
+  final UserEntity item;
 
   const UserDetailPage({super.key, required this.appBarTitle, required this.item});
 

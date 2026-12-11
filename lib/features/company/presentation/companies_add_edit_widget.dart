@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/translations/generated/lib_localizations.dart';
-import '../data/models/company.dart';
+import '../domain/entities/company_entity.dart';
 import 'provider/company_provider.dart';
 
 class CompanyAddEditWidget extends ConsumerWidget {
   final String appBarTitle;
-  final Company? value;
+  final CompanyEntity? value;
   final _companyNameController = TextEditingController();
 
   CompanyAddEditWidget({super.key, required this.appBarTitle, this.value}) {
@@ -56,9 +56,9 @@ class CompanyAddEditWidget extends ConsumerWidget {
                           String companyName =
                               "${_companyNameController.text[0].toUpperCase()}${_companyNameController.text.substring(1)}";
 
-                          Company object = (value != null)
+                          CompanyEntity object = (value != null)
                               ? value!.copyWith(name: companyName)
-                              : Company(name: companyName);
+                              : CompanyEntity(name: companyName);
 
                           await ref.read(companyNotifierProvider.notifier).saveCompany(object);
 

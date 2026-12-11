@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/translations/generated/lib_localizations.dart';
 import '../../features/auth_firebase/presentation/login_page.dart';
 import '../../features/car/presentation/cars_list_widget.dart';
-import '../../features/company/data/models/company.dart';
+import '../../features/company/domain/entities/company_entity.dart';
 import '../../features/company/presentation/companies_add_edit_widget.dart';
 import '../../features/company/presentation/companies_list_widget.dart';
 import '../../features/home/presentation/home_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
-import '../../features/user/data/models/firestore_user.dart';
+import '../../features/user/domain/entities/user_entity.dart';
 import '../../features/user/presentation/superAdmin/edit_user/user_detail_page.dart';
 import '../../features/user/presentation/superAdmin/edit_user/users_list_widget.dart';
 import '../utils/library_config.dart';
@@ -57,7 +57,7 @@ class LibraryRouter {
           GoRoute(
             path: '/detail',
             builder: (BuildContext context, GoRouterState state) {
-              FirestoreUser user = state.extra as FirestoreUser;
+              UserEntity user = state.extra as UserEntity;
               return UserDetailPage(appBarTitle: MicheleLibLocalizations.of(context)!.edit, item: user);
             },
           ),
@@ -79,7 +79,7 @@ class LibraryRouter {
           GoRoute(
             path: '/add',
             builder: (BuildContext context, GoRouterState state) {
-              Company? company = state.extra != null ? state.extra as Company : null;
+              CompanyEntity? company = state.extra != null ? state.extra as CompanyEntity : null;
               String title = MicheleLibLocalizations.of(context)!.company;
               return CompanyAddEditWidget(
                 appBarTitle: MicheleLibLocalizations.of(context)!.add_a_new(title),

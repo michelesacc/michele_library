@@ -1,9 +1,11 @@
-abstract class CompanyRepository<T> {
-  Future createCompany(String name);
+import 'entities/company_entity.dart';
 
-  Stream<List<T>> readAllCompanies();
+abstract class CompanyRepository {
+  Future<void> createCompany(String name);
 
-  Future createUpdateCompany(T value);
+  Stream<List<CompanyEntity>> readAllCompanies();
+
+  Future<void> createUpdateCompany(CompanyEntity value);
 
   Future<bool> deleteCompany(String id);
 }

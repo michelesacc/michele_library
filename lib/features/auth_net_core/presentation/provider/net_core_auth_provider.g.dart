@@ -250,11 +250,13 @@ final readNetCoreConfigProvider = ReadNetCoreConfigFamily._();
 final class ReadNetCoreConfigProvider
     extends
         $FunctionalProvider<
-          AsyncValue<NetCoreConfig?>,
-          NetCoreConfig?,
-          FutureOr<NetCoreConfig?>
+          AsyncValue<NetCoreConfigEntity?>,
+          NetCoreConfigEntity?,
+          FutureOr<NetCoreConfigEntity?>
         >
-    with $FutureModifier<NetCoreConfig?>, $FutureProvider<NetCoreConfig?> {
+    with
+        $FutureModifier<NetCoreConfigEntity?>,
+        $FutureProvider<NetCoreConfigEntity?> {
   ReadNetCoreConfigProvider._({
     required ReadNetCoreConfigFamily super.from,
     required (String, String) super.argument,
@@ -278,12 +280,12 @@ final class ReadNetCoreConfigProvider
 
   @$internal
   @override
-  $FutureProviderElement<NetCoreConfig?> $createElement(
+  $FutureProviderElement<NetCoreConfigEntity?> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<NetCoreConfig?> create(Ref ref) {
+  FutureOr<NetCoreConfigEntity?> create(Ref ref) {
     final argument = this.argument as (String, String);
     return readNetCoreConfig(ref, argument.$1, argument.$2);
   }
@@ -299,10 +301,14 @@ final class ReadNetCoreConfigProvider
   }
 }
 
-String _$readNetCoreConfigHash() => r'9b07f4faee0730d42f72b780bef764132e933290';
+String _$readNetCoreConfigHash() => r'78cb51edfe3ccccccc3568ef35b0f4c2015f0991';
 
 final class ReadNetCoreConfigFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<NetCoreConfig?>, (String, String)> {
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<NetCoreConfigEntity?>,
+          (String, String)
+        > {
   ReadNetCoreConfigFamily._()
     : super(
         retry: null,
@@ -532,7 +538,7 @@ final class NetCoreAuthNotifierProvider
 }
 
 String _$netCoreAuthNotifierHash() =>
-    r'2cf06ab172f12d1ef25149884a02b5b3b7b86b6a';
+    r'c0b802f33f4e53a40d998dad5150b6ef2c7c1bc6';
 
 abstract class _$NetCoreAuthNotifier extends $AsyncNotifier<void> {
   FutureOr<void> build();

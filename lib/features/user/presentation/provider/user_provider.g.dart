@@ -13,13 +13,8 @@ part of 'user_provider.dart';
 final userProvider = UserProvider._();
 
 final class UserProvider
-    extends
-        $FunctionalProvider<
-          UserRepository<User, FirestoreUser>,
-          UserRepository<User, FirestoreUser>,
-          UserRepository<User, FirestoreUser>
-        >
-    with $Provider<UserRepository<User, FirestoreUser>> {
+    extends $FunctionalProvider<UserRepository, UserRepository, UserRepository>
+    with $Provider<UserRepository> {
   UserProvider._()
     : super(
         from: null,
@@ -36,27 +31,24 @@ final class UserProvider
 
   @$internal
   @override
-  $ProviderElement<UserRepository<User, FirestoreUser>> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  $ProviderElement<UserRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
-  UserRepository<User, FirestoreUser> create(Ref ref) {
+  UserRepository create(Ref ref) {
     return user(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(UserRepository<User, FirestoreUser> value) {
+  Override overrideWithValue(UserRepository value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<UserRepository<User, FirestoreUser>>(
-        value,
-      ),
+      providerOverride: $SyncValueProvider<UserRepository>(value),
     );
   }
 }
 
-String _$userHash() => r'337d390e9429b349b7c15f1e97b75a2847530595';
+String _$userHash() => r'289776965bf621efb12b3953f3d7843516ba65ec';
 
 @ProviderFor(createUserUseCase)
 final createUserUseCaseProvider = CreateUserUseCaseProvider._();
@@ -249,13 +241,13 @@ final userAccessProvider = UserAccessFamily._();
 final class UserAccessProvider
     extends
         $FunctionalProvider<
-          AsyncValue<EnabledFirestoreUser?>,
-          EnabledFirestoreUser?,
-          Stream<EnabledFirestoreUser?>
+          AsyncValue<EnabledUserEntity?>,
+          EnabledUserEntity?,
+          Stream<EnabledUserEntity?>
         >
     with
-        $FutureModifier<EnabledFirestoreUser?>,
-        $StreamProvider<EnabledFirestoreUser?> {
+        $FutureModifier<EnabledUserEntity?>,
+        $StreamProvider<EnabledUserEntity?> {
   UserAccessProvider._({
     required UserAccessFamily super.from,
     required String super.argument,
@@ -279,12 +271,12 @@ final class UserAccessProvider
 
   @$internal
   @override
-  $StreamProviderElement<EnabledFirestoreUser?> $createElement(
+  $StreamProviderElement<EnabledUserEntity?> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<EnabledFirestoreUser?> create(Ref ref) {
+  Stream<EnabledUserEntity?> create(Ref ref) {
     final argument = this.argument as String;
     return userAccess(ref, argument);
   }
@@ -300,10 +292,10 @@ final class UserAccessProvider
   }
 }
 
-String _$userAccessHash() => r'8565dd8689123f20c4103296725de96264d5769f';
+String _$userAccessHash() => r'd97bc3843fd2fa6d6424c4b4d3210820676cbb18';
 
 final class UserAccessFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<EnabledFirestoreUser?>, String> {
+    with $FunctionalFamilyOverride<Stream<EnabledUserEntity?>, String> {
   UserAccessFamily._()
     : super(
         retry: null,
@@ -326,13 +318,11 @@ final usersGetAllProvider = UsersGetAllProvider._();
 final class UsersGetAllProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<FirestoreUser>>,
-          List<FirestoreUser>,
-          Stream<List<FirestoreUser>>
+          AsyncValue<List<UserEntity>>,
+          List<UserEntity>,
+          Stream<List<UserEntity>>
         >
-    with
-        $FutureModifier<List<FirestoreUser>>,
-        $StreamProvider<List<FirestoreUser>> {
+    with $FutureModifier<List<UserEntity>>, $StreamProvider<List<UserEntity>> {
   UsersGetAllProvider._()
     : super(
         from: null,
@@ -349,17 +339,17 @@ final class UsersGetAllProvider
 
   @$internal
   @override
-  $StreamProviderElement<List<FirestoreUser>> $createElement(
+  $StreamProviderElement<List<UserEntity>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<FirestoreUser>> create(Ref ref) {
+  Stream<List<UserEntity>> create(Ref ref) {
     return usersGetAll(ref);
   }
 }
 
-String _$usersGetAllHash() => r'c215da5ce1313a77707c0c80e31617d85a327fe0';
+String _$usersGetAllHash() => r'df1350117e4e41cc0ddb8681ac98cf6f484002f9';
 
 @ProviderFor(UserNotifier)
 final userNotifierProvider = UserNotifierProvider._();
@@ -385,7 +375,7 @@ final class UserNotifierProvider
   UserNotifier create() => UserNotifier();
 }
 
-String _$userNotifierHash() => r'0b0ac655afabfe4efadda4845f828b5393c69433';
+String _$userNotifierHash() => r'5d0be3cebbe33de78961739e924e3cc0014cf1af';
 
 abstract class _$UserNotifier extends $AsyncNotifier<void> {
   FutureOr<void> build();

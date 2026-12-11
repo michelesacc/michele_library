@@ -1,9 +1,15 @@
-abstract class UserRepository<T, V> {
-  Future<void> createUser(T user);
+import 'entities/user_entity.dart';
 
-  Stream readAllUsers();
+abstract class UserRepository {
+  Future<void> createUser({
+    required String uid,
+    String? email,
+    String? phoneNumber,
+  });
 
-  Stream userAccessChanges(String uid);
+  Stream<List<UserEntity>> readAllUsers();
 
-  Future<void> updateAccessUser(V value, {bool enable = false, bool admin = false});
+  Stream<EnabledUserEntity?> userAccessChanges(String uid);
+
+  Future<void> updateAccessUser(UserEntity value, {bool enable = false, bool admin = false});
 }

@@ -266,7 +266,7 @@ final class AuthStateProvider
   }
 }
 
-String _$authStateHash() => r'dcacf6e81ddb293b9d8324c204d883bfa485666c';
+String _$authStateHash() => r'63a941c64c1cd8cd29c42b0249229c298daf1418';
 
 @ProviderFor(AuthNotifier)
 final authNotifierProvider = AuthNotifierProvider._();

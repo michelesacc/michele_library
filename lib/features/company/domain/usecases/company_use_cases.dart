@@ -1,23 +1,23 @@
-import '../../data/models/company.dart';
 import '../company_repository.dart';
+import '../entities/company_entity.dart';
 
 class SaveCompanyUseCase {
-  final CompanyRepository<Company> _repository;
+  final CompanyRepository _repository;
   SaveCompanyUseCase(this._repository);
 
-  Future<void> call(Company company) => _repository.createUpdateCompany(company);
+  Future<void> call(CompanyEntity company) => _repository.createUpdateCompany(company);
 }
 
 class DeleteCompanyUseCase {
-  final CompanyRepository<Company> _repository;
+  final CompanyRepository _repository;
   DeleteCompanyUseCase(this._repository);
 
   Future<bool> call(String id) => _repository.deleteCompany(id);
 }
 
 class GetCompaniesUseCase {
-  final CompanyRepository<Company> _repository;
+  final CompanyRepository _repository;
   GetCompaniesUseCase(this._repository);
 
-  Stream<List<Company>> call() => _repository.readAllCompanies();
+  Stream<List<CompanyEntity>> call() => _repository.readAllCompanies();
 }

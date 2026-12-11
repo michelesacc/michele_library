@@ -15,11 +15,11 @@ final companyProvider = CompanyProvider._();
 final class CompanyProvider
     extends
         $FunctionalProvider<
-          CompanyRepository<Company>,
-          CompanyRepository<Company>,
-          CompanyRepository<Company>
+          CompanyRepository,
+          CompanyRepository,
+          CompanyRepository
         >
-    with $Provider<CompanyRepository<Company>> {
+    with $Provider<CompanyRepository> {
   CompanyProvider._()
     : super(
         from: null,
@@ -36,25 +36,25 @@ final class CompanyProvider
 
   @$internal
   @override
-  $ProviderElement<CompanyRepository<Company>> $createElement(
+  $ProviderElement<CompanyRepository> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  CompanyRepository<Company> create(Ref ref) {
+  CompanyRepository create(Ref ref) {
     return company(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(CompanyRepository<Company> value) {
+  Override overrideWithValue(CompanyRepository value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<CompanyRepository<Company>>(value),
+      providerOverride: $SyncValueProvider<CompanyRepository>(value),
     );
   }
 }
 
-String _$companyHash() => r'a402cb33fc7ea4277c5c0070df42824b12bf6a87';
+String _$companyHash() => r'd0cbad040e3da644a7f1ac7135146e60fd850db0';
 
 @ProviderFor(saveCompanyUseCase)
 final saveCompanyUseCaseProvider = SaveCompanyUseCaseProvider._();
@@ -206,11 +206,13 @@ final companiesGetAllProvider = CompaniesGetAllProvider._();
 final class CompaniesGetAllProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<Company>>,
-          List<Company>,
-          Stream<List<Company>>
+          AsyncValue<List<CompanyEntity>>,
+          List<CompanyEntity>,
+          Stream<List<CompanyEntity>>
         >
-    with $FutureModifier<List<Company>>, $StreamProvider<List<Company>> {
+    with
+        $FutureModifier<List<CompanyEntity>>,
+        $StreamProvider<List<CompanyEntity>> {
   CompaniesGetAllProvider._()
     : super(
         from: null,
@@ -227,17 +229,17 @@ final class CompaniesGetAllProvider
 
   @$internal
   @override
-  $StreamProviderElement<List<Company>> $createElement(
+  $StreamProviderElement<List<CompanyEntity>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<Company>> create(Ref ref) {
+  Stream<List<CompanyEntity>> create(Ref ref) {
     return companiesGetAll(ref);
   }
 }
 
-String _$companiesGetAllHash() => r'492ed570be5bf31756e7e5a886eec3582b3b1f1d';
+String _$companiesGetAllHash() => r'f93368cfa8ee51f89ca2960d7754352820493e2e';
 
 @ProviderFor(CompanyNotifier)
 final companyNotifierProvider = CompanyNotifierProvider._();
@@ -263,7 +265,7 @@ final class CompanyNotifierProvider
   CompanyNotifier create() => CompanyNotifier();
 }
 
-String _$companyNotifierHash() => r'7184a289009eca616e441b6d70f7022a52295d8c';
+String _$companyNotifierHash() => r'3788498ecad392e80e67ad26b908d1d9e26d7ab1';
 
 abstract class _$CompanyNotifier extends $AsyncNotifier<void> {
   FutureOr<void> build();

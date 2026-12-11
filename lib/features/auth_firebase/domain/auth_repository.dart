@@ -3,7 +3,7 @@ abstract class AuthRepository {
 
   bool isLoggedOut();
 
-  Stream authStateChanges();
+  Stream<dynamic> authStateChanges();
 
-  Future signOut();
+  Future<void> signOut();
 }

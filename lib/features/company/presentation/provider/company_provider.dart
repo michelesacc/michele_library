@@ -1,14 +1,15 @@
-import '../../../../features/firebase/presentation/provider/firebase_providers.dart';
-import '../../data/company_repository_impl.dart';
-import '../../data/models/company.dart';
-import '../../domain/company_repository.dart';
-import '../../domain/usecases/company_use_cases.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import '../../../../features/firebase/data/provider/firebase_providers.dart';
+import '../../data/company_repository_impl.dart';
+import '../../domain/company_repository.dart';
+import '../../domain/entities/company_entity.dart';
+import '../../domain/usecases/company_use_cases.dart';
 
 part 'company_provider.g.dart';
 
 @riverpod
-CompanyRepository<Company> company(Ref ref) {
+CompanyRepository company(Ref ref) {
   return CompanyRepositoryImpl(ref.watch(firestoreProvider));
 }
 
@@ -28,7 +29,7 @@ GetCompaniesUseCase getCompaniesUseCase(Ref ref) {
 }
 
 @riverpod
-Stream<List<Company>> companiesGetAll(Ref ref) {
+Stream<List<CompanyEntity>> companiesGetAll(Ref ref) {
   return ref.watch(getCompaniesUseCaseProvider)();
 }
 
@@ -39,7 +40,7 @@ class CompanyNotifier extends _$CompanyNotifier {
     // no-op
   }
 
-  Future<void> saveCompany(Company value) async {
+  Future<void> saveCompany(CompanyEntity value) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => ref.read(saveCompanyUseCaseProvider)(value));
   }

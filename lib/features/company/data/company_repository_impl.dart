@@ -1,9 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../firebase/data/firestore_mixin.dart';
-import 'models/company.dart';
 import '../domain/company_repository.dart';
+import '../domain/entities/company_entity.dart';
+import 'models/company.dart';
 
-class CompanyRepositoryImpl with FirestoreHelp implements CompanyRepository<Company> {
+class CompanyRepositoryImpl with FirestoreHelp implements CompanyRepository {
   final String _companiesCollectionName = "companies";
 
   late final FirebaseFirestore _firestore;
@@ -23,29 +24,30 @@ class CompanyRepositoryImpl with FirestoreHelp implements CompanyRepository<Comp
   }
 
   @override
-  Stream<List<Company>> readAllCompanies() {
+  Stream<List<CompanyEntity>> readAllCompanies() {
     return watchAll(
       _firestore,
       _companiesCollectionName,
       Company.fromFirestore,
       (Company elem, options) => elem.toFirestore(),
       orderBy: "name",
-    );
+    ).map((list) => list.map((dto) => dto.toEntity()).toList());
   }
 
   @override
-  Future<void> createUpdateCompany(Company value) async {
-    if (value.id?.trim().isNotEmpty ?? false) {
+  Future<void> createUpdateCompany(CompanyEntity value) async {
+    final dto = Company.fromEntity(value);
+    if (dto.id?.trim().isNotEmpty ?? false) {
       await update(
         _firestore,
         _companiesCollectionName,
         Company.fromFirestore,
         (Company elem, options) => elem.toFirestore(),
-        value.id!,
-        value,
+        dto.id!,
+        dto,
       );
-    } else if (value.name.trim().isNotEmpty) {
-      await createCompany(value.name);
+    } else if (dto.name.trim().isNotEmpty) {
+      await createCompany(dto.name);
     }
   }
 

@@ -1,5 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
-
 import '../auth_repository.dart';
 
 class SignOutUseCase {
@@ -31,5 +29,5 @@ class AuthStateChangesUseCase {
 
   AuthStateChangesUseCase(this._repository);
 
-  Stream<User?> call() => _repository.authStateChanges() as Stream<User?>;
+  Stream<dynamic> call() => _repository.authStateChanges();
 }

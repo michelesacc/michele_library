@@ -1,11 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:michele_library/features/auth_net_core/data/models/login_request.dart';
 import 'package:michele_library/features/auth_net_core/data/models/login_response.dart';
 import 'package:michele_library/features/auth_net_core/data/models/net_core_config.dart';
 import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
 
 import '../../firebase/data/firestore_mixin.dart';
+import '../domain/entities/net_core_config_entity.dart';
 import '../domain/net_core_auth_repository.dart';
 
 class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp {
@@ -17,9 +19,9 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
   NetCoreAuthRepositoryImpl({this._firestore, required this._tokenStorage, required this._dio, required this._authUrl});
 
   @override
-  Future<NetCoreConfig?> readConfig(String path, String doc) {
+  Future<NetCoreConfigEntity?> readConfig(String path, String doc) async {
     if (_firestore != null) {
-      return readOne(
+      final dto = await readOne(
         _firestore,
         path,
         NetCoreConfig.fromFirestore,
@@ -27,13 +29,14 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
         doc,
         Source.server,
       );
+      return dto?.toEntity();
     } else {
-      return Future.value();
+      return null;
     }
   }
 
   @override
-  Future<LoginResponse> loginWithCredentials(String email, String password) async {
+  Future<void> loginWithCredentials(String email, String password) async {
     try {
       final response = await _dio.post<dynamic>(
         _authUrl,
@@ -50,10 +53,8 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
           displayName: loginResponse.user?.displayName ?? loginResponse.user?.email,
         );
       }
-
-      return loginResponse;
     } catch (e) {
-      return LoginResponse().copyWith(success: false, errorMessage: e.toString());
+      debugPrint(e.toString());
     }
   }
 }

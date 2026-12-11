@@ -5,11 +5,12 @@ import 'package:michele_library/features/auth_net_core/data/auth_interceptor_imp
 import 'package:michele_library/features/auth_net_core/data/token_storage_repository_impl.dart';
 import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
 import 'package:michele_library/features/auth_net_core/domain/usecases/token_storage_use_cases.dart';
-import 'package:michele_library/features/firebase/presentation/provider/firebase_providers.dart';
+import 'package:michele_library/features/firebase/data/provider/firebase_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/models/net_core_config.dart';
 import '../../data/net_core_auth_repository_impl.dart';
+import '../../domain/entities/net_core_config_entity.dart';
 import '../../domain/net_core_auth_repository.dart';
 import '../../domain/usecases/net_core_auth_use_cases.dart';
 
@@ -88,7 +89,7 @@ ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
 }
 
 @riverpod
-Future<NetCoreConfig?> readNetCoreConfig(Ref ref, String path, String doc) {
+Future<NetCoreConfigEntity?> readNetCoreConfig(Ref ref, String path, String doc) {
   return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
 }
 

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../domain/entities/net_core_config_entity.dart';
 
 class NetCoreConfig {
   /// .NET Core API Base URL
@@ -43,9 +44,9 @@ class NetCoreConfig {
   ) {
     final data = snapshot.data();
     return NetCoreConfig(
-      netCoreBaseUrl: data?['base'],
-      netCoreAuthUrl: data?['login'],
-      netCoreAuthRefreshUrl: data?['refresh'],
+      netCoreBaseUrl: data?['base'] ?? '',
+      netCoreAuthUrl: data?['login'] ?? '',
+      netCoreAuthRefreshUrl: data?['refresh'] ?? '',
       netCorePrivacyUrl: data?['privacy'],
       netCoreTermsAndConditionsUrl: data?['terms_conditions'],
     );
@@ -59,6 +60,32 @@ class NetCoreConfig {
       "privacy": netCorePrivacyUrl,
       "terms_conditions": netCoreTermsAndConditionsUrl,
     };
+  }
+
+  NetCoreConfigEntity toEntity() {
+    return NetCoreConfigEntity(
+      netCoreBaseUrl: netCoreBaseUrl,
+      connectTimeoutSeconds: connectTimeoutSeconds,
+      receiveTimeoutSeconds: receiveTimeoutSeconds,
+      sendTimeoutSeconds: sendTimeoutSeconds,
+      netCoreAuthUrl: netCoreAuthUrl,
+      netCoreAuthRefreshUrl: netCoreAuthRefreshUrl,
+      netCorePrivacyUrl: netCorePrivacyUrl,
+      netCoreTermsAndConditionsUrl: netCoreTermsAndConditionsUrl,
+    );
+  }
+
+  factory NetCoreConfig.fromEntity(NetCoreConfigEntity entity) {
+    return NetCoreConfig(
+      netCoreBaseUrl: entity.netCoreBaseUrl,
+      connectTimeoutSeconds: entity.connectTimeoutSeconds,
+      receiveTimeoutSeconds: entity.receiveTimeoutSeconds,
+      sendTimeoutSeconds: entity.sendTimeoutSeconds,
+      netCoreAuthUrl: entity.netCoreAuthUrl,
+      netCoreAuthRefreshUrl: entity.netCoreAuthRefreshUrl,
+      netCorePrivacyUrl: entity.netCorePrivacyUrl,
+      netCoreTermsAndConditionsUrl: entity.netCoreTermsAndConditionsUrl,
+    );
   }
 
   @override

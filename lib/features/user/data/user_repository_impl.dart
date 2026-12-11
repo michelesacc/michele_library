@@ -1,11 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import '../../firebase/data/firestore_mixin.dart';
-import 'models/firestore_user.dart';
-import '../domain/user_repository.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-class UserRepositoryImpl with FirestoreHelp implements UserRepository<User, FirestoreUser> {
+import '../../firebase/data/firestore_mixin.dart';
+import '../domain/entities/user_entity.dart';
+import '../domain/user_repository.dart';
+import 'models/firestore_user.dart';
+
+class UserRepositoryImpl with FirestoreHelp implements UserRepository {
   final String _usersCollectionName = "users";
   final String _enabledUsersCollectionName = "enabled_users";
 
@@ -14,13 +15,17 @@ class UserRepositoryImpl with FirestoreHelp implements UserRepository<User, Fire
   UserRepositoryImpl(this._firestore);
 
   @override
-  Future<void> createUser(User user) async {
+  Future<void> createUser({
+    required String uid,
+    String? email,
+    String? phoneNumber,
+  }) async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     FirestoreUser firebaseUser = FirestoreUser(
-      email: user.email,
-      phoneNumber: user.phoneNumber,
-      uid: user.uid,
+      email: email,
+      phoneNumber: phoneNumber,
+      uid: uid,
       packageName: packageInfo.packageName,
       buildNumber: packageInfo.buildNumber,
     );
@@ -30,33 +35,33 @@ class UserRepositoryImpl with FirestoreHelp implements UserRepository<User, Fire
       FirestoreUser.fromFirestore,
       (FirestoreUser elem, options) => elem.toFirestore(),
       firebaseUser,
-      path: user.uid,
+      path: uid,
     );
   }
 
   @override
-  Stream<List<FirestoreUser>> readAllUsers() {
+  Stream<List<UserEntity>> readAllUsers() {
     return watchAll(
       _firestore,
       _usersCollectionName,
       FirestoreUser.fromFirestore,
       (FirestoreUser elem, options) => elem.toFirestore(),
-    );
+    ).map((list) => list.map((dto) => dto.toEntity()).toList());
   }
 
   @override
-  Stream<EnabledFirestoreUser?> userAccessChanges(String uid) {
+  Stream<EnabledUserEntity?> userAccessChanges(String uid) {
     return read(
       _firestore,
       _enabledUsersCollectionName,
       EnabledFirestoreUser.fromFirestore,
       (EnabledFirestoreUser elem, options) => elem.toFirestore(),
       uid,
-    );
+    ).map((dto) => dto?.toEntity());
   }
 
   @override
-  Future<void> updateAccessUser(FirestoreUser value, {bool enable = false, bool admin = false}) async {
+  Future<void> updateAccessUser(UserEntity value, {bool enable = false, bool admin = false}) async {
     if (value.uid?.trim().isNotEmpty ?? false) {
       EnabledFirestoreUser firebaseUser = EnabledFirestoreUser(
         access: admin

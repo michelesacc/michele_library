@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../../domain/entities/user_entity.dart';
 
 class FirestoreUser {
   final String? email;
@@ -44,8 +45,30 @@ class FirestoreUser {
       phoneNumber: phoneNumber ?? this.phoneNumber,
       uid: uid ?? this.uid,
       packageName: packageName ?? this.packageName,
-      buildNumber: packageName ?? this.buildNumber,
+      buildNumber: buildNumber ?? this.buildNumber,
       company: company ?? this.company,
+    );
+  }
+
+  UserEntity toEntity() {
+    return UserEntity(
+      email: email,
+      phoneNumber: phoneNumber,
+      uid: uid,
+      packageName: packageName,
+      buildNumber: buildNumber,
+      company: company,
+    );
+  }
+
+  factory FirestoreUser.fromEntity(UserEntity entity) {
+    return FirestoreUser(
+      email: entity.email,
+      phoneNumber: entity.phoneNumber,
+      uid: entity.uid,
+      packageName: entity.packageName,
+      buildNumber: entity.buildNumber,
+      company: entity.company,
     );
   }
 
@@ -88,17 +111,19 @@ class EnabledFirestoreUser {
     return EnabledFirestoreUser(access: access ?? this.access, company: company ?? this.company, uid: uid ?? this.uid);
   }
 
-  bool isSuperAdmin() {
-    return (access ?? -1) == 99;
+  EnabledUserEntity toEntity() {
+    return EnabledUserEntity(access: access, company: company, uid: uid);
   }
 
-  bool isAdmin() {
-    return (access ?? -1) == 33;
+  factory EnabledFirestoreUser.fromEntity(EnabledUserEntity entity) {
+    return EnabledFirestoreUser(access: entity.access, company: entity.company, uid: entity.uid);
   }
 
-  bool isEnabled() {
-    return access != null;
-  }
+  bool isSuperAdmin() => (access ?? -1) == 99;
+
+  bool isAdmin() => (access ?? -1) == 33;
+
+  bool isEnabled() => access != null;
 
   @override
   bool operator ==(Object other) =>

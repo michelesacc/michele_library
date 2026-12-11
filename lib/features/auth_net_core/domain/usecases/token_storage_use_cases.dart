@@ -8,6 +8,14 @@ class IsAuthenticatedUseCase {
   bool call() => _repository.isAuthenticated;
 }
 
+class DisplayNameUseCase {
+  final TokenStorageRepository _repository;
+
+  DisplayNameUseCase(this._repository);
+
+  String? call() => _repository.displayName;
+}
+
 class LogoutUseCase {
   final TokenStorageRepository _repository;
 

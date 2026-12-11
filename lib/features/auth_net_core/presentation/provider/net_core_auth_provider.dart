@@ -51,20 +51,13 @@ Dio netCoreDio(Ref ref) {
       sendTimeout: ((netCoreConfig.sendTimeoutSeconds ?? 0) <= 0)
           ? null
           : Duration(seconds: netCoreConfig.sendTimeoutSeconds!),
-      headers: const <String, String>{
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
+      headers: const <String, String>{'Accept': 'application/json', 'Content-Type': 'application/json'},
     ),
   );
 
   // Attach interceptor
   dio.interceptors.add(
-    AuthInterceptorImpl(
-      tokenStorage: tokenStorage,
-      dio: dio,
-      refreshUrl: netCoreConfig.netCoreAuthRefreshUrl,
-    ),
+    AuthInterceptorImpl(tokenStorage: tokenStorage, dio: dio, refreshUrl: netCoreConfig.netCoreAuthRefreshUrl),
   );
 
   return dio;
@@ -104,6 +97,21 @@ NetCoreLoginWithCredentialsUseCase loginWithCredentialsUseCase(Ref ref) {
   return NetCoreLoginWithCredentialsUseCase(ref.watch(netCoreAuthProvider));
 }
 
+@riverpod
+IsAuthenticatedUseCase isAuthenticatedUseCase(Ref ref) {
+  return IsAuthenticatedUseCase(ref.watch(tokenStorageProvider));
+}
+
+@riverpod
+DisplayNameUseCase displayNameUseCase(Ref ref) {
+  return DisplayNameUseCase(ref.watch(tokenStorageProvider));
+}
+
+@riverpod
+LogoutUseCase logoutUseCase(Ref ref) {
+  return LogoutUseCase(ref.watch(tokenStorageProvider));
+}
+
 @Riverpod(keepAlive: true, name: 'netCoreAuthNotifierProvider')
 class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
   @override
@@ -113,28 +121,19 @@ class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
 
   Future<void> loginWithCredentials(String email, String password) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(
-      () => ref.read(loginWithCredentialsUseCaseProvider)(email, password),
-    );
+    state = await AsyncValue.guard(() => ref.read(loginWithCredentialsUseCaseProvider)(email, password));
   }
-}
 
-@riverpod
-IsAuthenticatedUseCase isAuthenticatedUseCase(Ref ref) {
-  return IsAuthenticatedUseCase(ref.watch(tokenStorageProvider));
-}
+  bool isAuthenticated() {
+    return ref.read(isAuthenticatedUseCaseProvider)();
+  }
 
-@riverpod
-bool isAuthenticated(Ref ref) {
-  return ref.watch(isAuthenticatedUseCaseProvider)();
-}
+  String? displayName() {
+    return ref.read(displayNameUseCaseProvider)();
+  }
 
-@riverpod
-LogoutUseCase logoutUseCase(Ref ref) {
-  return LogoutUseCase(ref.watch(tokenStorageProvider));
-}
-
-@riverpod
-Future<void> logout(Ref ref) {
-  return ref.watch(logoutUseCaseProvider)();
+  Future<void> signOut() async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() => ref.read(logoutUseCaseProvider)());
+  }
 }

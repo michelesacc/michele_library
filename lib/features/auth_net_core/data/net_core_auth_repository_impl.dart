@@ -8,19 +8,13 @@ import 'package:michele_library/features/auth_net_core/domain/token_storage_repo
 import '../../firebase/data/firestore_mixin.dart';
 import '../domain/net_core_auth_repository.dart';
 
-class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository
-    with FirestoreHelp {
+class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp {
   final FirebaseFirestore? _firestore;
   final TokenStorageRepository _tokenStorage;
   final Dio _dio;
   final String _authUrl;
 
-  NetCoreAuthRepositoryImpl({
-    this._firestore,
-    required this._tokenStorage,
-    required this._dio,
-    required this._authUrl,
-  });
+  NetCoreAuthRepositoryImpl({this._firestore, required this._tokenStorage, required this._dio, required this._authUrl});
 
   @override
   Future<NetCoreConfig?> readConfig(String path, String doc) {
@@ -39,10 +33,7 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository
   }
 
   @override
-  Future<LoginResponse> loginWithCredentials(
-    String email,
-    String password,
-  ) async {
+  Future<LoginResponse> loginWithCredentials(String email, String password) async {
     try {
       final response = await _dio.post<dynamic>(
         _authUrl,
@@ -56,15 +47,13 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository
         await _tokenStorage.saveTokens(
           accessToken: loginResponse.accessToken!,
           refreshToken: loginResponse.refreshToken,
+          displayName: loginResponse.user?.displayName ?? loginResponse.user?.email,
         );
       }
 
       return loginResponse;
     } catch (e) {
-      return LoginResponse().copyWith(
-        success: false,
-        errorMessage: e.toString(),
-      );
+      return LoginResponse().copyWith(success: false, errorMessage: e.toString());
     }
   }
 }

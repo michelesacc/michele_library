@@ -15,11 +15,9 @@ import '../../features/user/presentation/superAdmin/edit_user/users_list_widget.
 import '../utils/library_config.dart';
 
 class LibraryRouter {
-  final Widget? homeWidget;
-  final Widget? settingPage;
   final List<GoRoute>? newRouteBase;
 
-  LibraryRouter({this.homeWidget, this.settingPage, this.newRouteBase});
+  LibraryRouter({this.newRouteBase});
 
   GoRouter get router => _router;
 
@@ -29,11 +27,7 @@ class LibraryRouter {
       GoRoute(
         path: '/',
         builder: (BuildContext context, GoRouterState state) {
-          return HomePage(
-            appBarTitle: LibraryConfig.appTitle,
-            settingPage: settingPage ?? const SettingsPage(),
-            child: homeWidget,
-          );
+          return HomePage(appBarTitle: LibraryConfig.appTitle, settingPage: const SettingsPage());
         },
       ),
       GoRoute(

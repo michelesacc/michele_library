@@ -40,5 +40,9 @@
   "password": "Password",
   "empty_password_error": "Inserisci la tua password",
   "empty_email_error": "Inserisci un indirizzo email",
-  "invalid_email_error": "Inserisci un indirizzo email valido"
+  "invalid_email_error": "Inserisci un indirizzo email valido",
+  "warning": "Avviso",
+  "leave_app_description": "Sei sicuro di voler uscire dall'app?",
+  "never_mind": "Annulla",
+  "leave": "Esci"
 }

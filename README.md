@@ -8,9 +8,9 @@ Firestore integration, declarative routing with GoRouter, internationalization, 
 
 ## 🚀 Key Features
 
-- **🔐 Authentication & User Onboarding**:
-  - Out-of-the-box support for Firebase Auth & Firebase UI Auth.
-  - Native Google Sign-In & Apple Sign-In support.
+- **🔐 Dual Authentication Support**:
+  - **Firebase**: Out-of-the-box support for Firebase Auth & Firebase UI Auth with Native Google & Apple Sign-In.
+  - **.NET Core**: Complete implementation for custom .NET Core backend authentication, including JWT token management and secure storage.
   - Automatic synchronization of authenticated users to Cloud Firestore (`FirestoreUser`).
 
 - **🛡️ Role-Based Access Control (RBAC)**:
@@ -45,6 +45,7 @@ lib/
 │   └── utils/         # LibraryConfig global initialization and flags
 ├── features/
 │   ├── auth/          # Firebase Auth, sign-in flows & Riverpod auth providers
+│   ├── auth_net_core/ # .NET Core backend authentication, JWT handling & secure storage
 │   ├── car/           # Reusable car management presentation & widgets
 │   ├── company/       # Company data models, repositories, and UI widgets
 │   ├── firebase/      # Core Firestore mixins and providers
@@ -96,7 +97,7 @@ flutter pub get
 Configure the library flags in your `main()` before launching the app:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:michele_library/michele_library.dart';
@@ -113,12 +114,15 @@ void main() async {
   // 2. Set App Title and configure library behavior
   LibraryConfig.setStrings("My App Title");
   LibraryConfig.initialize(
-    useLogin: true,
-    forceLogin: true,              // Prompts login screen before accessing content
-    forceAccess: true,             // Restricts home view to authorized users (Admin/SuperAdmin)
-    useBottomNavigationBar: true,  // Bottom navigation with Home and Settings tabs
+    useFirebase: true,
+    useFirebaseLogin: true,
+    useNetCoreLogin: false,           // Set to true to use .NET Core backend instead of Firebase
+    netCoreConfig: null,              // Configuration for .NET Core backend (URLs, etc.)
+    forceLogin: true,                 // Prompts login screen before accessing content
+    forceAccess: true,                // Restricts home view to authorized users (Admin/SuperAdmin)
+    useBottomNavigationBar: true,     // Bottom navigation with Home and Settings tabs
     userDetailsPage: true,
-    showCars: false,               // Toggle cars management module
+    showCars: false,                  // Toggle cars management module
     googleClientId: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com", // Optional
   );
 
@@ -180,7 +184,10 @@ class MyApp extends StatelessWidget {
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `appTitle` | `String` | - | Global application title used across AppBars and headers. Set via `LibraryConfig.setStrings()`. |
-| `useLogin` | `bool` | *Required* | Enables login flows and registers Firebase UI auth providers. |
+| `useFirebase` | `bool` | `false` | Enables Firebase core services throughout the library. |
+| `useFirebaseLogin` | `bool` | *Required* | Enables Firebase UI authentication flows. |
+| `useNetCoreLogin` | `bool` | *Required* | Enables custom .NET Core backend authentication. |
+| `netCoreConfig` | `NetCoreConfig?` | `null` | Configuration object containing base URLs and auth endpoints for .NET Core. |
 | `forceLogin` | `bool` | `false` | Shows a forced login gate on the home screen if the user is unauthenticated. |
 | `forceAccess` | `bool` | `false` | Verifies whether the logged-in user is enabled in Firestore and routes to Admin/SuperAdmin dashboards. |
 | `useBottomNavigationBar` | `bool` | `true` | Embeds a bottom navigation bar switching between Home and Settings. |

@@ -63,20 +63,15 @@ import 'lib_localizations_it.dart';
 /// be consistent with the languages listed in the MicheleLibLocalizations.supportedLocales
 /// property.
 abstract class MicheleLibLocalizations {
-  MicheleLibLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  MicheleLibLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
   static MicheleLibLocalizations? of(BuildContext context) {
-    return Localizations.of<MicheleLibLocalizations>(
-      context,
-      MicheleLibLocalizations,
-    );
+    return Localizations.of<MicheleLibLocalizations>(context, MicheleLibLocalizations);
   }
 
-  static const LocalizationsDelegate<MicheleLibLocalizations> delegate =
-      _MicheleLibLocalizationsDelegate();
+  static const LocalizationsDelegate<MicheleLibLocalizations> delegate = _MicheleLibLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -87,18 +82,13 @@ abstract class MicheleLibLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('es'),
-    Locale('it'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('es'), Locale('it')];
 
   /// No description provided for @app_name.
   ///
@@ -303,22 +293,42 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a valid email address'**
   String get invalid_email_error;
+
+  /// No description provided for @warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get warning;
+
+  /// No description provided for @leave_app_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to leave the app?'**
+  String get leave_app_description;
+
+  /// No description provided for @never_mind.
+  ///
+  /// In en, this message translates to:
+  /// **'Never mind'**
+  String get never_mind;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
 }
 
-class _MicheleLibLocalizationsDelegate
-    extends LocalizationsDelegate<MicheleLibLocalizations> {
+class _MicheleLibLocalizationsDelegate extends LocalizationsDelegate<MicheleLibLocalizations> {
   const _MicheleLibLocalizationsDelegate();
 
   @override
   Future<MicheleLibLocalizations> load(Locale locale) {
-    return SynchronousFuture<MicheleLibLocalizations>(
-      lookupMicheleLibLocalizations(locale),
-    );
+    return SynchronousFuture<MicheleLibLocalizations>(lookupMicheleLibLocalizations(locale));
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'es', 'it'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'es', 'it'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_MicheleLibLocalizationsDelegate old) => false;

@@ -28,8 +28,7 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   String get account_login => 'Accedi al tuo account';
 
   @override
-  String get enter_company_credentials =>
-      'Inserisci le credenziali aziendali per continuare';
+  String get enter_company_credentials => 'Inserisci le credenziali aziendali per continuare';
 
   @override
   String get welcome => 'Benvenuto';
@@ -47,8 +46,7 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   String get terms_and_conditions => 'Termini e condizioni';
 
   @override
-  String get read_terms_and_conditions =>
-      'Leggi le condizioni generali di utilizzo';
+  String get read_terms_and_conditions => 'Leggi le condizioni generali di utilizzo';
 
   @override
   String get version => 'Versione';
@@ -70,12 +68,10 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   String get car_list => 'Elenco delle auto';
 
   @override
-  String get no_user_car =>
-      'Nessuna auto trovata.\n\nChiedi all\'assistenza tecnica di aggiungere la tua auto.';
+  String get no_user_car => 'Nessuna auto trovata.\n\nChiedi all\'assistenza tecnica di aggiungere la tua auto.';
 
   @override
-  String get no_car =>
-      'Nessuna auto trovata.\n\nUsa il pulsante \'+\' per aggiungerne una.';
+  String get no_car => 'Nessuna auto trovata.\n\nUsa il pulsante \'+\' per aggiungerne una.';
 
   @override
   String get company_up => 'Azienda';
@@ -117,4 +113,16 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
 
   @override
   String get invalid_email_error => 'Inserisci un indirizzo email valido';
+
+  @override
+  String get warning => 'Avviso';
+
+  @override
+  String get leave_app_description => 'Sei sicuro di voler uscire dall\'app?';
+
+  @override
+  String get never_mind => 'Annulla';
+
+  @override
+  String get leave => 'Esci';
 }

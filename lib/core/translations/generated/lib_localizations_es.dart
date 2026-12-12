@@ -28,8 +28,7 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
   String get account_login => 'Inicia sesión en tu cuenta';
 
   @override
-  String get enter_company_credentials =>
-      'Ingrese las credenciales de su empresa para continuar';
+  String get enter_company_credentials => 'Ingrese las credenciales de su empresa para continuar';
 
   @override
   String get welcome => 'Bienvenido';
@@ -47,8 +46,7 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
   String get terms_and_conditions => 'Términos y condiciones';
 
   @override
-  String get read_terms_and_conditions =>
-      'Leer los términos y condiciones generales de uso';
+  String get read_terms_and_conditions => 'Leer los términos y condiciones generales de uso';
 
   @override
   String get version => 'Versión';
@@ -70,12 +68,10 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
   String get car_list => 'Lista de coches';
 
   @override
-  String get no_user_car =>
-      'No se encontró el vehículo.\n\nSolicite al equipo de soporte que añada su vehículo.';
+  String get no_user_car => 'No se encontró el vehículo.\n\nSolicite al equipo de soporte que añada su vehículo.';
 
   @override
-  String get no_car =>
-      'No se encontraron coches.\n\nUsa el botón \'+\' para añadir uno.';
+  String get no_car => 'No se encontraron coches.\n\nUsa el botón \'+\' para añadir uno.';
 
   @override
   String get company_up => 'Empresa';
@@ -116,6 +112,17 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
   String get empty_email_error => 'Por favor, introduce un correo electrónico';
 
   @override
-  String get invalid_email_error =>
-      'Por favor, introduce un correo electrónico válido';
+  String get invalid_email_error => 'Por favor, introduce un correo electrónico válido';
+
+  @override
+  String get warning => 'Advertencia';
+
+  @override
+  String get leave_app_description => '¿Seguro que quieres salir de la aplicación?';
+
+  @override
+  String get never_mind => 'Cancelar';
+
+  @override
+  String get leave => 'Salir';
 }

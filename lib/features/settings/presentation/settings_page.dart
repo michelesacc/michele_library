@@ -23,24 +23,15 @@ class SettingsPage extends StatelessWidget {
   }
 
   Widget _content(BuildContext context) {
-    return Card(
-      margin: EdgeInsets.all(16),
+    return SingleChildScrollView(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Flexible(
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (LibraryConfig.useFirebaseLogin) LoginWidget(),
-                  if (LibraryConfig.useNetCoreLogin) NetCoreCredentialsLoginWidget(),
-                  if (LibraryConfig.useFirebaseLogin || LibraryConfig.useNetCoreLogin) Divider(thickness: 2),
-                  PrivacyWidget(),
-                  TermsAndConditionsWidget(),
-                  AppVersionWidget(),
-                ],
-              ),
-            ),
+          if (LibraryConfig.useFirebaseLogin) LoginWidget(),
+          if (LibraryConfig.useNetCoreLogin) NetCoreCredentialsLoginWidget(),
+          Card(
+            margin: EdgeInsets.all(16),
+            child: Column(children: [PrivacyWidget(), TermsAndConditionsWidget(), AppVersionWidget()]),
           ),
         ],
       ),

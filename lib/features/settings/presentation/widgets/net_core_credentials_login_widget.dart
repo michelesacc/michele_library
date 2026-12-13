@@ -30,100 +30,100 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
   @override
   Widget build(BuildContext context) {
     final localizations = MicheleLibLocalizations.of(context)!;
-    return Consumer(
-      builder: (context, ref, _) {
-        final authState = ref.watch(netCoreAuthNotifierProvider);
-        final netCoreAuth = ref.read(netCoreAuthNotifierProvider.notifier);
-        if (netCoreAuth.isAuthenticated()) {
-          return Container(
-            margin: EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Padding(padding: EdgeInsets.all(16), child: Icon(Icons.account_circle_rounded, size: 40)),
-                Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(localizations.welcome),
-                    SizedBox(height: 4),
-                    Text(netCoreAuth.displayName() ?? "", style: TextStyle(fontWeight: FontWeight.bold)),
-                  ],
-                ),
-                SizedBox(height: 16),
-                ElevatedButton(
-                  onPressed: authState.isLoading ? null : () => netCoreAuth.signOut(),
-                  style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
-                  child: authState.isLoading
-                      ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(localizations.logout, textAlign: TextAlign.center),
-                ),
-              ],
-            ),
-          );
-        } else {
-          return Container(
-            margin: EdgeInsets.all(16),
-            child: Form(
-              key: _formKey,
-              autovalidateMode: AutovalidateMode.onUserInteractionIfError,
-              child: Column(
+    return Card(
+      margin: EdgeInsets.all(16),
+      child: Container(
+        margin: EdgeInsets.all(16),
+        child: Consumer(
+          builder: (context, ref, _) {
+            final authState = ref.watch(netCoreAuthNotifierProvider);
+            final netCoreAuth = ref.read(netCoreAuthNotifierProvider.notifier);
+            if (netCoreAuth.isAuthenticated()) {
+              return Column(
                 children: [
-                  Icon(Icons.account_circle_outlined, size: 40),
-                  SizedBox(height: 16),
-                  Text(
-                    localizations.account_login,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
-                  ),
-                  SizedBox(height: 8),
-                  Text(localizations.enter_company_credentials, textAlign: TextAlign.center),
-                  SizedBox(height: 16),
-                  // EMAIL FIELD
-                  TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    textCapitalization: TextCapitalization.none,
-                    autocorrect: false,
-                    validator: (val) => _validateEmail(val, localizations),
-                    decoration: InputDecoration(
-                      border: const OutlineInputBorder(),
-                      prefixIcon: const Icon(Icons.email_outlined),
-                      hintText: localizations.email_address,
-                    ),
-                  ),
-                  SizedBox(height: 16),
-                  // PASSWORD FIELD
-                  TextFormField(
-                    controller: _passwordController,
-                    keyboardType: TextInputType.visiblePassword,
-                    obscureText: _obscurePassword,
-                    textCapitalization: TextCapitalization.none,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    validator: (val) => _validatePassword(val, localizations),
-                    decoration: InputDecoration(
-                      border: const OutlineInputBorder(),
-                      prefixIcon: const Icon(Icons.password_outlined),
-                      hintText: localizations.password,
-                      suffixIcon: IconButton(
-                        icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                      ),
-                    ),
+                  Padding(padding: EdgeInsets.all(16), child: Icon(Icons.account_circle_rounded, size: 40)),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(localizations.welcome),
+                      SizedBox(height: 4),
+                      Text(netCoreAuth.displayName() ?? "", style: TextStyle(fontWeight: FontWeight.bold)),
+                    ],
                   ),
                   SizedBox(height: 16),
                   ElevatedButton(
-                    onPressed: authState.isLoading ? null : () => _submitForm(netCoreAuth),
+                    onPressed: authState.isLoading ? null : () => netCoreAuth.signOut(),
                     style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
                     child: authState.isLoading
                         ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                        : Text(localizations.login, textAlign: TextAlign.center),
+                        : Text(localizations.logout, textAlign: TextAlign.center),
                   ),
                 ],
-              ),
-            ),
-          );
-        }
-      },
+              );
+            } else {
+              return Form(
+                key: _formKey,
+                autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+                child: Column(
+                  children: [
+                    Icon(Icons.account_circle_outlined, size: 40),
+                    SizedBox(height: 16),
+                    Text(
+                      localizations.account_login,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: Theme.of(context).textTheme.headlineMedium?.fontSize),
+                    ),
+                    SizedBox(height: 8),
+                    Text(localizations.enter_company_credentials, textAlign: TextAlign.center),
+                    SizedBox(height: 16),
+                    // EMAIL FIELD
+                    TextFormField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textCapitalization: TextCapitalization.none,
+                      autocorrect: false,
+                      validator: (val) => _validateEmail(val, localizations),
+                      decoration: InputDecoration(
+                        border: const OutlineInputBorder(),
+                        prefixIcon: const Icon(Icons.email_outlined),
+                        hintText: localizations.email_address,
+                      ),
+                    ),
+                    SizedBox(height: 16),
+                    // PASSWORD FIELD
+                    TextFormField(
+                      controller: _passwordController,
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: _obscurePassword,
+                      textCapitalization: TextCapitalization.none,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      validator: (val) => _validatePassword(val, localizations),
+                      decoration: InputDecoration(
+                        border: const OutlineInputBorder(),
+                        prefixIcon: const Icon(Icons.password_outlined),
+                        hintText: localizations.password,
+                        suffixIcon: IconButton(
+                          icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                          onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: authState.isLoading ? null : () => _submitForm(netCoreAuth),
+                      style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
+                      child: authState.isLoading
+                          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+                          : Text(localizations.login, textAlign: TextAlign.center),
+                    ),
+                  ],
+                ),
+              );
+            }
+          },
+        ),
+      ),
     );
   }
 

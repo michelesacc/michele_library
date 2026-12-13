@@ -294,6 +294,12 @@ abstract class MicheleLibLocalizations {
   /// **'Please enter a valid email address'**
   String get invalid_email_error;
 
+  /// No description provided for @password_email_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email and/or password. Please double-check the information you entered and try again.'**
+  String get password_email_error;
+
   /// No description provided for @warning.
   ///
   /// In en, this message translates to:

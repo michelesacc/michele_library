@@ -41,6 +41,7 @@
   "empty_password_error": "Please enter your password",
   "empty_email_error": "Please enter an email address",
   "invalid_email_error": "Please enter a valid email address",
+  "password_email_error": "Incorrect email and/or password. Please double-check the information you entered and try again.",
   "warning": "Warning",
   "leave_app_description": "Are you sure you want to leave the app?",
   "never_mind": "Never mind",

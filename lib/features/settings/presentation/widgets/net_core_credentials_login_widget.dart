@@ -15,6 +15,7 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+  bool _hideAuthError = false;
 
   // Regular expression for basic email format validation
   final RegExp _emailRegExp = RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$');
@@ -36,6 +37,14 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
         margin: EdgeInsets.all(16),
         child: Consumer(
           builder: (context, ref, _) {
+            ref.listen(netCoreAuthNotifierProvider, (previous, next) {
+              if (next.value?.success == false && _hideAuthError) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  setState(() => _hideAuthError = false);
+                });
+              }
+            });
+
             final authState = ref.watch(netCoreAuthNotifierProvider);
             final netCoreAuth = ref.read(netCoreAuthNotifierProvider.notifier);
             if (netCoreAuth.isAuthenticated()) {
@@ -61,6 +70,16 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
                 ],
               );
             } else {
+              final errorMessage = authState.value?.errorMessage;
+              final authError =
+                  (!_hideAuthError &&
+                      !authState.isLoading &&
+                      authState.value?.success == false &&
+                      errorMessage != null &&
+                      errorMessage.isNotEmpty)
+                  ? localizations.password_email_error
+                  : null;
+
               return Form(
                 key: _formKey,
                 autovalidateMode: AutovalidateMode.onUserInteractionIfError,
@@ -83,10 +102,13 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
                       textCapitalization: TextCapitalization.none,
                       autocorrect: false,
                       validator: (val) => _validateEmail(val, localizations),
+                      onChanged: authError != null ? (_) => setState(() => _hideAuthError = true) : null,
                       decoration: InputDecoration(
                         border: const OutlineInputBorder(),
                         prefixIcon: const Icon(Icons.email_outlined),
                         hintText: localizations.email_address,
+                        errorText: authError,
+                        errorMaxLines: 3,
                       ),
                     ),
                     SizedBox(height: 16),
@@ -99,10 +121,13 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
                       autocorrect: false,
                       enableSuggestions: false,
                       validator: (val) => _validatePassword(val, localizations),
+                      onChanged: authError != null ? (_) => setState(() => _hideAuthError = true) : null,
                       decoration: InputDecoration(
                         border: const OutlineInputBorder(),
                         prefixIcon: const Icon(Icons.password_outlined),
                         hintText: localizations.password,
+                        errorText: authError,
+                        errorMaxLines: 3,
                         suffixIcon: IconButton(
                           icon: Icon(_obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                           onPressed: () => setState(() => _obscurePassword = !_obscurePassword),

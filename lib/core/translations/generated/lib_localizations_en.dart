@@ -114,6 +114,10 @@ class MicheleLibLocalizationsEn extends MicheleLibLocalizations {
   String get invalid_email_error => 'Please enter a valid email address';
 
   @override
+  String get password_email_error =>
+      'Incorrect email and/or password. Please double-check the information you entered and try again.';
+
+  @override
   String get warning => 'Warning';
 
   @override

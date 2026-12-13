@@ -41,6 +41,7 @@
   "empty_password_error": "Inserisci la tua password",
   "empty_email_error": "Inserisci un indirizzo email",
   "invalid_email_error": "Inserisci un indirizzo email valido",
+  "password_email_error": "Email e/o password non corrette. Si prega di ricontrollare le informazioni inserite e riprovare.",
   "warning": "Avviso",
   "leave_app_description": "Sei sicuro di voler uscire dall'app?",
   "never_mind": "Annulla",

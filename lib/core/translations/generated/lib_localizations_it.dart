@@ -16,6 +16,9 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   String get home => 'Home';
 
   @override
+  String get ok => 'Ok';
+
+  @override
   String get force_login => 'Devi effettuare l\'accesso per utilizzare l\'app';
 
   @override

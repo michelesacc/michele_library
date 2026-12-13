@@ -102,6 +102,12 @@ abstract class MicheleLibLocalizations {
   /// **'Home'**
   String get home;
 
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
   /// No description provided for @force_login.
   ///
   /// In en, this message translates to:

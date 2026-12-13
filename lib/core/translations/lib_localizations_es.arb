@@ -2,6 +2,7 @@
   "@@locale": "es",
   "app_name": "Michele Library",
   "home": "Inicio",
+  "ok": "Ok",
   "force_login": "Debes iniciar sesión para usar la aplicación",
   "login": "Iniciar sesión",
   "logout": "Cerrar sesión",

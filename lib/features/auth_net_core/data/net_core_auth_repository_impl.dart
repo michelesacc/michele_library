@@ -46,7 +46,7 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
 
       final loginResponse = LoginResponse.fromJson(response.data);
 
-      if (loginResponse.success == true && loginResponse.accessToken != null) {
+      if (loginResponse.success == true && (loginResponse.accessToken?.trim().isNotEmpty ?? false)) {
         // Save tokens securely
         await _tokenStorage.saveTokens(
           accessToken: loginResponse.accessToken!,
@@ -59,7 +59,9 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
       debugPrint(e.toString());
       if (e.response?.data is Map<String, dynamic>) {
         final errorResponse = LoginResponse.fromJson(e.response!.data as Map<String, dynamic>);
-        return errorResponse.copyWith(success: false, errorMessage: errorResponse.errorMessage ?? e.message).toEntity();
+        return errorResponse
+            .copyWith(success: false, errorMessage: errorResponse.errorMessage ?? errorResponse.title ?? e.message)
+            .toEntity();
       }
       return LoginResultEntity(success: false, errorMessage: e.message ?? e.toString());
     } catch (e) {

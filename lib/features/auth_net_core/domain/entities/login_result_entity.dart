@@ -5,7 +5,9 @@ class LoginResultEntity {
   final int? expiresIn;
   final String? refreshToken;
   final NetCoreUserEntity? user;
+  final bool requiresTwoFactor;
   final String? errorMessage;
+  final String? title;
 
   const LoginResultEntity({
     this.success = false,
@@ -14,7 +16,9 @@ class LoginResultEntity {
     this.expiresIn,
     this.refreshToken,
     this.user,
+    this.requiresTwoFactor = false,
     this.errorMessage,
+    this.title,
   });
 
   LoginResultEntity copyWith({
@@ -24,7 +28,9 @@ class LoginResultEntity {
     int? expiresIn,
     String? refreshToken,
     NetCoreUserEntity? user,
+    bool? requiresTwoFactor,
     String? errorMessage,
+    String? title,
   }) {
     return LoginResultEntity(
       success: success ?? this.success,
@@ -33,7 +39,9 @@ class LoginResultEntity {
       expiresIn: expiresIn ?? this.expiresIn,
       refreshToken: refreshToken ?? this.refreshToken,
       user: user ?? this.user,
+      requiresTwoFactor: requiresTwoFactor ?? this.requiresTwoFactor,
       errorMessage: errorMessage ?? this.errorMessage,
+      title: title ?? this.title,
     );
   }
 
@@ -48,10 +56,22 @@ class LoginResultEntity {
           expiresIn == other.expiresIn &&
           refreshToken == other.refreshToken &&
           user == other.user &&
-          errorMessage == other.errorMessage;
+          requiresTwoFactor == other.requiresTwoFactor &&
+          errorMessage == other.errorMessage &&
+          title == other.title;
 
   @override
-  int get hashCode => Object.hash(success, tokenType, accessToken, expiresIn, refreshToken, user, errorMessage);
+  int get hashCode => Object.hash(
+    success,
+    tokenType,
+    accessToken,
+    expiresIn,
+    refreshToken,
+    user,
+    requiresTwoFactor,
+    errorMessage,
+    title,
+  );
 }
 
 class NetCoreUserEntity {

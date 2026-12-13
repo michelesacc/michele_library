@@ -35,16 +35,9 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
       margin: EdgeInsets.all(16),
       child: Container(
         margin: EdgeInsets.all(16),
+        width: double.infinity,
         child: Consumer(
           builder: (context, ref, _) {
-            ref.listen(netCoreAuthNotifierProvider, (previous, next) {
-              if (next.value?.success == false && _hideAuthError) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  setState(() => _hideAuthError = false);
-                });
-              }
-            });
-
             final authState = ref.watch(netCoreAuthNotifierProvider);
             final netCoreAuth = ref.read(netCoreAuthNotifierProvider.notifier);
             if (netCoreAuth.isAuthenticated()) {
@@ -70,13 +63,11 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
                 ],
               );
             } else {
-              final errorMessage = authState.value?.errorMessage;
               final authError =
                   (!_hideAuthError &&
                       !authState.isLoading &&
                       authState.value?.success == false &&
-                      errorMessage != null &&
-                      errorMessage.isNotEmpty)
+                      (authState.value?.errorMessage?.trim().isNotEmpty ?? false))
                   ? localizations.password_email_error
                   : null;
 

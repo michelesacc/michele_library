@@ -8,7 +8,9 @@ class LoginResponse {
   final int? expiresIn;
   final String? refreshToken;
   final NetCoreUser? user;
+  final bool? requiresTwoFactor;
   final String? errorMessage;
+  final String? title;
 
   const LoginResponse({
     this.success,
@@ -17,7 +19,9 @@ class LoginResponse {
     this.expiresIn,
     this.refreshToken,
     this.user,
+    this.requiresTwoFactor,
     this.errorMessage,
+    this.title,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
@@ -30,7 +34,9 @@ class LoginResponse {
       user: json['user'] != null && json['user'] is Map<String, dynamic>
           ? NetCoreUser.fromJson(json['user'] as Map<String, dynamic>)
           : null,
+      requiresTwoFactor: json['requiresTwoFactor'] as bool?,
       errorMessage: json['errorMessage'] as String?,
+      title: json['title'] as String?,
     );
   }
 
@@ -42,6 +48,8 @@ class LoginResponse {
       if (expiresIn != null) 'expiresIn': expiresIn,
       if (refreshToken != null) 'refreshToken': refreshToken,
       if (user != null) 'user': user!.toJson(),
+      if (requiresTwoFactor != null) 'requiresTwoFactor': requiresTwoFactor,
+      if (title != null) 'title': title,
     };
   }
 
@@ -52,7 +60,9 @@ class LoginResponse {
     int? expiresIn,
     String? refreshToken,
     NetCoreUser? user,
+    bool? requiresTwoFactor,
     String? errorMessage,
+    String? title,
   }) {
     return LoginResponse(
       success: success ?? this.success,
@@ -61,7 +71,9 @@ class LoginResponse {
       expiresIn: expiresIn ?? this.expiresIn,
       refreshToken: refreshToken ?? this.refreshToken,
       user: user ?? this.user,
+      requiresTwoFactor: requiresTwoFactor ?? this.requiresTwoFactor,
       errorMessage: errorMessage ?? this.errorMessage,
+      title: title ?? this.title,
     );
   }
 
@@ -73,7 +85,9 @@ class LoginResponse {
       expiresIn: expiresIn,
       refreshToken: refreshToken,
       user: user?.toEntity(),
+      requiresTwoFactor: requiresTwoFactor ?? false,
       errorMessage: errorMessage,
+      title: title,
     );
   }
 
@@ -85,7 +99,9 @@ class LoginResponse {
       expiresIn: entity.expiresIn,
       refreshToken: entity.refreshToken,
       user: entity.user != null ? NetCoreUser.fromEntity(entity.user!) : null,
+      requiresTwoFactor: entity.requiresTwoFactor,
       errorMessage: entity.errorMessage,
+      title: entity.title,
     );
   }
 
@@ -100,10 +116,22 @@ class LoginResponse {
           expiresIn == other.expiresIn &&
           refreshToken == other.refreshToken &&
           user == other.user &&
-          errorMessage == other.errorMessage;
+          requiresTwoFactor == other.requiresTwoFactor &&
+          errorMessage == other.errorMessage &&
+          title == other.title;
 
   @override
-  int get hashCode => Object.hash(success, tokenType, accessToken, expiresIn, refreshToken, user, errorMessage);
+  int get hashCode => Object.hash(
+    success,
+    tokenType,
+    accessToken,
+    expiresIn,
+    refreshToken,
+    user,
+    requiresTwoFactor,
+    errorMessage,
+    title,
+  );
 }
 
 /// User details contained in [LoginResponse].

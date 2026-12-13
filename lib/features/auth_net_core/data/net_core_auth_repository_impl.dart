@@ -1,12 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:michele_library/features/auth_net_core/data/models/login_request.dart';
 import 'package:michele_library/features/auth_net_core/data/models/login_response.dart';
 import 'package:michele_library/features/auth_net_core/data/models/net_core_config.dart';
 import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
 
 import '../../firebase/data/firestore_mixin.dart';
+import '../domain/entities/login_result_entity.dart';
 import '../domain/entities/net_core_config_entity.dart';
 import '../domain/net_core_auth_repository.dart';
 
@@ -36,7 +37,7 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
   }
 
   @override
-  Future<void> loginWithCredentials(String email, String password) async {
+  Future<LoginResultEntity> loginWithCredentials(String email, String password) async {
     try {
       final response = await _dio.post<dynamic>(
         _authUrl,
@@ -53,8 +54,17 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
           displayName: loginResponse.user?.displayName ?? loginResponse.user?.email,
         );
       }
+      return loginResponse.toEntity();
+    } on DioException catch (e) {
+      debugPrint(e.toString());
+      if (e.response?.data is Map<String, dynamic>) {
+        final errorResponse = LoginResponse.fromJson(e.response!.data as Map<String, dynamic>);
+        return errorResponse.copyWith(success: false, errorMessage: errorResponse.errorMessage ?? e.message).toEntity();
+      }
+      return LoginResultEntity(success: false, errorMessage: e.message ?? e.toString());
     } catch (e) {
       debugPrint(e.toString());
+      return LoginResultEntity(success: false, errorMessage: e.toString());
     }
   }
 }

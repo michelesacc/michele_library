@@ -517,7 +517,7 @@ String _$logoutUseCaseHash() => r'386d8d6684381b2f4be6d3316219f7a89d8ec5eb';
 final netCoreAuthNotifierProvider = NetCoreAuthNotifierProvider._();
 
 final class NetCoreAuthNotifierProvider
-    extends $AsyncNotifierProvider<NetCoreAuthNotifier, void> {
+    extends $AsyncNotifierProvider<NetCoreAuthNotifier, LoginResultEntity?> {
   NetCoreAuthNotifierProvider._()
     : super(
         from: null,
@@ -538,19 +538,21 @@ final class NetCoreAuthNotifierProvider
 }
 
 String _$netCoreAuthNotifierHash() =>
-    r'c0b802f33f4e53a40d998dad5150b6ef2c7c1bc6';
+    r'9128afca27c7aee453e661d30ba272dfc50068a8';
 
-abstract class _$NetCoreAuthNotifier extends $AsyncNotifier<void> {
-  FutureOr<void> build();
+abstract class _$NetCoreAuthNotifier
+    extends $AsyncNotifier<LoginResultEntity?> {
+  FutureOr<LoginResultEntity?> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final ref =
+        this.ref as $Ref<AsyncValue<LoginResultEntity?>, LoginResultEntity?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<void>, void>,
-              AsyncValue<void>,
+              AnyNotifier<AsyncValue<LoginResultEntity?>, LoginResultEntity?>,
+              AsyncValue<LoginResultEntity?>,
               Object?,
               Object?
             >;

@@ -12,6 +12,7 @@ export 'features/auth_firebase/presentation/provider/auth_provider.dart';
 export 'features/auth_net_core/data/models/net_core_config.dart';
 export 'features/auth_net_core/data/token_storage_repository_impl.dart';
 // Domain Entities
+export 'features/auth_net_core/domain/entities/login_result_entity.dart';
 export 'features/auth_net_core/domain/entities/net_core_config_entity.dart';
 export 'features/auth_net_core/domain/token_storage_repository.dart';
 export 'features/auth_net_core/presentation/provider/net_core_auth_provider.dart';

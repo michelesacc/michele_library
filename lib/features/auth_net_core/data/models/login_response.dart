@@ -1,3 +1,5 @@
+import '../../domain/entities/login_result_entity.dart';
+
 /// Response model for ASP.NET Core login authentication.
 class LoginResponse {
   final bool? success;
@@ -63,6 +65,30 @@ class LoginResponse {
     );
   }
 
+  LoginResultEntity toEntity() {
+    return LoginResultEntity(
+      success: success ?? false,
+      tokenType: tokenType,
+      accessToken: accessToken,
+      expiresIn: expiresIn,
+      refreshToken: refreshToken,
+      user: user?.toEntity(),
+      errorMessage: errorMessage,
+    );
+  }
+
+  factory LoginResponse.fromEntity(LoginResultEntity entity) {
+    return LoginResponse(
+      success: entity.success,
+      tokenType: entity.tokenType,
+      accessToken: entity.accessToken,
+      expiresIn: entity.expiresIn,
+      refreshToken: entity.refreshToken,
+      user: entity.user != null ? NetCoreUser.fromEntity(entity.user!) : null,
+      errorMessage: entity.errorMessage,
+    );
+  }
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -97,6 +123,14 @@ class NetCoreUser {
 
   NetCoreUser copyWith({String? displayName, String? email}) {
     return NetCoreUser(displayName: displayName ?? this.displayName, email: email ?? this.email);
+  }
+
+  NetCoreUserEntity toEntity() {
+    return NetCoreUserEntity(displayName: displayName, email: email);
+  }
+
+  factory NetCoreUser.fromEntity(NetCoreUserEntity entity) {
+    return NetCoreUser(displayName: entity.displayName, email: entity.email);
   }
 
   @override

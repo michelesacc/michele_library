@@ -10,6 +10,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/models/net_core_config.dart';
 import '../../data/net_core_auth_repository_impl.dart';
+import '../../domain/entities/login_result_entity.dart';
 import '../../domain/entities/net_core_config_entity.dart';
 import '../../domain/net_core_auth_repository.dart';
 import '../../domain/usecases/net_core_auth_use_cases.dart';
@@ -116,13 +117,12 @@ LogoutUseCase logoutUseCase(Ref ref) {
 @Riverpod(keepAlive: true, name: 'netCoreAuthNotifierProvider')
 class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
   @override
-  FutureOr<void> build() {
-    // no-op
-  }
+  FutureOr<LoginResultEntity?> build() => null;
 
-  Future<void> loginWithCredentials(String email, String password) async {
+  Future<LoginResultEntity?> loginWithCredentials(String email, String password) async {
     state = const AsyncLoading();
     state = await AsyncValue.guard(() => ref.read(loginWithCredentialsUseCaseProvider)(email, password));
+    return state.value;
   }
 
   bool isAuthenticated() {
@@ -135,6 +135,9 @@ class NetCoreAuthNotifier extends _$NetCoreAuthNotifier {
 
   Future<void> signOut() async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => ref.read(logoutUseCaseProvider)());
+    state = await AsyncValue.guard(() async {
+      await ref.read(logoutUseCaseProvider)();
+      return null;
+    });
   }
 }

@@ -329,6 +329,30 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'Leave'**
   String get leave;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @mock_location.
+  ///
+  /// In en, this message translates to:
+  /// **'A simulated geolocation has been detected. It is not possible to proceed with saving.'**
+  String get mock_location;
+
+  /// No description provided for @location_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'We cannot access your location if you deny permission.'**
+  String get location_denied;
+
+  /// No description provided for @location_permanently_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permissions are required to access your location. Open the app settings to enable them.'**
+  String get location_permanently_denied;
 }
 
 class _MicheleLibLocalizationsDelegate extends LocalizationsDelegate<MicheleLibLocalizations> {

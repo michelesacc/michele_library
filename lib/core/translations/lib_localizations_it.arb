@@ -46,5 +46,9 @@
   "warning": "Avviso",
   "leave_app_description": "Sei sicuro di voler uscire dall'app?",
   "never_mind": "Annulla",
-  "leave": "Esci"
+  "leave": "Esci",
+  "cancel": "Annulla",
+  "mock_location": "E' stata rilevata una geolocalizzazione simulata. Non e' possibile procedere al salvataggio.",
+  "location_denied": "Non possiamo accedere alla tua posizione se neghi il permesso.",
+  "location_permanently_denied": "Se requieren permisos para acceder a tu ubicación. Abre la configuración de la aplicación para activarlos."
 }

@@ -46,5 +46,8 @@
   "warning": "Advertencia",
   "leave_app_description": "¿Seguro que quieres salir de la aplicación?",
   "never_mind": "Cancelar",
-  "leave": "Salir"
+  "leave": "Salir",
+  "cancel": "Cancelar",
+  "location_denied": "Se ha detectado una geolocalización simulada. No es posible guardar.",
+  "location_permanently_denied": "Sono necessarie le autorizzazioni per accedere alla tua posizione. Apri le impostazioni dell'app per attivarle."
 }

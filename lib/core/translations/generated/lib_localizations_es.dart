@@ -132,4 +132,17 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
 
   @override
   String get leave => 'Salir';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get mock_location => 'A simulated geolocation has been detected. It is not possible to proceed with saving.';
+
+  @override
+  String get location_denied => 'Se ha detectado una geolocalización simulada. No es posible guardar.';
+
+  @override
+  String get location_permanently_denied =>
+      'Sono necessarie le autorizzazioni per accedere alla tua posizione. Apri le impostazioni dell\'app per attivarle.';
 }

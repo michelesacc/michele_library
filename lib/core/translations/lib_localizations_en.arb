@@ -46,5 +46,9 @@
   "warning": "Warning",
   "leave_app_description": "Are you sure you want to leave the app?",
   "never_mind": "Never mind",
-  "leave": "Leave"
+  "leave": "Leave",
+  "cancel": "Cancel",
+  "mock_location": "A simulated geolocation has been detected. It is not possible to proceed with saving.",
+  "location_denied": "We cannot access your location if you deny permission.",
+  "location_permanently_denied": "Location permissions are required to access your location. Open the app settings to enable them."
 }

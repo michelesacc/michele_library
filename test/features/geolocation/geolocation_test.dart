@@ -183,7 +183,7 @@ void main() {
       );
     });
 
-    test('notifier sets AsyncError on GeolocationException', () async {
+    test('notifier sets AsyncError on GeolocationException and rethrows exception', () async {
       final fakeRepo = _FakeGeolocationRepository()
         ..errorToThrow = const LocationPermissionDeniedException();
       final container = ProviderContainer(
@@ -192,9 +192,10 @@ void main() {
       addTearDown(container.dispose);
 
       await container.read(geolocationNotifierProvider.future);
-      final result = await container.read(geolocationNotifierProvider.notifier).getCurrentLocation();
-
-      expect(result, isNull);
+      await expectLater(
+        container.read(geolocationNotifierProvider.notifier).getCurrentLocation(),
+        throwsA(isA<LocationPermissionDeniedException>()),
+      );
       final state = container.read(geolocationNotifierProvider);
       expect(state.hasError, isTrue);
       expect(state.error, isA<LocationPermissionDeniedException>());

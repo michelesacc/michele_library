@@ -26,11 +26,13 @@ class GeolocationRepositoryImpl implements GeolocationRepository {
       var permission = await _geolocator.checkPermission();
       if (permission == geo.LocationPermission.denied) {
         permission = await _geolocator.requestPermission();
+        // 2a. No permission granted
         if (permission == geo.LocationPermission.denied) {
           throw const LocationPermissionDeniedException();
         }
       }
 
+      // 2b. Optionally prompt the user and call Geolocator.openAppSettings()
       if (permission == geo.LocationPermission.deniedForever) {
         throw const LocationPermissionPermanentlyDeniedException();
       }

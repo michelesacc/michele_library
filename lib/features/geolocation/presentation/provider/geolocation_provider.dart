@@ -24,7 +24,13 @@ class GeolocationNotifier extends _$GeolocationNotifier {
 
   Future<GeolocationEntity?> getCurrentLocation() async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => ref.read(getCurrentLocationUseCaseProvider)());
-    return state.value;
+    try {
+      final location = await ref.read(getCurrentLocationUseCaseProvider)();
+      state = AsyncData(location);
+      return location;
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
   }
 }

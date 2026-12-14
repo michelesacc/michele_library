@@ -129,7 +129,7 @@ final class GeolocationNotifierProvider
 }
 
 String _$geolocationNotifierHash() =>
-    r'2d8a0f1132177a2641e8d56e6c88a2e92f1aa82c';
+    r'cee85a3fe48e6eefed791d8488e2853241eba4fb';
 
 abstract class _$GeolocationNotifier
     extends $AsyncNotifier<GeolocationEntity?> {

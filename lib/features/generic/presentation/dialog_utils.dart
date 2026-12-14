@@ -8,33 +8,38 @@ class DialogUtils {
     required String content,
     String? negativeButton,
     String? positiveButton,
-  }) {
-    return showDialog<bool>(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: Text(title),
-          content: Text(content),
-          actions: <Widget>[
-            if (negativeButton?.trim().isNotEmpty ?? false)
+  }) async {
+    try {
+      return await showDialog<bool>(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(title),
+            content: Text(content),
+            actions: <Widget>[
+              if (negativeButton?.trim().isNotEmpty ?? false)
+                TextButton(
+                  style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
+                  child: Text(negativeButton!),
+                  onPressed: () {
+                    Navigator.pop(context, false);
+                  },
+                ),
               TextButton(
                 style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
-                child: Text(negativeButton!),
+                child: Text(positiveButton ?? MicheleLibLocalizations.of(context)!.ok),
                 onPressed: () {
-                  Navigator.pop(context, false);
+                  Navigator.pop(context, true);
                 },
               ),
-            TextButton(
-              style: TextButton.styleFrom(textStyle: Theme.of(context).textTheme.labelLarge),
-              child: Text(positiveButton ?? MicheleLibLocalizations.of(context)!.ok),
-              onPressed: () {
-                Navigator.pop(context, true);
-              },
-            ),
-          ],
-        );
-      },
-    );
+            ],
+          );
+        },
+      );
+    } catch (e) {
+      debugPrint(e.toString());
+      return null;
+    }
   }
 
   static Future<bool?> showAppExitDialog(BuildContext context) {

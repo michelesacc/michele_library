@@ -5,6 +5,7 @@ class NetCoreConfigEntity {
   final int? sendTimeoutSeconds;
   final String netCoreAuthUrl;
   final String netCoreAuthRefreshUrl;
+  final String netCoreClockInOutUrl;
   final String? netCorePrivacyUrl;
   final String? netCoreTermsAndConditionsUrl;
 
@@ -15,6 +16,7 @@ class NetCoreConfigEntity {
     this.sendTimeoutSeconds = 15,
     required this.netCoreAuthUrl,
     required this.netCoreAuthRefreshUrl,
+    required this.netCoreClockInOutUrl,
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });

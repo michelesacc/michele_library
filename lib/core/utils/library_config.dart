@@ -68,8 +68,7 @@ class LibraryConfig {
 
     if (useFirebaseLogin) {
       FirebaseUIAuth.configureProviders([
-        if (googleClientId?.trim().isNotEmpty ?? false)
-          GoogleProvider(clientId: googleClientId!),
+        if (googleClientId?.trim().isNotEmpty ?? false) GoogleProvider(clientId: googleClientId!),
         if (!kIsWeb && Platform.isIOS) AppleProvider(),
       ]);
     }
@@ -107,10 +106,7 @@ class LibraryConfig {
     }
 
     if (privacyAndTermsLocalized != null) {
-      String languageCodeDotHtml =
-          Localizations.localeOf(privacyAndTermsLocalized).countryCode
-              ?.toLowerCase() ??
-          "en";
+      String languageCodeDotHtml = Localizations.localeOf(privacyAndTermsLocalized).countryCode?.toLowerCase() ?? "en";
       if (languageCodeDotHtml == "it") {
         languageCodeDotHtml = "-it.html";
       } else if (languageCodeDotHtml == "es") {
@@ -139,10 +135,7 @@ class LibraryConfig {
   /// if false user configuration will be in the users list. Standard value is false.
   ///
   /// `showCars` true to show cars page (example standard call for Firebase Firestore).
-  static void setFirestoreConfig({
-    bool userDetailsPage = false,
-    bool showCars = false,
-  }) {
+  static void setFirestoreConfig({bool userDetailsPage = false, bool showCars = false}) {
     LibraryConfig.userDetailsPage = userDetailsPage;
     LibraryConfig.showCars = showCars;
   }
@@ -152,15 +145,9 @@ class LibraryConfig {
     LibraryConfig.netCoreConfig = netCoreConfig;
   }
 
-  static void getRemoteNetCoreConfig(
-    WidgetRef ref,
-    String? netCoreSettingBase,
-    String? netCoreSettingPath,
-  ) {
+  static void getRemoteNetCoreConfig(WidgetRef ref, String? netCoreSettingBase, String? netCoreSettingPath) {
     if (netCoreSettingBase != null && netCoreSettingPath != null) {
-      final netCoreConfig = ref.watch(
-        readNetCoreConfigProvider(netCoreSettingBase, netCoreSettingPath),
-      );
+      final netCoreConfig = ref.watch(readNetCoreConfigProvider(netCoreSettingBase, netCoreSettingPath));
       netCoreConfig.when(
         loading: () => debugPrint('NetCoreConfig loading...'),
         error: (err, stack) => debugPrint('NetCoreConfig error: $err\n$stack'),
@@ -175,9 +162,9 @@ class LibraryConfig {
               sendTimeoutSeconds: 15,
               netCoreAuthUrl: updatedConfig.netCoreAuthUrl,
               netCoreAuthRefreshUrl: updatedConfig.netCoreAuthRefreshUrl,
+              netCoreClockInOutUrl: updatedConfig.netCoreClockInOutUrl,
               netCorePrivacyUrl: updatedConfig.netCorePrivacyUrl,
-              netCoreTermsAndConditionsUrl:
-                  updatedConfig.netCoreTermsAndConditionsUrl,
+              netCoreTermsAndConditionsUrl: updatedConfig.netCoreTermsAndConditionsUrl,
             );
 
             LibraryConfig.setStrings(

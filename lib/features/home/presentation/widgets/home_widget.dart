@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 import '../../../../core/translations/generated/lib_localizations.dart';
 import '../../../../core/utils/library_config.dart';
 import '../../../auth_firebase/presentation/provider/auth_provider.dart';
+import '../../../auth_net_core/presentation/provider/net_core_auth_provider.dart';
 import '../../../user/presentation/admin/admin_widget.dart';
 import '../../../user/presentation/provider/user_provider.dart';
 import '../../../user/presentation/superAdmin/super_admin_widget.dart';

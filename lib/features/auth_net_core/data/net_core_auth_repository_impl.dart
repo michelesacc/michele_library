@@ -1,15 +1,15 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:michele_library/features/auth_net_core/data/models/login_request.dart';
-import 'package:michele_library/features/auth_net_core/data/models/login_response.dart';
-import 'package:michele_library/features/auth_net_core/data/models/net_core_config.dart';
-import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
 
 import '../../firebase/data/firestore_mixin.dart';
 import '../domain/entities/login_result_entity.dart';
 import '../domain/entities/net_core_config_entity.dart';
 import '../domain/net_core_auth_repository.dart';
+import '../domain/token_storage_repository.dart';
+import 'models/login_request.dart';
+import 'models/login_response.dart';
+import 'models/net_core_config.dart';
 
 class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp {
   final FirebaseFirestore? _firestore;

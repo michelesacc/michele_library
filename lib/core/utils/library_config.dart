@@ -6,9 +6,9 @@ import 'package:firebase_ui_oauth_google/firebase_ui_oauth_google.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 import '../../features/auth_net_core/data/models/net_core_config.dart';
+import '../../features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 class LibraryConfig {
   /// true to use Firebase

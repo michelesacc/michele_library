@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/features/settings/presentation/widgets/app_version_widget.dart';
-import 'package:michele_library/features/settings/presentation/widgets/login_widget.dart';
-import 'package:michele_library/features/settings/presentation/widgets/net_core_credentials_login_widget.dart';
-import 'package:michele_library/features/settings/presentation/widgets/privacy_widget.dart';
-import 'package:michele_library/features/settings/presentation/widgets/terms_conditions_widget.dart';
 
 import '../../../core/utils/library_config.dart';
+import 'widgets/app_version_widget.dart';
+import 'widgets/login_widget.dart';
+import 'widgets/net_core_credentials_login_widget.dart';
+import 'widgets/privacy_widget.dart';
+import 'widgets/terms_conditions_widget.dart';
 
 class SettingsPage extends StatelessWidget {
   final String? appBarTitle;

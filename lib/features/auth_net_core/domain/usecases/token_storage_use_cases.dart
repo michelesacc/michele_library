@@ -1,4 +1,4 @@
-import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
+import '../token_storage_repository.dart';
 
 class IsAuthenticatedUseCase {
   final TokenStorageRepository _repository;

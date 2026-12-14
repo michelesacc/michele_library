@@ -1,19 +1,19 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
-import 'package:michele_library/core/utils/library_config.dart';
-import 'package:michele_library/features/auth_net_core/data/auth_interceptor_impl.dart';
-import 'package:michele_library/features/auth_net_core/data/token_storage_repository_impl.dart';
-import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
-import 'package:michele_library/features/auth_net_core/domain/usecases/token_storage_use_cases.dart';
-import 'package:michele_library/features/firebase/data/provider/firebase_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../../core/utils/library_config.dart';
+import '../../../firebase/data/provider/firebase_providers.dart';
+import '../../data/auth_interceptor_impl.dart';
 import '../../data/models/net_core_config.dart';
 import '../../data/net_core_auth_repository_impl.dart';
+import '../../data/token_storage_repository_impl.dart';
 import '../../domain/entities/login_result_entity.dart';
 import '../../domain/entities/net_core_config_entity.dart';
 import '../../domain/net_core_auth_repository.dart';
+import '../../domain/token_storage_repository.dart';
 import '../../domain/usecases/net_core_auth_use_cases.dart';
+import '../../domain/usecases/token_storage_use_cases.dart';
 
 part 'net_core_auth_provider.g.dart';
 

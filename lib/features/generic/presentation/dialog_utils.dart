@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/core/translations/generated/lib_localizations.dart';
+
+import '../../../core/translations/generated/lib_localizations.dart';
 
 class DialogUtils {
   static Future<bool?> showLibDialog({

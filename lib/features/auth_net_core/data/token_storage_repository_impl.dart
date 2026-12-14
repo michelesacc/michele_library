@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/features/auth_net_core/domain/token_storage_repository.dart';
+
+import '../domain/token_storage_repository.dart';
 
 class TokenStorageRepositoryImpl extends TokenStorageRepository {
   static const _keyAccessToken = 'access_token';

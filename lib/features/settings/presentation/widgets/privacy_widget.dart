@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/core/translations/generated/lib_localizations.dart';
-import 'package:michele_library/core/utils/library_config.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../../../../core/translations/generated/lib_localizations.dart';
+import '../../../../core/utils/library_config.dart';
 
 class PrivacyWidget extends StatelessWidget {
   const PrivacyWidget({super.key});

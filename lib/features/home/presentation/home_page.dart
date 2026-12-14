@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:michele_library/core/translations/generated/lib_localizations.dart';
-import 'package:michele_library/features/generic/presentation/dialog_utils.dart';
 
+import '../../../core/translations/generated/lib_localizations.dart';
 import '../../../core/utils/library_config.dart';
+import '../../generic/presentation/dialog_utils.dart';
 import 'widgets/home_widget.dart';
 
 class HomePage extends StatelessWidget {

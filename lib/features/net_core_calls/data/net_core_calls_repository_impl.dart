@@ -41,7 +41,7 @@ class NetCoreCallsRepositoryImpl extends NetCoreCallsRepository {
       String parsedFrom = DateFormat('yyyy-MM-dd').format(from);
       queryParameters["from"] = parsedFrom;
 
-      to ??= DateTime.now();
+      to ??= DateTime.now().add(Duration(days: 1));
       String parsedTo = DateFormat('yyyy-MM-dd').format(to);
       queryParameters["to"] = parsedTo;
 

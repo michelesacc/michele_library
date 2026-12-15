@@ -22,4 +22,13 @@ class NetCoreConfigEntity {
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });
+
+  @override
+  String toString() {
+    return 'NetCoreConfig{netCoreBaseUrl: $netCoreBaseUrl, connectTimeoutSeconds: $connectTimeoutSeconds, '
+        'receiveTimeoutSeconds: $receiveTimeoutSeconds, sendTimeoutSeconds: $sendTimeoutSeconds, '
+        'netCoreAuthUrl: $netCoreAuthUrl, netCoreAuthRefreshUrl: $netCoreAuthRefreshUrl, '
+        'netCoreClockInOutUrl: $netCoreClockInOutUrl, netCoreAttendance: $netCoreAttendance,'
+        'netCorePrivacyUrl: $netCorePrivacyUrl, netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
+  }
 }

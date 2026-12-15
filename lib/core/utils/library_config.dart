@@ -163,6 +163,7 @@ class LibraryConfig {
               netCoreAuthUrl: updatedConfig.netCoreAuthUrl,
               netCoreAuthRefreshUrl: updatedConfig.netCoreAuthRefreshUrl,
               netCoreClockInOutUrl: updatedConfig.netCoreClockInOutUrl,
+              netCoreAttendance: updatedConfig.netCoreAttendance,
               netCorePrivacyUrl: updatedConfig.netCorePrivacyUrl,
               netCoreTermsAndConditionsUrl: updatedConfig.netCoreTermsAndConditionsUrl,
             );

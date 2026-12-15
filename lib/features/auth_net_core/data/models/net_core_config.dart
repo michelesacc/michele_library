@@ -24,6 +24,7 @@ class NetCoreConfig {
 
   /// .NET Core Clock In/Out URL
   final String netCoreClockInOutUrl;
+  final String netCoreAttendance;
 
   /// AITAS privacy URL
   final String? netCorePrivacyUrl;
@@ -39,6 +40,7 @@ class NetCoreConfig {
     required this.netCoreAuthUrl,
     required this.netCoreAuthRefreshUrl,
     required this.netCoreClockInOutUrl,
+    required this.netCoreAttendance,
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });
@@ -50,6 +52,7 @@ class NetCoreConfig {
       netCoreAuthUrl: data?['login'] ?? '',
       netCoreAuthRefreshUrl: data?['refresh'] ?? '',
       netCoreClockInOutUrl: data?['clock_in_out'] ?? '',
+      netCoreAttendance: data?['attendance'] ?? '',
       netCorePrivacyUrl: data?['privacy'],
       netCoreTermsAndConditionsUrl: data?['terms_conditions'],
     );
@@ -61,6 +64,7 @@ class NetCoreConfig {
       "login": netCoreAuthUrl,
       "refresh": netCoreAuthRefreshUrl,
       "clock_in_out": netCoreClockInOutUrl,
+      "attendance": netCoreAttendance,
       "privacy": netCorePrivacyUrl,
       "terms_conditions": netCoreTermsAndConditionsUrl,
     };
@@ -75,6 +79,7 @@ class NetCoreConfig {
       netCoreAuthUrl: netCoreAuthUrl,
       netCoreAuthRefreshUrl: netCoreAuthRefreshUrl,
       netCoreClockInOutUrl: netCoreClockInOutUrl,
+      netCoreAttendance: netCoreAttendance,
       netCorePrivacyUrl: netCorePrivacyUrl,
       netCoreTermsAndConditionsUrl: netCoreTermsAndConditionsUrl,
     );
@@ -89,6 +94,7 @@ class NetCoreConfig {
       netCoreAuthUrl: entity.netCoreAuthUrl,
       netCoreClockInOutUrl: entity.netCoreClockInOutUrl,
       netCoreAuthRefreshUrl: entity.netCoreAuthRefreshUrl,
+      netCoreAttendance: entity.netCoreAttendance,
       netCorePrivacyUrl: entity.netCorePrivacyUrl,
       netCoreTermsAndConditionsUrl: entity.netCoreTermsAndConditionsUrl,
     );
@@ -99,7 +105,7 @@ class NetCoreConfig {
     return 'NetCoreConfig{netCoreBaseUrl: $netCoreBaseUrl, connectTimeoutSeconds: $connectTimeoutSeconds, '
         'receiveTimeoutSeconds: $receiveTimeoutSeconds, sendTimeoutSeconds: $sendTimeoutSeconds, '
         'netCoreAuthUrl: $netCoreAuthUrl, netCoreAuthRefreshUrl: $netCoreAuthRefreshUrl, '
-        'netCoreClockInOutUrl: $netCoreClockInOutUrl, netCorePrivacyUrl: $netCorePrivacyUrl, '
-        'netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
+        'netCoreClockInOutUrl: $netCoreClockInOutUrl, netCoreAttendance: $netCoreAttendance,'
+        'netCorePrivacyUrl: $netCorePrivacyUrl, netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
   }
 }

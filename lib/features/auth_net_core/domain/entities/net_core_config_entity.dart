@@ -6,6 +6,7 @@ class NetCoreConfigEntity {
   final String netCoreAuthUrl;
   final String netCoreAuthRefreshUrl;
   final String netCoreClockInOutUrl;
+  final String netCoreAttendance;
   final String? netCorePrivacyUrl;
   final String? netCoreTermsAndConditionsUrl;
 
@@ -17,6 +18,7 @@ class NetCoreConfigEntity {
     required this.netCoreAuthUrl,
     required this.netCoreAuthRefreshUrl,
     required this.netCoreClockInOutUrl,
+    required this.netCoreAttendance,
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });

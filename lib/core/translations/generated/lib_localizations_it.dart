@@ -137,6 +137,9 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   String get cancel => 'Annulla';
 
   @override
+  String get information => 'Informazione';
+
+  @override
   String get mock_location =>
       'E\' stata rilevata una geolocalizzazione simulata. Non e\' possibile procedere al salvataggio.';
 
@@ -146,4 +149,7 @@ class MicheleLibLocalizationsIt extends MicheleLibLocalizations {
   @override
   String get location_permanently_denied =>
       'Se requieren permisos para acceder a tu ubicación. Abre la configuración de la aplicación para activarlos.';
+
+  @override
+  String get operation_error => 'Si è verificato un errore durante il salvataggio. Per favore, riprova.';
 }

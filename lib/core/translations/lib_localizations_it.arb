@@ -48,7 +48,9 @@
   "never_mind": "Annulla",
   "leave": "Esci",
   "cancel": "Annulla",
+  "information": "Informazione",
   "mock_location": "E' stata rilevata una geolocalizzazione simulata. Non e' possibile procedere al salvataggio.",
   "location_denied": "Non possiamo accedere alla tua posizione se neghi il permesso.",
-  "location_permanently_denied": "Se requieren permisos para acceder a tu ubicación. Abre la configuración de la aplicación para activarlos."
+  "location_permanently_denied": "Se requieren permisos para acceder a tu ubicación. Abre la configuración de la aplicación para activarlos.",
+  "operation_error": "Si è verificato un errore durante il salvataggio. Per favore, riprova."
 }

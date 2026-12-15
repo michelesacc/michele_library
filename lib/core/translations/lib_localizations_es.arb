@@ -48,6 +48,8 @@
   "never_mind": "Cancelar",
   "leave": "Salir",
   "cancel": "Cancelar",
+  "information": "Información",
   "location_denied": "Se ha detectado una geolocalización simulada. No es posible guardar.",
-  "location_permanently_denied": "Sono necessarie le autorizzazioni per accedere alla tua posizione. Apri le impostazioni dell'app per attivarle."
+  "location_permanently_denied": "Sono necessarie le autorizzazioni per accedere alla tua posizione. Apri le impostazioni dell'app per attivarle.",
+  "operation_error": "Se produjo un error al guardar. Por favor, inténtalo de nuevo."
 }

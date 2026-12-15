@@ -336,6 +336,12 @@ abstract class MicheleLibLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// No description provided for @information.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get information;
+
   /// No description provided for @mock_location.
   ///
   /// In en, this message translates to:
@@ -353,6 +359,12 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'Location permissions are required to access your location. Open the app settings to enable them.'**
   String get location_permanently_denied;
+
+  /// No description provided for @operation_error.
+  ///
+  /// In en, this message translates to:
+  /// **'There was an error while saving. Please try again.'**
+  String get operation_error;
 }
 
 class _MicheleLibLocalizationsDelegate extends LocalizationsDelegate<MicheleLibLocalizations> {

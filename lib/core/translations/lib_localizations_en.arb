@@ -48,7 +48,9 @@
   "never_mind": "Never mind",
   "leave": "Leave",
   "cancel": "Cancel",
+  "information": "Information",
   "mock_location": "A simulated geolocation has been detected. It is not possible to proceed with saving.",
   "location_denied": "We cannot access your location if you deny permission.",
-  "location_permanently_denied": "Location permissions are required to access your location. Open the app settings to enable them."
+  "location_permanently_denied": "Location permissions are required to access your location. Open the app settings to enable them.",
+  "operation_error": "There was an error while saving. Please try again."
 }

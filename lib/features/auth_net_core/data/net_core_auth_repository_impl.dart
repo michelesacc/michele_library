@@ -8,7 +8,7 @@ import '../domain/entities/net_core_config_entity.dart';
 import '../domain/net_core_auth_repository.dart';
 import '../domain/token_storage_repository.dart';
 import 'models/login_request.dart';
-import 'models/login_response.dart';
+import 'models/login_result.dart';
 import 'models/net_core_config.dart';
 
 class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp {
@@ -44,21 +44,21 @@ class NetCoreAuthRepositoryImpl extends NetCoreAuthRepository with FirestoreHelp
         data: LoginRequest(email: email, password: password).toJson(),
       );
 
-      final loginResponse = LoginResponse.fromJson(response.data);
+      final loginResult = LoginResult.fromJson(response.data);
 
-      if (loginResponse.success == true && (loginResponse.accessToken?.trim().isNotEmpty ?? false)) {
+      if (loginResult.success == true && (loginResult.accessToken?.trim().isNotEmpty ?? false)) {
         // Save tokens securely
         await _tokenStorage.saveTokens(
-          accessToken: loginResponse.accessToken!,
-          refreshToken: loginResponse.refreshToken,
-          displayName: loginResponse.user?.displayName ?? loginResponse.user?.email,
+          accessToken: loginResult.accessToken!,
+          refreshToken: loginResult.refreshToken,
+          displayName: loginResult.user?.displayName ?? loginResult.user?.email,
         );
       }
-      return loginResponse.toEntity();
+      return loginResult.toEntity();
     } on DioException catch (e) {
       debugPrint(e.toString());
       if (e.response?.data is Map<String, dynamic>) {
-        final errorResponse = LoginResponse.fromJson(e.response!.data as Map<String, dynamic>);
+        final errorResponse = LoginResult.fromJson(e.response!.data as Map<String, dynamic>);
         return errorResponse
             .copyWith(success: false, errorMessage: errorResponse.errorMessage ?? errorResponse.title ?? e.message)
             .toEntity();

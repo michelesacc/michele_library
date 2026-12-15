@@ -1,7 +1,7 @@
 import '../../domain/entities/login_result_entity.dart';
 
 /// Response model for ASP.NET Core login authentication.
-class LoginResponse {
+class LoginResult {
   final bool? success;
   final String? tokenType;
   final String? accessToken;
@@ -12,7 +12,7 @@ class LoginResponse {
   final String? errorMessage;
   final String? title;
 
-  const LoginResponse({
+  const LoginResult({
     this.success,
     this.tokenType,
     this.accessToken,
@@ -24,8 +24,8 @@ class LoginResponse {
     this.title,
   });
 
-  factory LoginResponse.fromJson(Map<String, dynamic> json) {
-    return LoginResponse(
+  factory LoginResult.fromJson(Map<String, dynamic> json) {
+    return LoginResult(
       success: json['success'] as bool?,
       tokenType: json['tokenType'] as String?,
       accessToken: json['accessToken'] as String?,
@@ -53,7 +53,7 @@ class LoginResponse {
     };
   }
 
-  LoginResponse copyWith({
+  LoginResult copyWith({
     bool? success,
     String? tokenType,
     String? accessToken,
@@ -64,7 +64,7 @@ class LoginResponse {
     String? errorMessage,
     String? title,
   }) {
-    return LoginResponse(
+    return LoginResult(
       success: success ?? this.success,
       tokenType: tokenType ?? this.tokenType,
       accessToken: accessToken ?? this.accessToken,
@@ -91,8 +91,8 @@ class LoginResponse {
     );
   }
 
-  factory LoginResponse.fromEntity(LoginResultEntity entity) {
-    return LoginResponse(
+  factory LoginResult.fromEntity(LoginResultEntity entity) {
+    return LoginResult(
       success: entity.success,
       tokenType: entity.tokenType,
       accessToken: entity.accessToken,
@@ -108,7 +108,7 @@ class LoginResponse {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is LoginResponse &&
+      other is LoginResult &&
           runtimeType == other.runtimeType &&
           success == other.success &&
           tokenType == other.tokenType &&

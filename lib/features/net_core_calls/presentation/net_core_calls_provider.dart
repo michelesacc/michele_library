@@ -23,15 +23,19 @@ NetCoreClockInOutUseCase netCoreClockInOutUseCase(Ref ref) {
 @Riverpod(keepAlive: true, name: 'netCoreCallsNotifierProvider')
 class NetCoreCallsNotifier extends _$NetCoreCallsNotifier {
   @override
-  FutureOr<void> build() => null;
+  FutureOr<bool> build() => false;
 
-  Future<void> clockInOut(bool clockIn, GeolocationEntity position, String? note) async {
-    final netCoreConfig = ref.watch(netCoreConfigProvider);
+  Future<bool> clockInOut(bool clockIn, GeolocationEntity position, String? note) async {
+    final netCoreConfig = ref.read(netCoreConfigProvider);
 
     state = const AsyncLoading();
-    state = await AsyncValue.guard(
-      () => ref.read(netCoreClockInOutUseCaseProvider)(netCoreConfig.netCoreClockInOutUrl, clockIn, position, note),
+    final result = await ref.read(netCoreClockInOutUseCaseProvider)(
+      netCoreConfig.netCoreClockInOutUrl,
+      clockIn,
+      position,
+      note,
     );
-    return state.value;
+    state = AsyncData(result);
+    return result;
   }
 }

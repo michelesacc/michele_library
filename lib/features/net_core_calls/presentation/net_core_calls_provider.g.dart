@@ -108,7 +108,7 @@ String _$netCoreClockInOutUseCaseHash() =>
 final netCoreCallsNotifierProvider = NetCoreCallsNotifierProvider._();
 
 final class NetCoreCallsNotifierProvider
-    extends $AsyncNotifierProvider<NetCoreCallsNotifier, void> {
+    extends $AsyncNotifierProvider<NetCoreCallsNotifier, bool> {
   NetCoreCallsNotifierProvider._()
     : super(
         from: null,
@@ -129,19 +129,19 @@ final class NetCoreCallsNotifierProvider
 }
 
 String _$netCoreCallsNotifierHash() =>
-    r'fedd882353ff5552ae3f9aaa5aba68bc742ea2ef';
+    r'9e2b9205becbfc736c5b9b0d6ffb6574de655044';
 
-abstract class _$NetCoreCallsNotifier extends $AsyncNotifier<void> {
-  FutureOr<void> build();
+abstract class _$NetCoreCallsNotifier extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<void>, void>,
-              AsyncValue<void>,
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
               Object?,
               Object?
             >;

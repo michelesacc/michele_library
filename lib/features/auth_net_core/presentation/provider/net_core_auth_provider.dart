@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/utils/library_config.dart';
@@ -61,6 +62,20 @@ Dio netCoreDio(Ref ref) {
   dio.interceptors.add(
     AuthInterceptorImpl(tokenStorage: tokenStorage, dio: dio, refreshUrl: netCoreConfig.netCoreAuthRefreshUrl),
   );
+
+  if (kDebugMode) {
+    dio.interceptors.add(
+      LogInterceptor(
+        request: true,
+        requestHeader: true,
+        requestBody: true,
+        responseHeader: true,
+        responseBody: true,
+        error: true,
+        logPrint: (obj) => debugPrint('DIO LOG: $obj'),
+      ),
+    );
+  }
 
   return dio;
 }

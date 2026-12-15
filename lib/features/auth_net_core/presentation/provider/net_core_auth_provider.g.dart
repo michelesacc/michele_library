@@ -147,7 +147,7 @@ final class NetCoreDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$netCoreDioHash() => r'c2ef20a8ba1881eef3481596b2111fc67963fb7b';
+String _$netCoreDioHash() => r'33219fee8f2f7adb2b29ed8d6c6c0016bc0a7b39';
 
 @ProviderFor(netCoreAuth)
 final netCoreAuthProvider = NetCoreAuthProvider._();

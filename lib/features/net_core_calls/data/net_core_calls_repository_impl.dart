@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 
+import '../../generic/date_utils.dart';
 import '../../geolocation/domain/entities/geolocation_entity.dart';
 import '../domain/entities/net_core_attendance_result_entity.dart';
 import '../domain/net_core_calls_repository.dart';
@@ -38,11 +39,11 @@ class NetCoreCallsRepositoryImpl extends NetCoreCallsRepository {
     try {
       Map<String, dynamic> queryParameters = {};
       from ??= DateTime.now();
-      String parsedFrom = DateFormat('yyyy-MM-dd').format(from);
+      String parsedFrom = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(from));
       queryParameters["from"] = parsedFrom;
 
       to ??= DateTime.now().add(Duration(days: 1));
-      String parsedTo = DateFormat('yyyy-MM-dd').format(to);
+      String parsedTo = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(to));
       queryParameters["to"] = parsedTo;
 
       final response = await _dio.get<dynamic>(path, queryParameters: queryParameters);

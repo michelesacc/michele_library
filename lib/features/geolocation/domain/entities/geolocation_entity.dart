@@ -1,3 +1,8 @@
+import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart' hide DateUtils;
+
+import '../../../generic/date_utils.dart';
+
 class GeolocationEntity {
   final double latitude;
   final double longitude;
@@ -90,4 +95,19 @@ class GeolocationEntity {
     floor,
     isMocked,
   );
+
+  String? get geolocationTime {
+    try {
+      if (timestamp != null) {
+        DateTime? clockInStartingHoursD = DateUtils.toItalianTime(timestamp!);
+        if (clockInStartingHoursD != null) {
+          return DateFormat('HH:mm:ss', 'it').format(clockInStartingHoursD);
+        }
+      }
+      return null;
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
+  }
 }

@@ -227,7 +227,7 @@ final class NetCoreAttendanceNotifierProvider
 }
 
 String _$netCoreAttendanceNotifierHash() =>
-    r'aec8be4be514a40fe174930241cffd6637fc6adc';
+    r'0052ca0a98532b95c605ac8e3622ec33172760fc';
 
 abstract class _$NetCoreAttendanceNotifier
     extends $AsyncNotifier<NetCoreAttendanceResultEntity?> {

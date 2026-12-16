@@ -1,3 +1,8 @@
+import 'package:intl/intl.dart' show DateFormat;
+import 'package:material_ui/material_ui.dart' hide DateUtils;
+
+import '../../../generic/date_utils.dart' show DateUtils;
+
 class NetCoreAttendanceResultEntity {
   final bool success;
   final NetCoreAttendanceStatusEntity status;
@@ -8,6 +13,24 @@ class NetCoreAttendanceResultEntity {
     this.status = const NetCoreAttendanceStatusEntity(),
     required this.attendance,
   });
+
+  String? get clockInStartingHours {
+    try {
+      String? clockInStartingHoursS = attendance.firstOrNull?.entryAt;
+      if (clockInStartingHoursS != null) {
+        DateTime? clockInStartingHoursD = DateFormat("yyyy-MM-ddThh:mm:ss").tryParse(clockInStartingHoursS);
+        if (clockInStartingHoursD != null) {
+          DateTime? clockInStartingHoursDIT = DateUtils.toItalianTime(clockInStartingHoursD);
+          if (clockInStartingHoursDIT != null) {
+            return DateFormat("hh:mm", "it").format(clockInStartingHoursDIT);
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
+  }
 }
 
 class NetCoreAttendanceStatusEntity {

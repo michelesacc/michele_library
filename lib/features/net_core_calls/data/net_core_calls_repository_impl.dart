@@ -39,11 +39,11 @@ class NetCoreCallsRepositoryImpl extends NetCoreCallsRepository {
     try {
       Map<String, dynamic> queryParameters = {};
       from ??= DateTime.now();
-      String parsedFrom = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(from));
+      String parsedFrom = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(from)!);
       queryParameters["from"] = parsedFrom;
 
       to ??= DateTime.now().add(Duration(days: 1));
-      String parsedTo = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(to));
+      String parsedTo = DateFormat('yyyy-MM-dd').format(DateUtils.toItalianTime(to)!);
       queryParameters["to"] = parsedTo;
 
       final response = await _dio.get<dynamic>(path, queryParameters: queryParameters);

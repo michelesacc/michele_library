@@ -1,6 +1,3 @@
-import 'package:intl/intl.dart' show DateFormat;
-import 'package:material_ui/material_ui.dart' hide DateUtils;
-
 import '../../../generic/date_utils.dart' show DateUtils;
 
 class NetCoreAttendanceResultEntity {
@@ -14,20 +11,22 @@ class NetCoreAttendanceResultEntity {
     required this.attendance,
   });
 
-  String? get clockInStartingHours {
-    try {
-      String? clockInStartingHoursS = attendance.firstOrNull?.entryAt;
-      if (clockInStartingHoursS != null) {
-        DateTime? clockInStartingHoursD = DateFormat("yyyy-MM-ddThh:mm:ss").tryParse(clockInStartingHoursS);
-        if (clockInStartingHoursD != null) {
-          DateTime? clockInStartingHoursDIT = DateUtils.toItalianTime(clockInStartingHoursD);
-          if (clockInStartingHoursDIT != null) {
-            return DateFormat("hh:mm", "it").format(clockInStartingHoursDIT);
+  String? get clockInStartingHours => DateUtils.toItalianDate(attendance.firstOrNull?.entryAt);
+
+  String? get totalHoursToday {
+    if (attendance.isNotEmpty) {
+      double total = 0;
+      for (NetCoreAttendanceEntity att in attendance) {
+        if (att.durationMinutes != null) {
+          total += att.durationMinutes!;
+        } else if (att.entryAt.trim().isNotEmpty) {
+          int? currentMinutes = DateUtils.getDifferenceInMinutesWithFormat(att.entryAt);
+          if (currentMinutes != null) {
+            total += currentMinutes;
           }
         }
       }
-    } catch (e) {
-      debugPrint(e.toString());
+      return DateUtils.formatMinutesToHours(total);
     }
     return null;
   }

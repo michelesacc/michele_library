@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DateUtils {
@@ -23,10 +24,66 @@ class DateUtils {
   }
 
   static String formatMinutesToHours(double totalMinutes) {
-    int hours = (totalMinutes ~/ 60);
-    int minutes = (totalMinutes % 60).round();
+    try {
+      int hours = (totalMinutes ~/ 60);
+      int minutes = (totalMinutes % 60).round();
 
-    // padLeft ensures minutes are always 2 digits (e.g., 08 instead of 8)
-    return '$hours:${minutes.toString().padLeft(2, '0')}';
+      // padLeft ensures minutes are always 2 digits (e.g., 08 instead of 8)
+      return '$hours:${minutes.toString().padLeft(2, '0')}';
+    } catch (e) {
+      debugPrint(e.toString());
+      return totalMinutes.toString();
+    }
+  }
+
+  static String? toItalianDate(
+    String? dateTime, [
+    String? originalPattern = "yyyy-MM-ddTHH:mm:ss",
+    String? newPattern = 'HH:mm',
+  ]) {
+    try {
+      if (dateTime != null) {
+        DateTime? originalPatternDateTime = DateFormat(originalPattern).tryParse(dateTime);
+        if (originalPatternDateTime != null) {
+          DateTime? originalPatternDateTimeIt = DateUtils.toItalianTime(originalPatternDateTime);
+          if (originalPatternDateTimeIt != null) {
+            return DateFormat(newPattern, "it").format(originalPatternDateTimeIt);
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
+  }
+
+  static String? toItalianHours(DateTime? dateTime, [String? newPattern = 'HH:mm:ss']) {
+    try {
+      if (dateTime != null) {
+        DateTime? italianDateTime = DateUtils.toItalianTime(dateTime);
+        if (italianDateTime != null) {
+          return DateFormat(newPattern, 'it').format(italianDateTime);
+        }
+      }
+      return null;
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
+  }
+
+  static int? getDifferenceInMinutesWithFormat(String? dateTime, [String? originalPattern = "yyyy-MM-ddTHH:mm:ss"]) {
+    try {
+      if (dateTime != null) {
+        DateTime? dateTimeParsed = DateFormat(originalPattern).tryParse(dateTime);
+
+        if (dateTimeParsed != null) {
+          return DateTime.now().difference(dateTimeParsed).inMinutes;
+        }
+      }
+    } catch (e) {
+      debugPrint(e.toString());
+    }
+    return null;
   }
 }

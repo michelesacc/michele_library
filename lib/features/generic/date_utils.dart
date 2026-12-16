@@ -21,4 +21,12 @@ class DateUtils {
     final lastSunday = lastDay.subtract(Duration(days: lastDay.weekday % 7));
     return DateTime.utc(year, month, lastSunday.day, 1, 0);
   }
+
+  static String formatMinutesToHours(double totalMinutes) {
+    int hours = (totalMinutes ~/ 60);
+    int minutes = (totalMinutes % 60).round();
+
+    // padLeft ensures minutes are always 2 digits (e.g., 08 instead of 8)
+    return '$hours:${minutes.toString().padLeft(2, '0')}';
+  }
 }

@@ -25,6 +25,7 @@ class NetCoreConfig {
   /// .NET Core Clock In/Out URL
   final String netCoreClockInOutUrl;
   final String netCoreAttendance;
+  bool getAttendanceAfterLogin;
 
   /// AITAS privacy URL
   final String? netCorePrivacyUrl;
@@ -41,6 +42,7 @@ class NetCoreConfig {
     required this.netCoreAuthRefreshUrl,
     required this.netCoreClockInOutUrl,
     required this.netCoreAttendance,
+    this.getAttendanceAfterLogin = false,
     this.netCorePrivacyUrl,
     this.netCoreTermsAndConditionsUrl,
   });
@@ -80,6 +82,7 @@ class NetCoreConfig {
       netCoreAuthRefreshUrl: netCoreAuthRefreshUrl,
       netCoreClockInOutUrl: netCoreClockInOutUrl,
       netCoreAttendance: netCoreAttendance,
+      getAttendanceAfterLogin: getAttendanceAfterLogin,
       netCorePrivacyUrl: netCorePrivacyUrl,
       netCoreTermsAndConditionsUrl: netCoreTermsAndConditionsUrl,
     );
@@ -95,6 +98,7 @@ class NetCoreConfig {
       netCoreClockInOutUrl: entity.netCoreClockInOutUrl,
       netCoreAuthRefreshUrl: entity.netCoreAuthRefreshUrl,
       netCoreAttendance: entity.netCoreAttendance,
+      getAttendanceAfterLogin: entity.getAttendanceAfterLogin,
       netCorePrivacyUrl: entity.netCorePrivacyUrl,
       netCoreTermsAndConditionsUrl: entity.netCoreTermsAndConditionsUrl,
     );
@@ -106,6 +110,7 @@ class NetCoreConfig {
         'receiveTimeoutSeconds: $receiveTimeoutSeconds, sendTimeoutSeconds: $sendTimeoutSeconds, '
         'netCoreAuthUrl: $netCoreAuthUrl, netCoreAuthRefreshUrl: $netCoreAuthRefreshUrl, '
         'netCoreClockInOutUrl: $netCoreClockInOutUrl, netCoreAttendance: $netCoreAttendance,'
+        'getAttendanceAfterLogin: $getAttendanceAfterLogin,'
         'netCorePrivacyUrl: $netCorePrivacyUrl, netCoreTermsAndConditionsUrl: $netCoreTermsAndConditionsUrl}';
   }
 }

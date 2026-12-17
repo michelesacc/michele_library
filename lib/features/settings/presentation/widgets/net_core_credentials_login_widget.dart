@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/translations/generated/lib_localizations.dart';
+import '../../../../core/utils/library_config.dart';
+import '../../../auth_net_core/domain/entities/login_result_entity.dart';
 import '../../../auth_net_core/presentation/provider/net_core_auth_provider.dart';
+import '../../../net_core_calls/presentation/net_core_calls_provider.dart';
 
 class NetCoreCredentialsLoginWidget extends StatefulWidget {
   const NetCoreCredentialsLoginWidget({super.key});
@@ -128,7 +131,7 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
                     ),
                     SizedBox(height: 16),
                     ElevatedButton(
-                      onPressed: authState.isLoading ? null : () => _submitForm(netCoreAuth),
+                      onPressed: authState.isLoading ? null : () => _submitForm(ref, netCoreAuth),
                       style: ElevatedButton.styleFrom(alignment: Alignment.center, padding: EdgeInsets.all(16)),
                       child: authState.isLoading
                           ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
@@ -161,12 +164,15 @@ class _NetCoreCredentialsLoginWidgetState extends State<NetCoreCredentialsLoginW
     return null;
   }
 
-  void _submitForm(NetCoreAuthNotifier netCoreAuth) {
+  Future<void> _submitForm(WidgetRef ref, NetCoreAuthNotifier netCoreAuth) async {
     if (_formKey.currentState?.validate() ?? false) {
       final email = _emailController.text.trim();
       final password = _passwordController.text;
 
-      netCoreAuth.loginWithCredentials(email, password);
+      LoginResultEntity? result = await netCoreAuth.loginWithCredentials(email, password);
+      if (result != null && result.success && (LibraryConfig.netCoreConfig?.getAttendanceAfterLogin ?? false)) {
+        ref.read(netCoreAttendanceNotifierProvider.notifier).getAttendance();
+      }
     }
   }
 }

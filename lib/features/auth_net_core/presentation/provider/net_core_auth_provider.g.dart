@@ -244,87 +244,6 @@ final class ReadNetCoreConfigUseCaseProvider
 String _$readNetCoreConfigUseCaseHash() =>
     r'5763462dce143e70b27f89ce0bab8aabae7f934f';
 
-@ProviderFor(readNetCoreConfig)
-final readNetCoreConfigProvider = ReadNetCoreConfigFamily._();
-
-final class ReadNetCoreConfigProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<NetCoreConfigEntity?>,
-          NetCoreConfigEntity?,
-          FutureOr<NetCoreConfigEntity?>
-        >
-    with
-        $FutureModifier<NetCoreConfigEntity?>,
-        $FutureProvider<NetCoreConfigEntity?> {
-  ReadNetCoreConfigProvider._({
-    required ReadNetCoreConfigFamily super.from,
-    required (String, String) super.argument,
-  }) : super(
-         retry: null,
-         name: r'readNetCoreConfigProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$readNetCoreConfigHash();
-
-  @override
-  String toString() {
-    return r'readNetCoreConfigProvider'
-        ''
-        '$argument';
-  }
-
-  @$internal
-  @override
-  $FutureProviderElement<NetCoreConfigEntity?> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<NetCoreConfigEntity?> create(Ref ref) {
-    final argument = this.argument as (String, String);
-    return readNetCoreConfig(ref, argument.$1, argument.$2);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is ReadNetCoreConfigProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$readNetCoreConfigHash() => r'78cb51edfe3ccccccc3568ef35b0f4c2015f0991';
-
-final class ReadNetCoreConfigFamily extends $Family
-    with
-        $FunctionalFamilyOverride<
-          FutureOr<NetCoreConfigEntity?>,
-          (String, String)
-        > {
-  ReadNetCoreConfigFamily._()
-    : super(
-        retry: null,
-        name: r'readNetCoreConfigProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: true,
-      );
-
-  ReadNetCoreConfigProvider call(String path, String doc) =>
-      ReadNetCoreConfigProvider._(argument: (path, doc), from: this);
-
-  @override
-  String toString() => r'readNetCoreConfigProvider';
-}
-
 @ProviderFor(loginWithCredentialsUseCase)
 final loginWithCredentialsUseCaseProvider =
     LoginWithCredentialsUseCaseProvider._();
@@ -512,6 +431,61 @@ final class LogoutUseCaseProvider
 }
 
 String _$logoutUseCaseHash() => r'386d8d6684381b2f4be6d3316219f7a89d8ec5eb';
+
+@ProviderFor(ReadNetCoreConfigNotifier)
+final readNetCoreConfigNotifierProvider = ReadNetCoreConfigNotifierProvider._();
+
+final class ReadNetCoreConfigNotifierProvider
+    extends
+        $AsyncNotifierProvider<
+          ReadNetCoreConfigNotifier,
+          NetCoreConfigEntity?
+        > {
+  ReadNetCoreConfigNotifierProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'readNetCoreConfigNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$readNetCoreConfigNotifierHash();
+
+  @$internal
+  @override
+  ReadNetCoreConfigNotifier create() => ReadNetCoreConfigNotifier();
+}
+
+String _$readNetCoreConfigNotifierHash() =>
+    r'6e6367a2b9b6a0c05d5d1100cc7d53abd4b219a3';
+
+abstract class _$ReadNetCoreConfigNotifier
+    extends $AsyncNotifier<NetCoreConfigEntity?> {
+  FutureOr<NetCoreConfigEntity?> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref
+            as $Ref<AsyncValue<NetCoreConfigEntity?>, NetCoreConfigEntity?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<
+                AsyncValue<NetCoreConfigEntity?>,
+                NetCoreConfigEntity?
+              >,
+              AsyncValue<NetCoreConfigEntity?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
 
 @ProviderFor(NetCoreAuthNotifier)
 final netCoreAuthNotifierProvider = NetCoreAuthNotifierProvider._();

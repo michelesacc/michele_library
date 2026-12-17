@@ -105,11 +105,6 @@ ReadConfigUseCase readNetCoreConfigUseCase(Ref ref) {
 }
 
 @riverpod
-Future<NetCoreConfigEntity?> readNetCoreConfig(Ref ref, String path, String doc) {
-  return ref.watch(readNetCoreConfigUseCaseProvider)(path, doc);
-}
-
-@riverpod
 NetCoreLoginWithCredentialsUseCase loginWithCredentialsUseCase(Ref ref) {
   return NetCoreLoginWithCredentialsUseCase(ref.watch(netCoreAuthProvider));
 }
@@ -127,6 +122,18 @@ DisplayNameUseCase displayNameUseCase(Ref ref) {
 @riverpod
 LogoutUseCase logoutUseCase(Ref ref) {
   return LogoutUseCase(ref.watch(tokenStorageProvider));
+}
+
+  @Riverpod(keepAlive: true, name: 'readNetCoreConfigNotifierProvider')
+class ReadNetCoreConfigNotifier extends _$ReadNetCoreConfigNotifier {
+  @override
+  FutureOr<NetCoreConfigEntity?> build() => null;
+
+  Future<NetCoreConfigEntity?> readNetCoreConfig(String path, String doc) async {
+    state = const AsyncLoading();
+    state = await AsyncValue.guard(() => ref.read(readNetCoreConfigUseCaseProvider)(path, doc));
+    return state.value;
+  }
 }
 
 @Riverpod(keepAlive: true, name: 'netCoreAuthNotifierProvider')

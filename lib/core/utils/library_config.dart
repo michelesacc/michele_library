@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth_net_core/data/models/net_core_config.dart';
+import '../../features/auth_net_core/domain/entities/net_core_config_entity.dart';
 import '../../features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
 class LibraryConfig {
@@ -145,13 +146,22 @@ class LibraryConfig {
     LibraryConfig.netCoreConfig = netCoreConfig;
   }
 
-  static void getRemoteNetCoreConfig(WidgetRef ref, String? netCoreSettingBase, String? netCoreSettingPath) {
+  static Future<NetCoreConfigEntity?> getRemoteNetCoreConfig(
+    WidgetRef ref,
+    String? netCoreSettingBase,
+    String? netCoreSettingPath,
+  ) async {
     if (netCoreSettingBase != null && netCoreSettingPath != null) {
-      final netCoreConfig = ref.watch(readNetCoreConfigProvider(netCoreSettingBase, netCoreSettingPath));
-      netCoreConfig.when(
-        loading: () => debugPrint('NetCoreConfig loading...'),
-        error: (err, stack) => debugPrint('NetCoreConfig error: $err\n$stack'),
-        data: (updatedConfig) {
+      final netCoreConfig = ref
+          .read(readNetCoreConfigNotifierProvider.notifier)
+          .readNetCoreConfig(netCoreSettingBase, netCoreSettingPath);
+
+      return await netCoreConfig.then(
+        onError: (err, stack) {
+          debugPrint('NetCoreConfig error: $err\n$stack');
+          return null;
+        },
+        (updatedConfig) {
           debugPrint('NetCoreConfig data received:  ');
           debugPrint(updatedConfig.toString());
           if (updatedConfig != null) {
@@ -179,8 +189,10 @@ class LibraryConfig {
               ref.invalidate(netCoreDioProvider);
             });
           }
+          return updatedConfig;
         },
       );
     }
+    return null;
   }
 }

@@ -365,6 +365,162 @@ abstract class MicheleLibLocalizations {
   /// In en, this message translates to:
   /// **'There was an error while saving. Please try again.'**
   String get operation_error;
+
+  /// No description provided for @clock_in_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock In/Out'**
+  String get clock_in_out;
+
+  /// No description provided for @clock_in_out_manage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now manage your clocking in/out directly using the button below'**
+  String get clock_in_out_manage;
+
+  /// No description provided for @clock_in_out_presence.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance clocking'**
+  String get clock_in_out_presence;
+
+  /// No description provided for @clock_in_out_record.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your workday start and end times, with location tracking.'**
+  String get clock_in_out_record;
+
+  /// No description provided for @clock_in_your_record_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start your shift'**
+  String get clock_in_your_record_ready;
+
+  /// No description provided for @clock_in_your_record_ready_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your clock-in time when you start and your clock-out time when you finish work.'**
+  String get clock_in_your_record_ready_description;
+
+  /// No description provided for @clock_in_out_timing.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already worked today: {value} hours.'**
+  String clock_in_out_timing(String value);
+
+  /// No description provided for @clock_in_recorded_timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry recorded at: {value}'**
+  String clock_in_recorded_timing(String value);
+
+  /// No description provided for @clock_in_your_record.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your clock-in.'**
+  String get clock_in_your_record;
+
+  /// No description provided for @clock_out_your_record_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Work shift in progress'**
+  String get clock_out_your_record_ready;
+
+  /// No description provided for @clock_out_your_record.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your clock-out.'**
+  String get clock_out_your_record;
+
+  /// No description provided for @clock_in_server.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock-in is instantly saved on the server.'**
+  String get clock_in_server;
+
+  /// No description provided for @clock_out_server.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock-out is instantly saved on the server.'**
+  String get clock_out_server;
+
+  /// No description provided for @geolocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Geolocation'**
+  String get geolocation;
+
+  /// No description provided for @latitude_up.
+  ///
+  /// In en, this message translates to:
+  /// **'LATITUDE'**
+  String get latitude_up;
+
+  /// No description provided for @longitude_up.
+  ///
+  /// In en, this message translates to:
+  /// **'LONGITUDE'**
+  String get longitude_up;
+
+  /// No description provided for @precision.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision'**
+  String get precision;
+
+  /// No description provided for @detected_at.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected at'**
+  String get detected_at;
+
+  /// No description provided for @shift_notes_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift notes (optional)'**
+  String get shift_notes_optional;
+
+  /// No description provided for @clock_in_out_notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational base, business travel, any additional notes...'**
+  String get clock_in_out_notes;
+
+  /// No description provided for @confirm_entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm entry'**
+  String get confirm_entry;
+
+  /// No description provided for @confirm_exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm exit'**
+  String get confirm_exit;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @update_geolocation.
+  ///
+  /// In en, this message translates to:
+  /// **'To record your entry, you must first update your geolocation. Click the \'Update\' button.'**
+  String get update_geolocation;
+
+  /// No description provided for @clock_in_recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock-in recorded successfully'**
+  String get clock_in_recorded;
+
+  /// No description provided for @clock_out_recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock-out recorded successfully'**
+  String get clock_out_recorded;
 }
 
 class _MicheleLibLocalizationsDelegate extends LocalizationsDelegate<MicheleLibLocalizations> {

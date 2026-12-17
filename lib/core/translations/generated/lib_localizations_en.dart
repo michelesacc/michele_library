@@ -150,4 +150,88 @@ class MicheleLibLocalizationsEn extends MicheleLibLocalizations {
 
   @override
   String get operation_error => 'There was an error while saving. Please try again.';
+
+  @override
+  String get clock_in_out => 'Clock In/Out';
+
+  @override
+  String get clock_in_out_manage => 'You can now manage your clocking in/out directly using the button below';
+
+  @override
+  String get clock_in_out_presence => 'Attendance clocking';
+
+  @override
+  String get clock_in_out_record => 'Record your workday start and end times, with location tracking.';
+
+  @override
+  String get clock_in_your_record_ready => 'Ready to start your shift';
+
+  @override
+  String get clock_in_your_record_ready_description =>
+      'Record your clock-in time when you start and your clock-out time when you finish work.';
+
+  @override
+  String clock_in_out_timing(String value) {
+    return 'You have already worked today: $value hours.';
+  }
+
+  @override
+  String clock_in_recorded_timing(String value) {
+    return 'Entry recorded at: $value';
+  }
+
+  @override
+  String get clock_in_your_record => 'Log your clock-in.';
+
+  @override
+  String get clock_out_your_record_ready => 'Work shift in progress';
+
+  @override
+  String get clock_out_your_record => 'Log your clock-out.';
+
+  @override
+  String get clock_in_server => 'The clock-in is instantly saved on the server.';
+
+  @override
+  String get clock_out_server => 'The clock-out is instantly saved on the server.';
+
+  @override
+  String get geolocation => 'Geolocation';
+
+  @override
+  String get latitude_up => 'LATITUDE';
+
+  @override
+  String get longitude_up => 'LONGITUDE';
+
+  @override
+  String get precision => 'Precision';
+
+  @override
+  String get detected_at => 'Detected at';
+
+  @override
+  String get shift_notes_optional => 'Shift notes (optional)';
+
+  @override
+  String get clock_in_out_notes => 'Operational base, business travel, any additional notes...';
+
+  @override
+  String get confirm_entry => 'Confirm entry';
+
+  @override
+  String get confirm_exit => 'Confirm exit';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get update_geolocation =>
+      'To record your entry, you must first update your geolocation. Click the \'Update\' button.';
+
+  @override
+  String get clock_in_recorded => 'Clock-in recorded successfully';
+
+  @override
+  String get clock_out_recorded => 'Clock-out recorded successfully';
 }

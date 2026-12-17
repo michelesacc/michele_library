@@ -52,5 +52,45 @@
   "mock_location": "A simulated geolocation has been detected. It is not possible to proceed with saving.",
   "location_denied": "We cannot access your location if you deny permission.",
   "location_permanently_denied": "Location permissions are required to access your location. Open the app settings to enable them.",
-  "operation_error": "There was an error while saving. Please try again."
+  "operation_error": "There was an error while saving. Please try again.",
+  "clock_in_out": "Clock In/Out",
+  "clock_in_out_manage": "You can now manage your clocking in/out directly using the button below",
+  "clock_in_out_presence": "Attendance clocking",
+  "clock_in_out_record": "Record your workday start and end times, with location tracking.",
+  "clock_in_your_record_ready": "Ready to start your shift",
+  "clock_in_your_record_ready_description": "Record your clock-in time when you start and your clock-out time when you finish work.",
+  "clock_in_out_timing": "You have already worked today: {value} hours.",
+  "@clock_in_out_timing": {
+   "placeholders": {
+     "value": {
+       "type": "String"
+     }
+   }
+  },
+  "clock_in_recorded_timing": "Entry recorded at: {value}",
+  "@clock_in_recorded_timing": {
+   "placeholders": {
+     "value": {
+       "type": "String"
+     }
+   }
+  },
+  "clock_in_your_record": "Log your clock-in.",
+  "clock_out_your_record_ready": "Work shift in progress",
+  "clock_out_your_record": "Log your clock-out.",
+  "clock_in_server": "The clock-in is instantly saved on the server.",
+  "clock_out_server": "The clock-out is instantly saved on the server.",
+  "geolocation": "Geolocation",
+  "latitude_up": "LATITUDE",
+  "longitude_up": "LONGITUDE",
+  "precision": "Precision",
+  "detected_at": "Detected at",
+  "shift_notes_optional": "Shift notes (optional)",
+  "clock_in_out_notes": "Operational base, business travel, any additional notes...",
+  "confirm_entry": "Confirm entry",
+  "confirm_exit": "Confirm exit",
+  "update": "Update",
+  "update_geolocation": "To record your entry, you must first update your geolocation. Click the 'Update' button.",
+  "clock_in_recorded": "Clock-in recorded successfully",
+  "clock_out_recorded": "Clock-out recorded successfully"
 }

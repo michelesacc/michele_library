@@ -52,5 +52,45 @@
   "mock_location": "E' stata rilevata una geolocalizzazione simulata. Non e' possibile procedere al salvataggio.",
   "location_denied": "Non possiamo accedere alla tua posizione se neghi il permesso.",
   "location_permanently_denied": "Se requieren permisos para acceder a tu ubicación. Abre la configuración de la aplicación para activarlos.",
-  "operation_error": "Si è verificato un errore durante il salvataggio. Per favore, riprova."
+  "operation_error": "Si è verificato un errore durante il salvataggio. Per favore, riprova.",
+  "clock_in_out": "Timbratura",
+  "clock_in_out_manage": "Ora puoi gestire le tue timbrature di entrata e uscita direttamente tramite il pulsante qui sotto",
+  "clock_in_out_presence": "Timbratura presenze",
+  "clock_in_out_record": "Registra l'entrata e l'uscita della giornata lavorativa con rilevazione posizione.",
+  "clock_in_your_record_ready": "Pronto per iniziare il turno",
+  "clock_in_your_record_ready_description": "Registra l'entrata quando inizi e l'uscita al termine del lavoro.",
+  "clock_in_out_timing": "Oggi hai già lavorato: {value} ore.",
+  "@clock_in_out_timing": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "clock_in_recorded_timing": "Entrata registrata alle: {value}",
+  "@clock_in_recorded_timing": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "clock_in_your_record": "Registra la tua entrata.",
+  "clock_out_your_record_ready": "Turno di lavoro in corso",
+  "clock_out_your_record": "Registra la tua uscita.",
+  "clock_in_server": "La timbratura viene salvata istantaneamente sul server.",
+  "clock_out_server": "La timbratura viene salvata istantaneamente sul server.",
+  "geolocation": "Geolocalizzazione",
+  "latitude_up": "LATITUDINE",
+  "longitude_up": "LONGITUDINE",
+  "precision": "Precisione",
+  "detected_at": "Rilevata alle",
+  "shift_notes_optional": "Annotazioni turno (facoltative)",
+  "clock_in_out_notes": "Sede operativa, trasferta, note eventuali...",
+  "confirm_entry": "Conferma entrata",
+  "confirm_exit": "Conferma uscita",
+  "update": "Aggiorna",
+  "update_geolocation": "Per registrare la tua entrata devi prima condividere aggiornare la tua geolocalizzazione. Clicca sul pulsante 'Update'.",
+  "clock_in_recorded": "Registrazione dell'ingresso effettuata con successo",
+  "clock_out_recorded": "Registrazione dell'uscita effettuata con successo"
 }

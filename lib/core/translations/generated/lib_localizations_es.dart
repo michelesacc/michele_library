@@ -151,4 +151,90 @@ class MicheleLibLocalizationsEs extends MicheleLibLocalizations {
 
   @override
   String get operation_error => 'Se produjo un error al guardar. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get clock_in_out => 'Entrada/Salida';
+
+  @override
+  String get clock_in_out_manage =>
+      'Ahora puedes gestionar tus registros de entrada y salida directamente usando el botón de abajo';
+
+  @override
+  String get clock_in_out_presence => 'Registro de presencia';
+
+  @override
+  String get clock_in_out_record =>
+      'Registra tus horas de entrada y salida durante la jornada laboral con el sistema de seguimiento de ubicación.';
+
+  @override
+  String get clock_in_your_record_ready => 'Listo para comenzar tu turno';
+
+  @override
+  String get clock_in_your_record_ready_description =>
+      'Registre su hora de entrada al comenzar y su hora de salida al finalizar su jornada laboral.';
+
+  @override
+  String clock_in_out_timing(String value) {
+    return 'Hoy ya has trabajado: $value horas.';
+  }
+
+  @override
+  String clock_in_recorded_timing(String value) {
+    return 'Entrada registrada a las: $value';
+  }
+
+  @override
+  String get clock_in_your_record => 'Registra tu entrada.';
+
+  @override
+  String get clock_out_your_record_ready => 'Turno de trabajo en curso';
+
+  @override
+  String get clock_out_your_record => 'Registra tu salida.';
+
+  @override
+  String get clock_in_server => 'La entrada se guarda instantáneamente en el servidor.';
+
+  @override
+  String get clock_out_server => 'La salida se guarda instantáneamente en el servidor.';
+
+  @override
+  String get geolocation => 'Geolocalización';
+
+  @override
+  String get latitude_up => 'LATITUD';
+
+  @override
+  String get longitude_up => 'LONGITUD';
+
+  @override
+  String get precision => 'Precisión';
+
+  @override
+  String get detected_at => 'Detectada a las';
+
+  @override
+  String get shift_notes_optional => 'Notas sobre el turno (opcional)';
+
+  @override
+  String get clock_in_out_notes => 'Sede operativa, viajes, cualquier nota...';
+
+  @override
+  String get confirm_entry => 'Confirmar entrada';
+
+  @override
+  String get confirm_exit => 'Confirmar salida';
+
+  @override
+  String get update => 'Actualizar';
+
+  @override
+  String get update_geolocation =>
+      'Para registrar tu entrada, primero debes actualizar tu geolocalización. Haz clic en el botón \'Actualizar\'.';
+
+  @override
+  String get clock_in_recorded => 'Registro de entrada realizado con éxito';
+
+  @override
+  String get clock_out_recorded => 'Registro de salida realizado con éxito';
 }

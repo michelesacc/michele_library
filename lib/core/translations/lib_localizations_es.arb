@@ -51,5 +51,45 @@
   "information": "Información",
   "location_denied": "Se ha detectado una geolocalización simulada. No es posible guardar.",
   "location_permanently_denied": "Sono necessarie le autorizzazioni per accedere alla tua posizione. Apri le impostazioni dell'app per attivarle.",
-  "operation_error": "Se produjo un error al guardar. Por favor, inténtalo de nuevo."
+  "operation_error": "Se produjo un error al guardar. Por favor, inténtalo de nuevo.",
+  "clock_in_out": "Entrada/Salida",
+  "clock_in_out_manage": "Ahora puedes gestionar tus registros de entrada y salida directamente usando el botón de abajo",
+  "clock_in_out_presence": "Registro de presencia",
+  "clock_in_out_record": "Registra tus horas de entrada y salida durante la jornada laboral con el sistema de seguimiento de ubicación.",
+  "clock_in_your_record_ready": "Listo para comenzar tu turno",
+  "clock_in_your_record_ready_description": "Registre su hora de entrada al comenzar y su hora de salida al finalizar su jornada laboral.",
+  "clock_in_out_timing": "Hoy ya has trabajado: {value} horas.",
+  "@clock_in_out_timing": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "clock_in_recorded_timing": "Entrada registrada a las: {value}",
+  "@clock_in_recorded_timing": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "clock_in_your_record": "Registra tu entrada.",
+  "clock_out_your_record_ready": "Turno de trabajo en curso",
+  "clock_out_your_record": "Registra tu salida.",
+  "clock_in_server": "La entrada se guarda instantáneamente en el servidor.",
+  "clock_out_server": "La salida se guarda instantáneamente en el servidor.",
+  "geolocation": "Geolocalización",
+  "latitude_up": "LATITUD",
+  "longitude_up": "LONGITUD",
+  "precision": "Precisión",
+  "detected_at": "Detectada a las",
+  "shift_notes_optional": "Notas sobre el turno (opcional)",
+  "clock_in_out_notes": "Sede operativa, viajes, cualquier nota...",
+  "confirm_entry": "Confirmar entrada",
+  "confirm_exit": "Confirmar salida",
+  "update": "Actualizar",
+  "update_geolocation": "Para registrar tu entrada, primero debes actualizar tu geolocalización. Haz clic en el botón 'Actualizar'.",
+  "clock_in_recorded": "Registro de entrada realizado con éxito",
+  "clock_out_recorded": "Registro de salida realizado con éxito"
 }

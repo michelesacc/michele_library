@@ -21,6 +21,7 @@ class TokenStorageRepositoryImpl extends TokenStorageRepository {
           const FlutterSecureStorage(
             aOptions: AndroidOptions(),
             iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
+            mOptions: MacOsOptions(usesDataProtectionKeychain: false),
           );
 
   @override

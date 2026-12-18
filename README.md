@@ -1,38 +1,49 @@
 # michele_library
 
-A modular, reusable Flutter core library developed by Michele for rapid multi-project development. 
-It encapsulates foundational architecture, authentication workflows, role-based access control (RBAC), 
-Firestore integration, declarative routing with GoRouter, internationalization, and common UI layouts.
+A modular, reusable Flutter core library developed by Michele for rapid multi-project development across mobile, web, and desktop (including macOS). It encapsulates Clean Architecture feature modules, dual authentication (Firebase & .NET Core), role-based access control (RBAC), geolocation, .NET Core attendance APIs, declarative routing with GoRouter, internationalization, and shared UI utilities.
 
 ---
 
 ## 🚀 Key Features
 
-- **🔐 Dual Authentication Support**:
-  - **Firebase**: Out-of-the-box support for Firebase Auth & Firebase UI Auth with Native Google & Apple Sign-In.
-  - **.NET Core**: Complete implementation for custom .NET Core backend authentication, including JWT token management and secure storage.
-  - Automatic synchronization of authenticated users to Cloud Firestore (`FirestoreUser`).
+- **🔐 Dual Authentication & Secure Token Storage**:
+  - **Firebase (`auth_firebase`)**: Out-of-the-box support for Firebase Auth & Firebase UI Auth with Google Sign-In and Apple Sign-In, plus automatic user synchronization to Cloud Firestore (`FirestoreUser` / `UserEntity`).
+  - **.NET Core (`auth_net_core`)**: Complete JWT authentication workflow with `NetCoreCredentialsLoginWidget`, a pre-configured `Dio` client (`netCoreDioProvider`), automatic 401 token refresh & request retry via `AuthInterceptorImpl`, and encrypted token persistence via `flutter_secure_storage` (configured for Android, iOS, and macOS Keychain).
+  - **Remote Configuration**: Dynamically fetch and apply `.NET Core` endpoints and legal URLs from Cloud Firestore via `LibraryConfig.getRemoteNetCoreConfig()`.
+
+- **📍 Geolocation (`geolocation`)**:
+  - Clean Architecture location service powered by `geolocator` (`geolocationNotifierProvider`).
+  - Automated GPS service and runtime permission checks with typed `sealed` error handling (`GeolocationException`: `LocationServiceDisabledException`, `LocationPermissionDeniedException`, `LocationPermissionPermanentlyDeniedException`, `LocationFetchException`).
+  - `GeolocationEntity` with coordinates, accuracy, speed, mock detection, and localized timestamp formatting.
+
+- **🏢 .NET Core Attendance & Clock-In/Out (`net_core_calls`)**:
+  - Geolocation-aware clock-in/clock-out requests (`netCoreClockInOutNotifierProvider`) with optional notes.
+  - Attendance history and daily summary retrieval (`netCoreAttendanceNotifierProvider` & `NetCoreAttendanceResultEntity`) with automatic total hours calculation and overnight record tracking.
+
+- **🔥 Firebase Suite & Tooling (`firebase`)**:
+  - `FirebaseUtils` for one-call setup of Firebase Core, Crashlytics (`FlutterError` & `PlatformDispatcher` fatal error capture), and App Check (Play Integrity, Apple App Attest, ReCaptchaV3, and debug token support).
+  - Reusable `FirestoreMixin` and Riverpod Firebase instances (`firebase_providers.dart`).
 
 - **🛡️ Role-Based Access Control (RBAC)**:
   - Granular permissions with standard, Admin (`access: 33`), and SuperAdmin (`access: 99`) roles via `EnabledFirestoreUser`.
-  - Configurable access gating (`forceLogin`, `forceAccess`) to safeguard application features for authorized users.
+  - Configurable access gating (`forceLogin`, `forceAccess`) in `HomeWidget` to protect routes and render role-specific dashboards (`AdminWidget`, `SuperAdminWidget`).
 
 - **🗺️ Integrated Navigation (`LibraryRouter`)**:
   - Declarative routing powered by `go_router`.
-  - Built-in routes for Home, Settings, Login, User Management, Companies, and Cars.
-  - Support for extending routes with custom `newRouteBase` list from host applications.
+  - Built-in routes for `/` (`HomePage`), `/settings`, `/login`, `/user` (and `/user/detail`), `/cars`, and `/company` (and `/company/add`).
+  - Host apps can override existing paths (e.g. `/`) or append custom routes using `newRouteBase`.
 
 - **⚡ State Management with Riverpod**:
-  - Modern reactive architecture powered by `flutter_riverpod` and `riverpod_annotation` code generation.
-  - Pre-wired providers for Auth, Firestore Users, Company management, and Firebase instances.
+  - Modern reactive Clean Architecture powered by `flutter_riverpod` and `riverpod_annotation` code generation.
 
 - **🌐 Multi-Language Support (i18n)**:
   - Localized with `flutter_localizations` & `intl`.
-  - Pre-translated out-of-the-box for **English (`en`)**, **Italian (`it`)**, and **Spanish (`es`)**.
+  - Built-in translations for **English (`en`)**, **Italian (`it`)**, and **Spanish (`es`)**.
 
-- **🎨 Adaptive UI & Settings**:
-  - Reusable layout templates: NavigationBar, Cards, Slidable actions (`flutter_slidable`), and detail sheets.
-  - Pre-built `SettingsPage` featuring dynamic app version retrieval via `package_info_plus`, account management, and in-app legal/privacy viewers.
+- **🎨 Adaptive UI & Utilities (`generic`, `home`, `settings`)**:
+  - `HomePage` with optional `NavigationBar` or AppBar settings navigation, plus `PopScope` exit confirmation.
+  - Modular `SettingsPage` combining authentication cards (`LoginWidget` / `NetCoreCredentialsLoginWidget`), localized Privacy Policy & Terms links (`PrivacyWidget`, `TermsConditionsWidget`), and dynamic app version display (`AppVersionWidget`).
+  - Shared `DateUtils` (Italian timezone/DST conversion and duration formatting), `DialogUtils` (`showLibDialog`, `showAppExitDialog`), and `SlidableEditDeleteActions`.
 
 ---
 
@@ -41,19 +52,22 @@ Firestore integration, declarative routing with GoRouter, internationalization, 
 ```text
 lib/
 ├── core/
-│   ├── routes/        # LibraryRouter with pre-configured GoRouter routes
-│   └── utils/         # LibraryConfig global initialization and flags
+│   ├── routes/          # LibraryRouter with pre-configured & overridable GoRouter routes
+│   ├── translations/    # ARB files & generated localizations (EN, IT, ES)
+│   └── utils/           # LibraryConfig global initialization, strings & remote config
 ├── features/
-│   ├── auth/          # Firebase Auth, sign-in flows & Riverpod auth providers
-│   ├── auth_net_core/ # .NET Core backend authentication, JWT handling & secure storage
-│   ├── car/           # Reusable car management presentation & widgets
-│   ├── company/       # Company data models, repositories, and UI widgets
-│   ├── firebase/      # Core Firestore mixins and providers
-│   ├── generic/       # Shared reusable UI components (e.g. SlidableEditDeleteActions)
-│   ├── home/          # Adaptive Home container supporting BottomNavigation or full view
-│   ├── settings/      # Legal, Version, Privacy, and Account Settings
-│   └── user/          # User profiling, RBAC logic (Admin / SuperAdmin) & Firestore persistence
-└── translations/      # ARB files & generated localizations (EN, IT, ES)
+│   ├── auth_firebase/   # Firebase Auth, sign-in flows & Riverpod auth providers
+│   ├── auth_net_core/   # .NET Core auth, Dio interceptor, JWT refresh & secure storage
+│   ├── car/             # Reusable car management presentation & widgets
+│   ├── company/         # Company entities, models, repositories & CRUD widgets
+│   ├── firebase/        # FirebaseUtils (Crashlytics/App Check), FirestoreMixin & providers
+│   ├── generic/         # DateUtils, DialogUtils & shared widgets (SlidableEditDeleteActions)
+│   ├── geolocation/     # Geolocator repository, typed exceptions & Riverpod provider
+│   ├── home/            # HomePage (NavigationBar + PopScope) & HomeWidget access gating
+│   ├── net_core_calls/  # .NET Core clock-in/out & attendance API calls and providers
+│   ├── settings/        # Modular SettingsPage & account/legal/version widgets
+│   └── user/            # User entities, RBAC logic (Admin / SuperAdmin) & Firestore persistence
+└── michele_library.dart # Public library barrel exports
 ```
 
 ---
@@ -64,9 +78,11 @@ lib/
 
 Ensure your host project meets the following requirements:
 
-- **Dart SDK**: `>= 3.14.0`
-- **Flutter SDK**: `>= 3.50.1`
-- **Firebase configured**: Run `flutterfire configure` in your host project to set up `DefaultFirebaseOptions`.
+- **Dart SDK**: `>= 3.14.3`
+- **Flutter SDK**: `>= 3.50.3`
+- **Firebase configured** *(if `useFirebase: true`)*: Run `flutterfire configure` in your host project to generate `firebase_options.dart`.
+- **Platform Permissions** *(if using Geolocation or Secure Storage)*:
+  - Configure Android (`ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`) and iOS/macOS (`NSLocationWhenInUseUsageDescription`, Keychain sharing as needed).
 
 ### 2. Add Dependency
 
@@ -92,51 +108,69 @@ flutter pub get
 
 ## 💻 Usage & Integration
 
-### 1. Initialize `LibraryConfig`
+### 1. Initialize Firebase, `TokenStorage`, and `LibraryConfig`
 
-Configure the library flags in your `main()` before launching the app:
+Configure Firebase (via `FirebaseUtils`), load cached tokens (if using `.NET Core`), and initialize `LibraryConfig` in `main()`:
 
 ```dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:michele_library/michele_library.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1. Initialize Firebase
-  await Firebase.initializeApp(
+  // 1. Initialize Firebase with Crashlytics & App Check (optional)
+  await FirebaseUtils.initFirebaseWithTools(
     options: DefaultFirebaseOptions.currentPlatform,
+    crashlyticsOn: true,
+    appCheckOn: true,
   );
 
-  // 2. Set App Title and configure library behavior
-  LibraryConfig.setStrings("My App Title");
+  // 2. Preload .NET Core tokens into memory cache (if using useNetCoreLogin)
+  final tokenStorage = TokenStorageRepositoryImpl();
+  await tokenStorage.init();
+
+  // 3. Configure strings & library behavior
+  LibraryConfig.setStrings(appTitle: "My App Title");
+  LibraryConfig.setFirestoreConfig(
+    userDetailsPage: true,
+    showCars: false,
+  );
   LibraryConfig.initialize(
     useFirebase: true,
-    useFirebaseLogin: true,
-    useNetCoreLogin: false,           // Set to true to use .NET Core backend instead of Firebase
-    netCoreConfig: null,              // Configuration for .NET Core backend (URLs, etc.)
-    forceLogin: true,                 // Prompts login screen before accessing content
-    forceAccess: true,                // Restricts home view to authorized users (Admin/SuperAdmin)
-    useBottomNavigationBar: true,     // Bottom navigation with Home and Settings tabs
-    userDetailsPage: true,
-    showCars: false,                  // Toggle cars management module
-    googleClientId: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com", // Optional
+    useFirebaseLogin: false,
+    useNetCoreLogin: true,
+    netCoreConfig: NetCoreConfig(
+      netCoreBaseUrl: "https://api.example.com",
+      netCoreAuthUrl: "/auth/login",
+      netCoreAuthRefreshUrl: "/auth/refresh",
+      netCoreClockInOutUrl: "/attendance/clock",
+      netCoreAttendance: "/attendance",
+      getAttendanceAfterLogin: true,
+    ),
+    useBottomNavigationBar: true, // Bottom navigation with Home and Settings tabs
+    forceLogin: true,             // Prompts login screen before accessing content
+    forceAccess: false,           // Restricts Firebase home view to enabled users
   );
 
   runApp(
-    const ProviderScope(
-      child: MyApp(),
+    ProviderScope(
+      overrides: [
+        tokenStorageProvider.overrideWithValue(tokenStorage),
+      ],
+      child: const MyApp(),
     ),
   );
 }
 ```
 
+> **Tip:** You can also load `NetCoreConfig` dynamically from Firestore after app startup using `LibraryConfig.getRemoteNetCoreConfig(ref, collectionPath, documentId)`.
+
 ### 2. Configure `MaterialApp.router` with `LibraryRouter`
 
-Plug `LibraryRouter` directly into your `MaterialApp.router`:
+Plug `LibraryRouter` into your `MaterialApp.router`. You can pass custom routes—or override built-in ones like `/`—via `newRouteBase`:
 
 ```dart
 import 'package:flutter/material.dart';
@@ -148,11 +182,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Instantiate LibraryRouter with your custom HomeWidget and extra routes
     final libraryRouter = LibraryRouter(
-      homeWidget: const Center(
-        child: Text("Welcome to my custom dashboard!"),
-      ),
       newRouteBase: [
         GoRoute(
           path: '/custom-route',
@@ -177,23 +207,49 @@ class MyApp extends StatelessWidget {
 }
 ```
 
+### 3. Using Geolocation & .NET Core Providers
+
+```dart
+// Fetch current GPS coordinates with typed error handling
+try {
+  final position = await ref.read(geolocationNotifierProvider.notifier).getCurrentLocation();
+  if (position != null) {
+    await ref
+        .read(netCoreClockInOutNotifierProvider.notifier)
+        .clockInOut(true, position, 'Starting shift');
+  }
+} on GeolocationException catch (e) {
+  debugPrint('Location error: ${e.message}');
+}
+```
+
 ---
 
 ## ⚙️ Configuration Reference
 
+### `LibraryConfig.initialize(...)`
+
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `appTitle` | `String` | - | Global application title used across AppBars and headers. Set via `LibraryConfig.setStrings()`. |
-| `useFirebase` | `bool` | `false` | Enables Firebase core services throughout the library. |
-| `useFirebaseLogin` | `bool` | *Required* | Enables Firebase UI authentication flows. |
-| `useNetCoreLogin` | `bool` | *Required* | Enables custom .NET Core backend authentication. |
-| `netCoreConfig` | `NetCoreConfig?` | `null` | Configuration object containing base URLs and auth endpoints for .NET Core. |
+| `useFirebase` | `bool` | `false` | Enables Firebase core/Firestore services across the library. |
+| `useFirebaseLogin` | `bool` | *Required* | Enables Firebase UI authentication flows (`GoogleProvider`, `AppleProvider`). |
+| `googleClientId` | `String?` | `null` | Firebase client ID passed to `GoogleProvider`. |
+| `useNetCoreLogin` | `bool` | *Required* | Enables custom .NET Core credentials authentication and JWT storage. |
+| `netCoreConfig` | `NetCoreConfig?` | `null` | Base URL, timeouts, API endpoints, and legal URLs for the .NET Core backend. |
+| `useBottomNavigationBar` | `bool` | `true` | Embeds a bottom `NavigationBar` switching between Home and Settings (otherwise places Settings icon in the AppBar). |
 | `forceLogin` | `bool` | `false` | Shows a forced login gate on the home screen if the user is unauthenticated. |
-| `forceAccess` | `bool` | `false` | Verifies whether the logged-in user is enabled in Firestore and routes to Admin/SuperAdmin dashboards. |
-| `useBottomNavigationBar` | `bool` | `true` | Embeds a bottom navigation bar switching between Home and Settings. |
-| `userDetailsPage` | `bool` | `true` | Allows navigating to user detail and edit views. |
-| `showCars` | `bool` | `false` | Displays the vehicle / fleet management section for admins. |
-| `googleClientId` | `String?` | `null` | Client ID passed to Google Sign-In provider configuration. |
+| `forceAccess` | `bool` | `false` | Verifies whether a Firebase user is enabled in Firestore and routes to Admin/SuperAdmin dashboards. |
+
+### `LibraryConfig.setStrings(...)` & `LibraryConfig.setFirestoreConfig(...)`
+
+| Method / Option | Type | Default | Description |
+|---|---|---|---|
+| `setStrings(appTitle)` | `String?` | - | Global application title used across AppBars and placeholders. |
+| `setStrings(privacy)` | `String?` | Default URL | Custom privacy policy URL. |
+| `setStrings(termsAndConditions)` | `String?` | Default URL | Custom terms & conditions URL. |
+| `setStrings(privacyAndTermsLocalized)` | `BuildContext?` | `null` | Appends locale suffix (`-it.html`, `-es.html`, `.html`) to legal URLs. |
+| `setFirestoreConfig(userDetailsPage)` | `bool` | `false` | Enables navigating to the dedicated `UserDetailPage`. |
+| `setFirestoreConfig(showCars)` | `bool` | `false` | Displays the vehicle / fleet management section for admins. |
 
 ---
 

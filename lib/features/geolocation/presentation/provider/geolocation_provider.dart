@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/geolocation_repository_impl.dart';
@@ -29,6 +30,7 @@ class GeolocationNotifier extends _$GeolocationNotifier {
       state = AsyncData(location);
       return location;
     } catch (e, st) {
+      debugPrint(e.toString());
       state = AsyncError(e, st);
       rethrow;
     }

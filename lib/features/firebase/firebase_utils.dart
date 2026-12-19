@@ -18,7 +18,7 @@ class FirebaseUtils {
     bool crashlyticsOn = true,
     bool appCheckOn = true,
     String? debugToken,
-    bool appCheckWebOn = false,
+    String? webSiteKey,
   }) async {
     try {
       await Firebase.initializeApp(options: options);
@@ -28,7 +28,7 @@ class FirebaseUtils {
       }
 
       if (appCheckOn) {
-        await initAppCheck(appCheckWebOn: appCheckWebOn, debugToken: debugToken);
+        await initAppCheck(webSiteKey: webSiteKey, debugToken: debugToken);
       }
     } catch (e) {
       debugPrint(e.toString());
@@ -51,11 +51,13 @@ class FirebaseUtils {
     }
   }
 
-  static Future<void> initAppCheck({bool appCheckWebOn = true, String? debugToken}) async {
+  static Future<void> initAppCheck({String? webSiteKey, String? debugToken}) async {
     try {
       await FirebaseAppCheck.instance.activate(
         // You can also use a `ReCaptchaEnterpriseProvider` provider instance as an argument for `webProvider`
-        providerWeb: appCheckWebOn ? ReCaptchaV3Provider('recaptcha-v3-site-key') : null,
+        providerWeb: ((webSiteKey?.trim().isNotEmpty ?? false) || (debugToken?.trim().isNotEmpty ?? false))
+            ? (kDebugMode ? WebDebugProvider(debugToken: debugToken) : ReCaptchaEnterpriseProvider(webSiteKey!))
+            : null,
         // Default provider for Android is the Play Integrity provider.
         // You can use the "AndroidProvider" enum to choose your preferred provider. Choose from:
         // 1. Debug provider

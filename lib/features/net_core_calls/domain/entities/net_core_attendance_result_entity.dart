@@ -11,7 +11,7 @@ class NetCoreAttendanceResultEntity {
     required this.attendance,
   });
 
-  String? get clockInStartingHours => DateUtils.toItalianDate(attendance.firstOrNull?.entryAt);
+  String? get clockInStartingHours => DateUtils.formatDateTimeString(attendance.firstOrNull?.entryAt);
 
   String? get totalHoursToday {
     if (attendance.isNotEmpty) {

@@ -93,5 +93,5 @@ class GeolocationEntity {
     isMocked,
   );
 
-  String? get geolocationTime => DateUtils.toItalianHours(timestamp);
+  String? get geolocationTime => DateUtils.formatDateTime(timestamp);
 }

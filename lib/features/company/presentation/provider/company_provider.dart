@@ -1,7 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../features/firebase/data/provider/firebase_providers.dart';
-import '../../data/company_repository_impl.dart';
+import '../../data/provider/company_data_provider.dart';
 import '../../domain/company_repository.dart';
 import '../../domain/entities/company_entity.dart';
 import '../../domain/usecases/company_use_cases.dart';
@@ -10,7 +9,7 @@ part 'company_provider.g.dart';
 
 @riverpod
 CompanyRepository company(Ref ref) {
-  return CompanyRepositoryImpl(ref.watch(firestoreProvider));
+  return ref.watch(companyRepositoryProvider);
 }
 
 @riverpod

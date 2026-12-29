@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../auth_net_core/presentation/provider/net_core_auth_provider.dart';
 import '../../geolocation/domain/entities/geolocation_entity.dart';
-import '../data/net_core_calls_repository_impl.dart';
+import '../data/provider/net_core_calls_data_provider.dart';
 import '../domain/entities/net_core_attendance_result_entity.dart';
 import '../domain/net_core_calls_repository.dart';
 import '../domain/usecases/net_core_calls_use_cases.dart';
@@ -11,9 +11,7 @@ part 'net_core_calls_provider.g.dart';
 
 @riverpod
 NetCoreCallsRepository netCoreCalls(Ref ref) {
-  final dio = ref.watch(netCoreDioProvider);
-
-  return NetCoreCallsRepositoryImpl(dio: dio);
+  return ref.watch(netCoreCallsRepositoryProvider);
 }
 
 @riverpod

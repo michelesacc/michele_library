@@ -1,14 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../core/utils/library_config.dart';
-import '../../../firebase/data/provider/firebase_providers.dart';
-import '../../data/auth_interceptor_impl.dart';
-import '../../data/models/net_core_config.dart';
-import '../../data/net_core_auth_repository_impl.dart';
-import '../../data/token_storage_repository_impl.dart';
+import '../../data/provider/net_core_auth_data_provider.dart';
 import '../../domain/entities/login_result_entity.dart';
 import '../../domain/entities/net_core_config_entity.dart';
 import '../../domain/net_core_auth_repository.dart';
@@ -18,85 +11,26 @@ import '../../domain/usecases/token_storage_use_cases.dart';
 
 part 'net_core_auth_provider.g.dart';
 
-/// Provider for the .NET Core Auth API Base URL.
-/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+/// Provider for the .NET Core Auth API Configuration Entity.
 @riverpod
-NetCoreConfig netCoreConfig(Ref ref) {
-  if (LibraryConfig.netCoreConfig != null) {
-    return LibraryConfig.netCoreConfig!;
-  }
-  throw UnimplementedError(
-    'netCoreBaseUrlProvider must be overridden in ProviderScope or initialized via LibraryConfig.',
-  );
+NetCoreConfigEntity netCoreConfig(Ref ref) {
+  return ref.watch(netCoreConfigDataProvider);
 }
 
 @riverpod
 TokenStorageRepository tokenStorage(Ref ref) {
-  // Override this in main.dart after initializing or return instance
-  return TokenStorageRepositoryImpl();
+  return ref.watch(tokenStorageRepositoryProvider);
 }
 
 /// Dedicated provider for the Dio HTTP client instance.
 @riverpod
 Dio netCoreDio(Ref ref) {
-  final netCoreConfig = ref.watch(netCoreConfigProvider);
-  final tokenStorage = ref.watch(tokenStorageProvider);
-
-  final dio = Dio(
-    BaseOptions(
-      baseUrl: netCoreConfig.netCoreBaseUrl,
-      connectTimeout: ((netCoreConfig.connectTimeoutSeconds ?? 0) <= 0)
-          ? null
-          : Duration(seconds: netCoreConfig.connectTimeoutSeconds!),
-      receiveTimeout: ((netCoreConfig.receiveTimeoutSeconds ?? 0) <= 0)
-          ? null
-          : Duration(seconds: netCoreConfig.receiveTimeoutSeconds!),
-      sendTimeout: ((netCoreConfig.sendTimeoutSeconds ?? 0) <= 0)
-          ? null
-          : Duration(seconds: netCoreConfig.sendTimeoutSeconds!),
-      headers: const <String, String>{'Accept': 'application/json', 'Content-Type': 'application/json'},
-    ),
-  );
-
-  // Attach interceptor
-  dio.interceptors.add(
-    AuthInterceptorImpl(tokenStorage: tokenStorage, dio: dio, refreshUrl: netCoreConfig.netCoreAuthRefreshUrl),
-  );
-
-  if (kDebugMode) {
-    dio.interceptors.add(
-      LogInterceptor(
-        request: true,
-        requestHeader: true,
-        requestBody: true,
-        responseHeader: true,
-        responseBody: true,
-        error: true,
-        logPrint: (obj) => debugPrint('DIO LOG: $obj'),
-      ),
-    );
-  }
-
-  return dio;
+  return ref.watch(netCoreDioClientProvider);
 }
 
 @riverpod
 NetCoreAuthRepository netCoreAuth(Ref ref) {
-  FirebaseFirestore? firestore;
-  if (LibraryConfig.useFirebase) {
-    firestore = ref.watch(firestoreProvider);
-  }
-
-  final dio = ref.watch(netCoreDioProvider);
-  final netCoreConfig = ref.watch(netCoreConfigProvider);
-  final tokenStorage = ref.watch(tokenStorageProvider);
-
-  return NetCoreAuthRepositoryImpl(
-    firestore: firestore,
-    tokenStorage: tokenStorage,
-    dio: dio,
-    authUrl: netCoreConfig.netCoreAuthUrl,
-  );
+  return ref.watch(netCoreAuthRepositoryProvider);
 }
 
 @riverpod
@@ -124,7 +58,7 @@ LogoutUseCase logoutUseCase(Ref ref) {
   return LogoutUseCase(ref.watch(tokenStorageProvider));
 }
 
-  @Riverpod(keepAlive: true, name: 'readNetCoreConfigNotifierProvider')
+@Riverpod(keepAlive: true, name: 'readNetCoreConfigNotifierProvider')
 class ReadNetCoreConfigNotifier extends _$ReadNetCoreConfigNotifier {
   @override
   FutureOr<NetCoreConfigEntity?> build() => null;

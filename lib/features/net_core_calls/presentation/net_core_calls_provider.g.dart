@@ -54,7 +54,7 @@ final class NetCoreCallsProvider
   }
 }
 
-String _$netCoreCallsHash() => r'65d96897c21913976c4be095631c572e97e55e50';
+String _$netCoreCallsHash() => r'2ed1658407067c3c93d728ffedcfec22591ddd78';
 
 @ProviderFor(netCoreClockInOutUseCase)
 final netCoreClockInOutUseCaseProvider = NetCoreClockInOutUseCaseProvider._();

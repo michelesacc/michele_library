@@ -1,3 +1,4 @@
+import '../../../user/domain/entities/user_entity.dart';
 import '../auth_repository.dart';
 
 class SignOutUseCase {
@@ -29,5 +30,5 @@ class AuthStateChangesUseCase {
 
   AuthStateChangesUseCase(this._repository);
 
-  Stream<dynamic> call() => _repository.authStateChanges();
+  Stream<UserEntity?> call() => _repository.authStateChanges();
 }

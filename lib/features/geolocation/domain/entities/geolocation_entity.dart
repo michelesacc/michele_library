@@ -1,5 +1,3 @@
-import '../../../generic/date_utils.dart';
-
 class GeolocationEntity {
   final double latitude;
   final double longitude;
@@ -92,6 +90,4 @@ class GeolocationEntity {
     floor,
     isMocked,
   );
-
-  String? get geolocationTime => DateUtils.formatDateTime(timestamp);
 }

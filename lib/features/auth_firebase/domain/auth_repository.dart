@@ -1,9 +1,11 @@
+import '../../user/domain/entities/user_entity.dart';
+
 abstract class AuthRepository {
   String? getCurrentUserUid();
 
   bool isLoggedOut();
 
-  Stream<dynamic> authStateChanges();
+  Stream<UserEntity?> authStateChanges();
 
   Future<void> signOut();
 }

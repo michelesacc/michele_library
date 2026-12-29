@@ -54,7 +54,7 @@ final class GeolocationProvider
   }
 }
 
-String _$geolocationHash() => r'6b38e71a9309c622964a575364865c3c9f404494';
+String _$geolocationHash() => r'bce16e5123ea61fd7a2ab5868cfbf035a3e4702a';
 
 @ProviderFor(getCurrentLocationUseCase)
 final getCurrentLocationUseCaseProvider = GetCurrentLocationUseCaseProvider._();
@@ -129,7 +129,7 @@ final class GeolocationNotifierProvider
 }
 
 String _$geolocationNotifierHash() =>
-    r'cee85a3fe48e6eefed791d8488e2853241eba4fb';
+    r'63156f16433d07829ffc1fed77c7c869884306af';
 
 abstract class _$GeolocationNotifier
     extends $AsyncNotifier<GeolocationEntity?> {

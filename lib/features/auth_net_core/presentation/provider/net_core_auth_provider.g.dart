@@ -8,20 +8,22 @@ part of 'net_core_auth_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Provider for the .NET Core Auth API Base URL.
-/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+/// Provider for the .NET Core Auth API Configuration Entity.
 
 @ProviderFor(netCoreConfig)
 final netCoreConfigProvider = NetCoreConfigProvider._();
 
-/// Provider for the .NET Core Auth API Base URL.
-/// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+/// Provider for the .NET Core Auth API Configuration Entity.
 
 final class NetCoreConfigProvider
-    extends $FunctionalProvider<NetCoreConfig, NetCoreConfig, NetCoreConfig>
-    with $Provider<NetCoreConfig> {
-  /// Provider for the .NET Core Auth API Base URL.
-  /// Defaults to [LibraryConfig.netCoreBaseUrl] if configured, or throws if missing.
+    extends
+        $FunctionalProvider<
+          NetCoreConfigEntity,
+          NetCoreConfigEntity,
+          NetCoreConfigEntity
+        >
+    with $Provider<NetCoreConfigEntity> {
+  /// Provider for the .NET Core Auth API Configuration Entity.
   NetCoreConfigProvider._()
     : super(
         from: null,
@@ -38,24 +40,25 @@ final class NetCoreConfigProvider
 
   @$internal
   @override
-  $ProviderElement<NetCoreConfig> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
+  $ProviderElement<NetCoreConfigEntity> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
 
   @override
-  NetCoreConfig create(Ref ref) {
+  NetCoreConfigEntity create(Ref ref) {
     return netCoreConfig(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(NetCoreConfig value) {
+  Override overrideWithValue(NetCoreConfigEntity value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<NetCoreConfig>(value),
+      providerOverride: $SyncValueProvider<NetCoreConfigEntity>(value),
     );
   }
 }
 
-String _$netCoreConfigHash() => r'093034598bda946f20065dafc35561dbe6548e8f';
+String _$netCoreConfigHash() => r'19d1cd5f171aa51988acb1c9bfa24a60a776bf43';
 
 @ProviderFor(tokenStorage)
 final tokenStorageProvider = TokenStorageProvider._();
@@ -102,7 +105,7 @@ final class TokenStorageProvider
   }
 }
 
-String _$tokenStorageHash() => r'fd2d132c80451a08295557eb99d9b95dba12b609';
+String _$tokenStorageHash() => r'56696ca73ca09a5c2be6ba823389ebe8e0d23fe5';
 
 /// Dedicated provider for the Dio HTTP client instance.
 
@@ -147,7 +150,7 @@ final class NetCoreDioProvider extends $FunctionalProvider<Dio, Dio, Dio>
   }
 }
 
-String _$netCoreDioHash() => r'33219fee8f2f7adb2b29ed8d6c6c0016bc0a7b39';
+String _$netCoreDioHash() => r'f554bada0bb4dd8459b78c2496398b22a413e6ab';
 
 @ProviderFor(netCoreAuth)
 final netCoreAuthProvider = NetCoreAuthProvider._();
@@ -194,7 +197,7 @@ final class NetCoreAuthProvider
   }
 }
 
-String _$netCoreAuthHash() => r'f257cd29631f24be2302a9144c8b1fdb253d268c';
+String _$netCoreAuthHash() => r'257b9b3d3fcabc4f1428e740f7adcaa03d031fb5';
 
 @ProviderFor(readNetCoreConfigUseCase)
 final readNetCoreConfigUseCaseProvider = ReadNetCoreConfigUseCaseProvider._();

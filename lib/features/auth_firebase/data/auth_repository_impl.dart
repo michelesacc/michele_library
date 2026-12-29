@@ -2,6 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../user/domain/entities/user_entity.dart';
 import '../domain/auth_repository.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -16,8 +17,16 @@ class AuthRepositoryImpl implements AuthRepository {
   bool isLoggedOut() => _auth.currentUser == null;
 
   @override
-  Stream<User?> authStateChanges() {
-    return _auth.authStateChanges();
+  Stream<UserEntity?> authStateChanges() {
+    return _auth.authStateChanges().map(
+      (user) => user == null
+          ? null
+          : UserEntity(
+              uid: user.uid,
+              email: user.email,
+              phoneNumber: user.phoneNumber,
+            ),
+    );
   }
 
   @override

@@ -48,7 +48,7 @@ final class AuthProvider
   }
 }
 
-String _$authHash() => r'49a1590b7ffdb4a93699f578096914859c3dc1ad';
+String _$authHash() => r'1e6d92758311024817da21f16eb0beb45dd870ec';
 
 @ProviderFor(signOutUseCase)
 final signOutUseCaseProvider = SignOutUseCaseProvider._();
@@ -239,8 +239,13 @@ String _$authStateChangesUseCaseHash() =>
 final authStateProvider = AuthStateProvider._();
 
 final class AuthStateProvider
-    extends $FunctionalProvider<AsyncValue<User?>, User?, Stream<User?>>
-    with $FutureModifier<User?>, $StreamProvider<User?> {
+    extends
+        $FunctionalProvider<
+          AsyncValue<UserEntity?>,
+          UserEntity?,
+          Stream<UserEntity?>
+        >
+    with $FutureModifier<UserEntity?>, $StreamProvider<UserEntity?> {
   AuthStateProvider._()
     : super(
         from: null,
@@ -257,16 +262,17 @@ final class AuthStateProvider
 
   @$internal
   @override
-  $StreamProviderElement<User?> $createElement($ProviderPointer pointer) =>
-      $StreamProviderElement(pointer);
+  $StreamProviderElement<UserEntity?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<User?> create(Ref ref) {
+  Stream<UserEntity?> create(Ref ref) {
     return authState(ref);
   }
 }
 
-String _$authStateHash() => r'63a941c64c1cd8cd29c42b0249229c298daf1418';
+String _$authStateHash() => r'1c7f9266db19986e920ad7cbdb5863f73b658c0b';
 
 @ProviderFor(AuthNotifier)
 final authNotifierProvider = AuthNotifierProvider._();

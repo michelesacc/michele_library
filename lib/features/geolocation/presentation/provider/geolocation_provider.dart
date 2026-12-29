@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../data/geolocation_repository_impl.dart';
+import '../../data/provider/geolocation_data_provider.dart';
 import '../../domain/entities/geolocation_entity.dart';
 import '../../domain/geolocation_repository.dart';
 import '../../domain/usecases/geolocation_use_cases.dart';
@@ -10,7 +10,7 @@ part 'geolocation_provider.g.dart';
 
 @riverpod
 GeolocationRepository geolocation(Ref ref) {
-  return GeolocationRepositoryImpl();
+  return ref.watch(geolocationRepositoryProvider);
 }
 
 @riverpod

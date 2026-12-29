@@ -1,8 +1,7 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../features/firebase/data/provider/firebase_providers.dart';
-import '../../data/auth_repository_impl.dart';
+import '../../../user/domain/entities/user_entity.dart';
+import '../../data/provider/auth_data_provider.dart';
 import '../../domain/auth_repository.dart';
 import '../../domain/usecases/auth_use_cases.dart';
 
@@ -10,7 +9,7 @@ part 'auth_provider.g.dart';
 
 @riverpod
 AuthRepository auth(Ref ref) {
-  return AuthRepositoryImpl(ref.watch(firebaseAuthProvider));
+  return ref.watch(authRepositoryProvider);
 }
 
 @riverpod
@@ -34,8 +33,8 @@ AuthStateChangesUseCase authStateChangesUseCase(Ref ref) {
 }
 
 @riverpod
-Stream<User?> authState(Ref ref) {
-  return ref.read(authStateChangesUseCaseProvider)().cast<User?>();
+Stream<UserEntity?> authState(Ref ref) {
+  return ref.watch(authStateChangesUseCaseProvider)();
 }
 
 @Riverpod(keepAlive: true, name: 'authNotifierProvider')

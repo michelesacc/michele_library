@@ -54,7 +54,7 @@ final class CompanyProvider
   }
 }
 
-String _$companyHash() => r'd0cbad040e3da644a7f1ac7135146e60fd850db0';
+String _$companyHash() => r'2611fc93d9b48d94db07c9f8b5010a70e2729288';
 
 @ProviderFor(saveCompanyUseCase)
 final saveCompanyUseCaseProvider = SaveCompanyUseCaseProvider._();

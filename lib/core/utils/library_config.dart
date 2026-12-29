@@ -7,7 +7,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/auth_net_core/data/models/net_core_config.dart';
 import '../../features/auth_net_core/domain/entities/net_core_config_entity.dart';
 import '../../features/auth_net_core/presentation/provider/net_core_auth_provider.dart';
 
@@ -22,7 +21,7 @@ class LibraryConfig {
   static late bool useNetCoreLogin;
 
   /// to configure all the .NET Core parameters
-  static late NetCoreConfig? netCoreConfig;
+  static late NetCoreConfigEntity? netCoreConfig;
 
   /// true to use the bottom navigation bar in the home page, if false, Settings Icon will be in the App Bar
   static late bool useBottomNavigationBar;
@@ -54,7 +53,7 @@ class LibraryConfig {
     required bool useFirebaseLogin,
     String? googleClientId,
     required bool useNetCoreLogin,
-    NetCoreConfig? netCoreConfig,
+    NetCoreConfigEntity? netCoreConfig,
     bool useBottomNavigationBar = true,
     bool forceLogin = false,
     bool forceAccess = false,
@@ -142,7 +141,7 @@ class LibraryConfig {
   }
 
   /// to configure all the .NET Core parameters
-  static void setNetCoreConfig(NetCoreConfig netCoreConfig) {
+  static void setNetCoreConfig(NetCoreConfigEntity netCoreConfig) {
     LibraryConfig.netCoreConfig = netCoreConfig;
   }
 
@@ -165,18 +164,7 @@ class LibraryConfig {
           debugPrint('NetCoreConfig data received:  ');
           debugPrint(updatedConfig.toString());
           if (updatedConfig != null) {
-            LibraryConfig.netCoreConfig = NetCoreConfig(
-              netCoreBaseUrl: updatedConfig.netCoreBaseUrl,
-              connectTimeoutSeconds: 30,
-              receiveTimeoutSeconds: 15,
-              sendTimeoutSeconds: 15,
-              netCoreAuthUrl: updatedConfig.netCoreAuthUrl,
-              netCoreAuthRefreshUrl: updatedConfig.netCoreAuthRefreshUrl,
-              netCoreClockInOutUrl: updatedConfig.netCoreClockInOutUrl,
-              netCoreAttendance: updatedConfig.netCoreAttendance,
-              netCorePrivacyUrl: updatedConfig.netCorePrivacyUrl,
-              netCoreTermsAndConditionsUrl: updatedConfig.netCoreTermsAndConditionsUrl,
-            );
+            LibraryConfig.netCoreConfig = updatedConfig;
 
             LibraryConfig.setStrings(
               privacy: updatedConfig.netCorePrivacyUrl,

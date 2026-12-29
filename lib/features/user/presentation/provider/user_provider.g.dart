@@ -48,7 +48,7 @@ final class UserProvider
   }
 }
 
-String _$userHash() => r'289776965bf621efb12b3953f3d7843516ba65ec';
+String _$userHash() => r'ab3dcd9eb47aac84444818a0bd17689c5f15f8bf';
 
 @ProviderFor(createUserUseCase)
 final createUserUseCaseProvider = CreateUserUseCaseProvider._();

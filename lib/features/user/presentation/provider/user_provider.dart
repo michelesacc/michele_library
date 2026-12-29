@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../features/firebase/data/provider/firebase_providers.dart';
-import '../../data/user_repository_impl.dart';
+import '../../data/provider/user_data_provider.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/user_use_cases.dart';
 import '../../domain/user_repository.dart';
@@ -11,7 +10,7 @@ part 'user_provider.g.dart';
 
 @riverpod
 UserRepository user(Ref ref) {
-  return UserRepositoryImpl(ref.watch(firestoreProvider));
+  return ref.watch(userRepositoryProvider);
 }
 
 @riverpod
